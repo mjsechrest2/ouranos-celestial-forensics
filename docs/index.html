@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OURANOS v1.7 — Ironclad Compact Remnant &amp; Celestial Forensics</title>
+  <title>OURANOS v1.8 — Ironclad Compact Remnant &amp; Celestial Forensics</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -16,7 +16,7 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <div class="text-xs font-bold uppercase tracking-widest text-teal-700">OURANOS v1.7 · Operation Ironclad Compact Remnant Expansion (7,143 Screened · 72 Hardened Survivors · 15 >1.44 M☉)</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-teal-700">OURANOS v1.8 · Operation Ironclad (7,143 Screened · 72 Hardened Survivors · 7 Gold-Standard MS >1.44 M☉)</div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Uncharted Celestial Discovery Portal</h1>
       </div>
       <div class="flex items-center gap-2 text-xs text-slate-600">
@@ -34,7 +34,7 @@
         <span class="text-xs font-semibold px-2.5 py-1 rounded bg-teal-50 text-teal-800 border border-teal-200">Strict 1-to-1 Gaia DR3 Deduplication · NASA Uncharted Gate</span>
       </div>
       <p class="text-sm text-slate-700 leading-relaxed mb-4">
-        Modeled on the Pelagos forensic architecture, <strong>OURANOS v1.6 (Operation Ironclad)</strong> screens <strong>5,147 unique Gaia DR3 stars</strong> across 11 sky theaters using <strong>4 physically independent evidence families</strong> with sub-additive covariance discounting, Mundane-Null Red-Team Competition, and <strong>100% Gaia/AllWISE quality &amp; 3&Prime;-crowding falsification</strong>. Out of 501 raw v1.4 anomalies, <strong>475 were killed (94.8% rejected)</strong>—including <strong>2/2 Waste-Heat/Technosignature hits</strong> exposed as fake AllWISE <code>U</code> upper limits—leaving <strong>26 Ironclad Survivors (26 Sector + 46 Compact Remnants)</strong>, <strong>8.7&times; above the 0.058% null floor</strong>.
+        Modeled on the Pelagos forensic architecture, <strong>OURANOS v1.8 (Operation Ironclad)</strong> screens <strong>7,143 unique Gaia DR3 stars</strong> across 12 live sky theaters (11 sky sectors + All-Sky Gaia DR3 NSS Compact Remnant Sweep) using <strong>4 physically independent evidence families</strong> with sub-additive covariance discounting, Mundane-Null Red-Team Competition, and <strong>100% Gaia/AllWISE quality &amp; 3&Prime;-crowding falsification</strong>. Across all batches, <strong>2,425 candidates were killed</strong> (475 of 501 raw sector hits = 94.8% rejected, including 2/2 fake AllWISE <code>U</code> upper-limit waste-heat hits; plus 1,950 of 1,996 Batch 5 NSS orbits = 97.7% rejected), leaving <strong>72 Ironclad Survivors</strong> (26 sector + 46 compact-remnant candidates, including <strong>15 above the 1.44 M&#x2609; Chandrasekhar limit</strong> and <strong>7 Gold-Standard Main-Sequence hosts</strong>).
       </p>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
         <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
@@ -43,11 +43,11 @@
         </div>
         <div class="rounded-lg bg-teal-50 border border-teal-200 p-3">
           <div class="text-2xl font-extrabold text-teal-800" id="kpiShown">72</div>
-          <div class="text-xs text-teal-900 font-medium">Ironclad Survivors (26 Sector + 46 Compact Remnants)</div>
+          <div class="text-xs text-teal-900 font-medium">Ironclad Survivors (26 Sector + 46 Remnants)</div>
         </div>
         <div class="rounded-lg bg-rose-50 border border-rose-200 p-3">
           <div class="text-2xl font-extrabold text-rose-800">2,425</div>
-          <div class="text-xs text-rose-900 font-medium">Killed in Red-Team + Batch 5 Gates (475 + 1,950)</div>
+          <div class="text-xs text-rose-900 font-medium">Killed in Red-Team + Ironclad Gates</div>
         </div>
         <div class="rounded-lg bg-amber-50 border border-amber-200 p-3">
           <div class="text-2xl font-extrabold text-amber-800" id="kpiPeak">+26.24</div>
@@ -55,29 +55,30 @@
         </div>
       </div>
 
-      <!-- Pelagos-Grade Ironclad Blind Validations & 475-Rejection Ledger -->
+      <!-- Pelagos-Grade Ironclad Blind Validations & Rejection Ledger -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-slate-200 text-xs">
         <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
-          <div class="font-bold text-blue-950 uppercase tracking-wider mb-2">100% Ironclad Blind Validations (Live ESA Gaia DR3)</div>
+          <div class="font-bold text-blue-950 uppercase tracking-wider mb-1.5">Frozen-Gate Blind Validations &amp; Literature Cross-Match</div>
+          <p class="text-[11px] text-slate-500 mb-2">All physical Ironclad gates (<code>|C*| &le; 0.35</code>, <code>vis &ge; 12</code>, <code>ipd &lt; 15%</code>, <code>fluxratio &le; 0.05</code>, <code>0</code> blends <code>&lt;3&Prime;</code>, <code>cal log BF &ge; 15</code>) were frozen from published Gaia DR3 quality criteria and the 5,147-star null floor prior to validation.</p>
           <ul class="space-y-1.5 text-slate-700">
-            <li><span class="font-bold text-teal-800">3 / 3 Dormant Black Holes Passed 100% of Ironclad Gates:</span> Gaia BH1 (<code>+15.08</code>, <code>C*=0.003</code>), Gaia BH2 (<code>+20.47</code>, <code>C*=-0.001</code>), Gaia BH3 (<code>+15.73</code>, <code>C*=0.007</code>).</li>
-            <li><span class="font-bold text-rose-800">20 / 20 Unlabelled Ordinary <code>Orbital</code> Binaries Rejected (100%):</span> Killed purely on physical <code>fluxratio &gt; 0.05</code> / IPD / <code>C*</code> (no <code>SB2</code> label shortcut). Plus <strong>20 / 20 <code>SB2</code> binaries killed</strong>.</li>
-            <li><span class="font-bold text-amber-900">2 / 2 Waste-Heat / Technosig Hits Killed as Fake WISE Artifacts:</span> Both field stars had <code>ph_qual=BUUU</code> / <code>AAUU</code> (W3/W4 non-detection upper limits, <code>w3mpro_error=NaN</code>).</li>
-            <li><span class="font-bold text-slate-900">5,147-Star Shuffled Null Floor:</span> <strong>3 / 5,147 (0.058%)</strong> at Tier-1 (<code>cal log BF &ge; 15</code>). Every target below passed <code>duplicated_source=False</code>, <code>vis &ge; 12</code>, <code>|C*| &le; 0.35</code>, and <code>0</code> Gaia neighbors within <code>3.0&Prime;</code>.</li>
+            <li><span class="font-bold text-indigo-900">Out-of-Sample Neutron Star Validation (36 / 40 = 90.0% Passed Blind):</span> Tested frozen gates blind on 40 Gaia DR3 NSS systems from El-Badry et al. (2024, <code>arXiv:2405.00089</code>) never inspected during tuning.</li>
+            <li><span class="font-bold text-teal-800">3 / 3 Dormant Black Holes Passed 100%:</span> Gaia BH1 (<code>+15.08</code>), Gaia BH2 (<code>+20.47</code>), Gaia BH3 (<code>+15.73</code>).</li>
+            <li><span class="font-bold text-rose-800">40 / 40 Luminous Binaries Rejected (100%):</span> 20/20 unlabelled ordinary <code>Orbital</code> binaries killed purely on physical <code>fluxratio</code> / IPD / <code>C*</code> + 20/20 <code>SB2</code> binaries killed.</li>
+            <li><span class="font-bold text-slate-900">Literature Cross-Match (0 / 46 Overlap) &amp; Null Floor:</span> All 46 Batch 5 candidates checked against 96 published Gaia DR3 compact-object IDs (El-Badry 2024 + <code>arXiv:2603.20371</code>, 2026) with 0 overlap; quiet-star null floor is <strong>3 / 5,147 (0.058%)</strong>.</li>
           </ul>
         </div>
         <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-rose-950 uppercase tracking-wider">Complete Rejection Ledger (475 of 501 Killed · 94.8%)</span>
-            <a href="https://raw.githubusercontent.com/mjsechrest2/ouranos-celestial-forensics/main/data/ouranos_v1_6_79_ironclad_audit.csv" class="text-blue-900 underline font-semibold">Download Ironclad Audit CSV</a>
+            <span class="font-bold text-rose-950 uppercase tracking-wider">Complete Rejection Ledger (2,425 Killed)</span>
+            <a href="https://raw.githubusercontent.com/mjsechrest2/ouranos-celestial-forensics/main/data/ouranos_v1_8_batch5_lit_evo_audit.csv" class="text-blue-900 underline font-semibold">Download v1.8 Lit+Evo Audit CSV</a>
           </div>
           <div class="grid grid-cols-2 gap-1.5 text-slate-700">
+            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5"><span class="font-extrabold text-rose-800">1,950</span> Batch 5 NSS Kills (1,924 low f<sub>a</sub>, 8 GOF, 7 blends, 6 lum, 5 dup/sub)</div>
             <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5"><span class="font-extrabold text-rose-800">145</span> Correlated-Channel Overcount</div>
             <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5"><span class="font-extrabold text-rose-800">141</span> Blended Optical Binaries (IPD &ge; 15%)</div>
             <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5"><span class="font-extrabold text-rose-800">63</span> Star-Forming Dust Reddening</div>
             <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5"><span class="font-extrabold text-rose-800">55</span> Known Gaia Variables (YSO/ECL/LPV)</div>
-            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5"><span class="font-extrabold text-rose-800">18</span> Photometric Luminous Binaries</div>
-            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5"><span class="font-extrabold text-rose-800">53</span> v1.6 Ironclad Kills (18 C*, 11 &lt;3&Prime; blends, 5 dup, 4 low-vis, 2 fake WISE U-lims, 42 &lt;15)</div>
+            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5"><span class="font-extrabold text-rose-800">71</span> Luminous Phot. Binaries (18) + v1.6 Ironclad Kills (53, incl. 2/2 fake WISE U-lims)</div>
           </div>
         </div>
       </div>
@@ -208,7 +209,7 @@
     <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
         <h2 class="text-base font-bold text-slate-900">Ironclad 100% Audited Target Queue (72 Survivors · 2,425 Killed)</h2>
-        <span id="tableCount" class="text-xs font-semibold text-slate-500">Showing 79 calibrated survivors</span>
+        <span id="tableCount" class="text-xs font-semibold text-slate-500">Showing 72 Ironclad survivors</span>
       </div>
       <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
@@ -232,7 +233,7 @@
     <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-bold text-indigo-950">Batch 5 All-Sky Compact Remnant Candidates (Top 12 of 46 · 15 Above 1.44 M&#x2609; Chandrasekhar Limit)</h2>
+          <h2 class="text-base font-bold text-indigo-950">Batch 5 All-Sky Compact Remnant Candidates (Top 12 of 46 · 15 &gt;1.44 M&#x2609; · 7 Gold-Standard Main-Sequence · 0/46 in El-Badry 2024)</h2>
           <p class="text-xs text-slate-500 mt-0.5">Screened 1,996 new Gaia DR3 NSS orbits (1,950 killed = 97.7% rejected). Every candidate below passed <code>f_a(M) &ge; 0.25 M&#x2609;</code>, <code>M2_min &ge; M1</code>, <code>fluxratio &le; 0.05</code>, <code>goodness_of_fit &lt; 10</code>, <code>|C*| &le; 0.35</code>, and <code>0</code> Gaia neighbors within <code>3.0&Prime;</code>. Note: radial-velocity / spectroscopic follow-up is required to separate compact remnants (WD/NS/BH) from tight dark inner-binary triples.</p>
         </div>
         <a href="https://raw.githubusercontent.com/mjsechrest2/ouranos-celestial-forensics/main/data/ouranos_v1_7_batch5_compact_remnants.csv" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs font-semibold border border-indigo-200">Download All 46 Compact Remnants CSV</a>
@@ -462,7 +463,7 @@
           <h2 class="text-base font-bold text-slate-900">Direct Multi-Band Visual Falsification Plates (All 12 Theaters)</h2>
           <p class="text-xs text-slate-500 mt-0.5">Live Optical (DSS2), Near-IR (2MASS), Mid-IR (AllWISE), and CH09 IR-Ghost Differential Residual cutouts.</p>
         </div>
-        <a href="https://raw.githubusercontent.com/mjsechrest2/ouranos-celestial-forensics/main/data/ouranos_v1_7_ironclad_survivors.csv" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300">Download 26 Ironclad Survivors CSV</a>
+        <a href="https://raw.githubusercontent.com/mjsechrest2/ouranos-celestial-forensics/main/data/ouranos_v1_8_batch5_lit_evo_audit.csv" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300">Download 46 Batch 5 Compact Remnants CSV</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <figure class="border border-indigo-200 rounded-lg overflow-hidden bg-slate-50">
@@ -759,7 +760,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "ouranos_v1_7_ironclad_survivors.csv";
+      a.download = "ouranos_v1_8_ironclad_survivors.csv";
       a.click();
       URL.revokeObjectURL(url);
     });

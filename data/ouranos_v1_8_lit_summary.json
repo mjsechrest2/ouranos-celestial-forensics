@@ -1,0 +1,11 @@
+{
+  "elbadry_ids_extracted": 61,
+  "rv2026_ids_extracted": 35,
+  "batch5_lit_matches": 0,
+  "batch5_lit_match_ids": [],
+  "batch5_unmatched_novel": 46,
+  "gold_ms_chandrasekhar_count": 7,
+  "oos_ns_tested": 40,
+  "oos_ns_passed_frozen_gates": 36,
+  "runtime_sec": 7.9
+}
