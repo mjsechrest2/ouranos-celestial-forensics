@@ -1,0 +1,100 @@
+{
+  "total_stars_screened": 5147,
+  "v14_raw_candidates": 501,
+  "v14_hit_rate_pct": 9.73,
+  "v15_survived": 79,
+  "v15_hit_rate_pct": 1.53,
+  "v15_rejected": 422,
+  "v15_rejection_rate_pct": 84.2,
+  "v15_peak_cal_lbf": 26.24,
+  "kill_breakdown": {
+    "CORRELATED_CHANNEL_OVERCOUNT (cal_log_bf < 10)": 145,
+    "BLENDED_LUMINOUS_BINARY (ipd_frac_multi_peak >= 15%)": 141,
+    "STAR_FORMING_DUST_REDDENING": 63,
+    "KNOWN_GAIA_VARIABLE (GAIA_VAR:YSO)": 46,
+    "PHOTOMETRIC_LUMINOUS_BINARY (MS brightening + IPD asymmetry)": 18,
+    "KNOWN_GAIA_VARIABLE (GAIA_VAR:SOLAR_LIKE)": 4,
+    "KNOWN_GAIA_VARIABLE (GAIA_VAR:ECL)": 3,
+    "KNOWN_GAIA_VARIABLE (GAIA_VAR:LPV)": 2
+  },
+  "hunt_breakdown": {
+    "DARK_COMPANION": 46,
+    "PLANET_CANDIDATE": 16,
+    "UNKNOWN_UNKNOWN": 15,
+    "WASTE_HEAT_TECHNOSIG": 2
+  },
+  "blind_benchmarks": [
+    {
+      "name": "Gaia BH1",
+      "description": "Known 9.6 M_sun Dormant Black Hole",
+      "source_id": "4373465352415301632",
+      "dist_pc": 483.1,
+      "ruwe": 7.64,
+      "nss_type": "Orbital",
+      "nss_sig": 13.6,
+      "v14_raw_lbf": 20.68,
+      "v15_cal_lbf": 15.08,
+      "status": "SURVIVED_RED_TEAM",
+      "hunt_class": "DARK_COMPANION",
+      "kill_reason": "PASSED_ALL_GATES"
+    },
+    {
+      "name": "Gaia BH3",
+      "description": "Known 33 M_sun Halo Black Hole",
+      "source_id": "4318465066420528000",
+      "dist_pc": 608.1,
+      "ruwe": 3.41,
+      "nss_type": "None",
+      "nss_sig": null,
+      "v14_raw_lbf": 15.73,
+      "v15_cal_lbf": 15.73,
+      "status": "SURVIVED_RED_TEAM",
+      "hunt_class": "DARK_COMPANION",
+      "kill_reason": "PASSED_ALL_GATES"
+    },
+    {
+      "name": "Gaia BH2",
+      "description": "Known 8.9 M_sun Dormant Black Hole",
+      "source_id": "5870569352746779008",
+      "dist_pc": 1487.9,
+      "ruwe": 9.22,
+      "nss_type": "AstroSpectroSB1",
+      "nss_sig": 39.8,
+      "v14_raw_lbf": 29.54,
+      "v15_cal_lbf": 20.47,
+      "status": "SURVIVED_RED_TEAM",
+      "hunt_class": "DARK_COMPANION",
+      "kill_reason": "PASSED_ALL_GATES"
+    },
+    {
+      "name": "Epsilon Eridani",
+      "description": "Known Nearby Astrometric/RV Planet Host",
+      "source_id": "5164707970261890560",
+      "dist_pc": 3.2,
+      "ruwe": 2.72,
+      "nss_type": "None",
+      "nss_sig": null,
+      "v14_raw_lbf": 7.78,
+      "v15_cal_lbf": 3.28,
+      "status": "REJECTED_RED_TEAM",
+      "hunt_class": "UNKNOWN_UNKNOWN",
+      "kill_reason": "CORRELATED_CHANNEL_OVERCOUNT (cal_log_bf < 10)"
+    }
+  ],
+  "sb2_binary_test": {
+    "total_tested": 20,
+    "v14_false_positives": 20,
+    "v15_rejected": 20
+  },
+  "null_control_5147": {
+    "quiet_null_v14_fp": 269,
+    "quiet_null_v14_pct": 5.23,
+    "quiet_null_v15_fp": 184,
+    "quiet_null_v15_pct": 3.57,
+    "shuffled_perm_v14_fp": 1476,
+    "shuffled_perm_v14_pct": 28.68,
+    "shuffled_perm_v15_fp": 924,
+    "shuffled_perm_v15_pct": 17.95
+  },
+  "runtime_sec": 8.3
+}

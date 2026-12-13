@@ -2,22 +2,14 @@
 
 **Research by Michael Sechrest** · **Live Interactive Portal:** [https://mjsechrest2.github.io/ouranos-celestial-forensics/](https://mjsechrest2.github.io/ouranos-celestial-forensics/)
 
-Modeled on the **Pelagos** forensic discovery architecture, **OURANOS** fuses **12 distinct astrophysical, kinematic, photometric, interferometric, computer-vision, relativistic, and unsupervised anomaly-detection channels** over live open astronomical archives (**ESA Gaia DR3**, **AllWISE**, **2MASS**, **Gaia NSS**, **NASA Exoplanet Archive**, **STScI MAST**, and **CDS Aladin HiPS2FITS**) using calibrated Bayesian log-Bayes-Factor fusion and direct multi-band visual falsification.
+Modeled on the **Pelagos** forensic discovery architecture, **OURANOS v1.5** fuses **4 physically independent evidence families** (12 channels with sub-additive covariance discounting) and **Mundane-Null Red-Team Competition** over live open astronomical archives (**ESA Gaia DR3**, **AllWISE**, **2MASS**, **Gaia NSS**, **NASA Exoplanet Archive**, **STScI MAST**, and **CDS Aladin HiPS2FITS**).
 
-## v1.4 Release Highlights (Operation Solar Neighborhood — 11-Sector Release)
-- **5,147 unique Gaia DR3 stars** screened across 11 live sky theaters (Solar Neighborhood `< 30 pc`, Chamaeleon I, Rho Ophiuchi, Carina Nebula, Pleiades Halo, Taurus Nursery, Hyades Core, Galactic Bulge / Baade's Window, Orion Outskirts, Upper Scorpius, and Cygnus / Kepler Deep Field)
-- **501 high-confidence uncharted hits (`log BF >= 10`)** passing the automated NASA Exoplanet Archive Uncharted Gate (36 confirmed exoplanets and 5 TESS TOIs screened out)
-- **485 Gaia DR3 `astrophysical_parameters`**, **422 2MASS J/H/Ks**, and **62 Gaia variability classifier** matches
-- **78 Common Proper Motion (CPM) wide-companion pairs** discovered via 3D phase-space clustering
-- **7 Upcoming Relativistic Astrometric Microlensing Alignments (2027–2038)** predicted via CH10 forward propagation (`b_min < 5"`), including **5 HST/JWST/Gaia-resolvable lensing events** (`0.40–0.80 mas` deflection) driven by `Gaia 1872046574983497216` (`3.50 pc`, `5,178.7 mas/yr`)
-- **All-Time Global Record Target:** `Gaia 5201126475432043776` (Chamaeleon I, 188.2 pc, RUWE 28.09, **+36.93 log BF**)
-- **Top Solar Neighborhood (`< 30 pc`) Hit:** `Gaia 207033680124098048` (17.59 pc, G 15.90, RUWE 4.82, **+35.30 log BF**)
-
-## Autonomous GitHub Actions Sweeps
-This repository includes `.github/workflows/ouranos_nightly_sweep.yml`, which runs weekly automated Gaia DR3 sweeps and supports on-demand custom-coordinate sweeps from the **Actions** tab (`workflow_dispatch` with `preset`, `ra`, `dec`, `radius`, `max_stars`, and `top_n`).
-
-## Quick Start
-```bash
-python3 ouranos.py --preset pleiades_halo --max-stars 500 --top-n 4 --out-dir ./ouranos_out
-python3 ouranos.py --ra 270.89 --dec -30.03 --radius 0.12 --top-n 4 --out-dir ./bulge_out
-```
+## v1.5 Release Highlights (Operation Red-Team Calibration)
+- **5,147 unique Gaia DR3 stars** screened across 11 sky theaters → **79 hardened survivors (`1.53%`)** after **422 of 501 raw candidates were killed in Red-Team vetting (`84.2%` rejected)**.
+- **37 Tier-1 Decisive Targets (`cal log BF >= 15`, `0.72%`)** — **12.4× above the empirical quiet-star null floor (`3 / 5,147 = 0.058%`)**.
+- **Blind Validation #1 (Live ESA Gaia DR3):**
+  - **3 / 3 Dormant Black Holes Recovered Blind:** Gaia BH1 (`+15.08`), Gaia BH2 (`+20.47`), Gaia BH3 (`+15.73`) — all classified **`DARK_COMPANION`**.
+  - **20 / 20 Known Gaia DR3 `SB2` Luminous Binaries Rejected (`100%` killed)** vs `20/20` false positives in uncalibrated v1.4.
+- **Blind Validation #2 (5,147-Star Shuffled Null Control):** `0.058%` (`3/5,147`) false-positive floor at Tier 1 (`>= 15`), `3.57%` (`184/5,147`) at Tier 2 (`>= 10`).
+- **4 Split Hunt Queues (79 Survivors):** `46` Dark Companions (`32` Tier-1), `16` Planet Candidates (`1` Tier-1), `15` Unknown-Unknowns (`4` Tier-1), `2` Waste-Heat / Technosignature candidates outside star-forming clouds.
+- **7 Upcoming Relativistic Microlensing Alignments (2027–2038):** Predicted via CH10 forward propagation (`b_min < 5"`), including 5 HST/JWST/Gaia-resolvable lensing events (`0.40–0.80 mas`).
