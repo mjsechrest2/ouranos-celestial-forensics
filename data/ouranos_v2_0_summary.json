@@ -1,0 +1,32 @@
+{
+  "total_cumulative_stars_screened": 12643,
+  "batch7_new_stars_screened": 2500,
+  "batch7_ironclad_survivors": 14,
+  "batch7_killed": 2486,
+  "batch7_rejection_pct": 99.44,
+  "batch7_ms_count": 12,
+  "batch7_lit_recoveries": 3,
+  "batch7_novel_unmatched": 11,
+  "uv_xray_audited": 25,
+  "uv_dark_count": 25,
+  "galex_uv_detections": 0,
+  "rosat_2rxs_matches": 0,
+  "batch7_prefilter_kills": {
+    "LOW_ASTROMETRIC_MF (f_a < 0.35 Msun)": 2420,
+    "SPURIOUS_NSS_FIT (gof >= 10)": 3,
+    "BLENDED_OPTICAL_BINARY (ipd_multi >= 15%)": 0,
+    "GAIA_DUPLICATED_OR_LOW_VIS": 3,
+    "RIELLO_CSTAR_BLEND (|C*| > 0.35)": 0
+  },
+  "batch7_deep_kills": {
+    "GAIA_NEIGHBOR_BLEND": 2,
+    "LUMINOUS_GIANT_GLARE": 20,
+    "WEAK_DARKNESS_CONTRAST": 48,
+    "KNOWN_GAIA_VARIABLE": 1,
+    "BELOW_CHANDRASEKHAR_OR_M1": 46,
+    "GAIA_LUMINOUS_COMPANION": 1
+  },
+  "total_ironclad_survivors_v20": 105,
+  "total_killed_v20": 7892,
+  "runtime_sec": 296.6
+}
