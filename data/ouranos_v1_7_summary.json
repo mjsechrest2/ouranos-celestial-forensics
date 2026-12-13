@@ -1,0 +1,21 @@
+{
+  "total_cumulative_stars_screened": 7143,
+  "batch5_new_stars_screened": 1996,
+  "batch5_high_fm_candidates": 60,
+  "batch5_ironclad_compact_remnants": 46,
+  "batch5_hit_rate_pct": 2.305,
+  "batch5_prefilter_kills": {
+    "LOW_MASS_FUNCTION_ORDINARY_BINARY (f_a < 0.25 Msun)": 1924,
+    "SPURIOUS_NSS_FIT (goodness_of_fit >= 10)": 8,
+    "BLENDED_OPTICAL_BINARY (ipd_multi >= 15%)": 0,
+    "GAIA_DUPLICATED_OR_LOW_VIS": 4,
+    "RIELLO_CSTAR_BLEND (|C*| > 0.35)": 0
+  },
+  "batch5_deep_kills": {
+    "GAIA_LUMINOUS_COMPANION": 6,
+    "GAIA_NEIGHBOR_BLEND": 7,
+    "LUMINOUS_SUBDOMINANT_COMPANION": 3
+  },
+  "total_ironclad_survivors_v17": 72,
+  "runtime_sec": 67.7
+}
