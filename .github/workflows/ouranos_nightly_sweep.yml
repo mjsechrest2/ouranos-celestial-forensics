@@ -1,0 +1,84 @@
+name: OURANOS Autonomous Sky Sweep
+
+on:
+  schedule:
+    # Weekly automated sweep every Sunday at 04:00 UTC
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: 'Built-in sector preset (leave blank to use custom RA/Dec)'
+        required: false
+        default: 'taurus_nursery'
+      ra:
+        description: 'Custom RA in degrees (used if preset is blank)'
+        required: false
+        default: '290.0'
+      dec:
+        description: 'Custom Dec in degrees (used if preset is blank)'
+        required: false
+        default: '44.5'
+      radius:
+        description: 'Search cone radius in degrees'
+        required: false
+        default: '0.25'
+      max_stars:
+        description: 'Maximum Gaia DR3 stars to query'
+        required: false
+        default: '500'
+      top_n:
+        description: 'Top candidates for CH09 HiPS2FITS visual cutouts'
+        required: false
+        default: '4'
+
+permissions:
+  contents: write
+
+jobs:
+  sky-sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy pandas matplotlib requests pillow opencv-python-headless
+
+      - name: Execute OURANOS 12-Channel Live Sweep
+        run: |
+          mkdir -p data/autonomous_sweeps
+          RUN_TAG=$(date -u +%Y%m%d_%H%M%S)
+          OUT_DIR="data/autonomous_sweeps/run_${RUN_TAG}"
+          if [ -n "${{ github.event.inputs.preset }}" ]; then
+            python3 ouranos.py --preset "${{ github.event.inputs.preset }}" --max-stars "${{ github.event.inputs.max_stars || '500' }}" --top-n "${{ github.event.inputs.top_n || '4' }}" --out-dir "${OUT_DIR}"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 ouranos.py --preset cygnus_kepler --max-stars 500 --top-n 4 --out-dir "${OUT_DIR}"
+          else
+            python3 ouranos.py --ra "${{ github.event.inputs.ra }}" --dec "${{ github.event.inputs.dec }}" --radius "${{ github.event.inputs.radius }}" --max-stars "${{ github.event.inputs.max_stars || '500' }}" --top-n "${{ github.event.inputs.top_n || '4' }}" --out-dir "${OUT_DIR}"
+          fi
+
+      - name: Upload Sweep Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ouranos-sweep-${{ github.run_number }}
+          path: data/autonomous_sweeps/
+          retention-days: 30
+
+      - name: Commit Sweep Summary to Repository
+        run: |
+          git config user.name "ouranos-bot"
+          git config user.email "ouranos-bot@users.noreply.github.com"
+          git add data/autonomous_sweeps/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(sweep): autonomous OURANOS sky sweep #${{ github.run_number }}"
+            git push
+          else
+            echo "No new sweep files to commit."
+          fi

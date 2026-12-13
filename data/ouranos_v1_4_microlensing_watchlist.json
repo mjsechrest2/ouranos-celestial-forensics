@@ -1,0 +1,79 @@
+[
+  {
+    "lens_source_id": 2192213022271586560,
+    "lens_dist_pc": 24.18,
+    "lens_pm_mas_yr": 2100.4,
+    "bg_source_id": 2192213022271586816,
+    "bg_g_mag": 17.71,
+    "closest_year": 2027.22,
+    "b_min_arcsec": 0.853,
+    "theta_e_mas": 11.57,
+    "deflection_mas": 0.157
+  },
+  {
+    "lens_source_id": 1872046574983497216,
+    "lens_dist_pc": 3.5,
+    "lens_pm_mas_yr": 5178.7,
+    "bg_source_id": 1872046918575196160,
+    "bg_g_mag": 21.08,
+    "closest_year": 2029.69,
+    "b_min_arcsec": 1.17,
+    "theta_e_mas": 30.51,
+    "deflection_mas": 0.796
+  },
+  {
+    "lens_source_id": 1872046574983497216,
+    "lens_dist_pc": 3.5,
+    "lens_pm_mas_yr": 5178.7,
+    "bg_source_id": 1872046914275767552,
+    "bg_g_mag": 17.8,
+    "closest_year": 2035.55,
+    "b_min_arcsec": 1.327,
+    "theta_e_mas": 30.5,
+    "deflection_mas": 0.701
+  },
+  {
+    "lens_source_id": 2192213022271586560,
+    "lens_dist_pc": 24.18,
+    "lens_pm_mas_yr": 2100.4,
+    "bg_source_id": 2192213022268131840,
+    "bg_g_mag": 20.53,
+    "closest_year": 2037.47,
+    "b_min_arcsec": 1.582,
+    "theta_e_mas": 11.61,
+    "deflection_mas": 0.085
+  },
+  {
+    "lens_source_id": 1872046574983497216,
+    "lens_dist_pc": 3.5,
+    "lens_pm_mas_yr": 5178.7,
+    "bg_source_id": 1872046914275767296,
+    "bg_g_mag": 18.14,
+    "closest_year": 2034.85,
+    "b_min_arcsec": 1.861,
+    "theta_e_mas": 30.51,
+    "deflection_mas": 0.5
+  },
+  {
+    "lens_source_id": 1872046574983497216,
+    "lens_dist_pc": 3.5,
+    "lens_pm_mas_yr": 5178.7,
+    "bg_source_id": 1872046914275742208,
+    "bg_g_mag": 19.09,
+    "closest_year": 2030.57,
+    "b_min_arcsec": 2.3,
+    "theta_e_mas": 30.5,
+    "deflection_mas": 0.405
+  },
+  {
+    "lens_source_id": 1872046574983497216,
+    "lens_dist_pc": 3.5,
+    "lens_pm_mas_yr": 5178.7,
+    "bg_source_id": 1872046914275754240,
+    "bg_g_mag": 19.24,
+    "closest_year": 2032.38,
+    "b_min_arcsec": 2.336,
+    "theta_e_mas": 30.5,
+    "deflection_mas": 0.398
+  }
+]
