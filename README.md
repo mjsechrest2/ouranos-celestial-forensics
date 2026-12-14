@@ -1,11 +1,11 @@
-# OURANOS v4.2 — All-Sky Gaia DR3 Dark-Companion, Double-Compact WD & Mass-Gap Forensics
+# OURANOS v4.3 — All-Sky Gaia DR3 Dark-Companion, Double-Compact WD & Mass-Gap Forensics
 
 **Research by Michael Sechrest** · **Live Interactive Portal:** [https://mjsechrest2.github.io/ouranos-celestial-forensics/](https://mjsechrest2.github.io/ouranos-celestial-forensics/)
 
-**OURANOS v4.2** is an all-sky forensic census of dormant neutron-star, black-hole, ultra-massive white dwarf, and double-compact-object binaries across Gaia DR3 `nss_two_body_orbit` (~169,227 orbital solutions), combining true orbital parallaxes, zero-free-parameter Gaia RVS kinematic validation, 3D Photocenter Darkness Ratios ($\Lambda_{\text{dark}}$), reddening-free NIR $Q_{JHK}$ screening, Eggleton periastron Roche-lobe physics, and live **NASA/STScI MAST GALEX UV** vetting.
+**OURANOS v4.3** is an all-sky forensic census of dormant neutron-star, black-hole, ultra-massive white dwarf, and double-compact-object binaries across Gaia DR3 `nss_two_body_orbit` (~169,227 orbital solutions), combining true orbital parallaxes, zero-free-parameter Gaia RVS kinematic validation, 3D Photocenter Darkness Ratios ($\Lambda_{\text{dark}}$), reddening-free NIR $Q_{JHK}$ screening, Eggleton periastron Roche-lobe physics, and live **NASA/STScI MAST GALEX UV** vetting.
 
 ## v4.0 Census Totals (Batches 1–17)
-- **76 Active Unpublished Discoveries** (every ID individually literature-audited with `0` arXiv/web hits):
+- **78 Active Unpublished Discoveries** (every ID individually literature-audited with `0` arXiv/web hits):
   - **5 Exotic Triple-Immune Double-Compact White Dwarf Candidates (2 Orbit-Solved + 3 Nearby DR4-Priority High-RUWE WDs):**
     - `6421088124566374912` (`GALEX J185807.8-701322`, `170.5 pc`, `WD* + >=1.20 M☉` dark UMWD/NS, `P=969.3 d`, `e=0.032`, `f_M=0.506 M☉`)
     - `5243792336959921920` (hot blue `WD*` at `298.1 pc`, `BP-RP=-0.34`, `M_G=9.25`, `P=699.0 d`, `e=0.030`, `f_M=0.284 M☉`, `M2 >= 0.84 M☉`)
@@ -23,11 +23,11 @@
 
 ## Repository Contents
 - `docs/index.html` — Interactive OURANOS v3.9 GitHub Pages portal.
-- `data/ouranos_v4_2_master_76_active_catalog.csv` — Master v4.0 catalog (67 active unpublished discoveries + 1 preserved self-kill).
+- `data/ouranos_v4_3_master_78_active_catalog.csv` — Master v4.0 catalog (67 active unpublished discoveries + 1 preserved self-kill).
 - `data/ouranos_v3_9_master_64_active_catalog.csv` — Master v3.9 catalog (archived).
 - `data/ouranos_v3_8_master_58_active_catalog.csv` through `data/ouranos_v3_1_allsky_84_nss_catalog.csv` — Full versioned archive.
-- `docs/reports/OURANOS_v4_0_AllSky_Master_Report.pdf` — Referee-grade OURANOS v4.2 Technical Dossier (67 Active Discoveries, 40 Blind Recoveries).
-- `docs/reports/OURANOS_v4_0_Simplified_Findings_Summary.pdf` — Plain-English OURANOS v4.2 Findings Summary.
+- `docs/reports/OURANOS_v4_0_AllSky_Master_Report.pdf` — Referee-grade OURANOS v4.3 Technical Dossier (67 Active Discoveries, 40 Blind Recoveries).
+- `docs/reports/OURANOS_v4_0_Simplified_Findings_Summary.pdf` — Plain-English OURANOS v4.3 Findings Summary.
 
 ### Batch 18 (v4.1 — NASA IRSA Channel J1-Ext & Channel J2-Fast Single-MS High-RVS)
 - **+2 Exotic DR4-Priority Isolated M-Dwarf-Free White Dwarfs (125–200 pc):** `5095517180995429760` (`139.9 pc`, `RUWE=3.05`, wobble `0.196 AU`) and hot blue WD `2652513768411804544` (`181.0 pc`, `BP-RP=-0.06`, `RUWE=2.54`, wobble `0.268 AU`).
@@ -37,3 +37,6 @@
 ### Batch 19 (v4.2 — NASA IRSA Channel J2-Deep Ultra-Clean RUWE < 1.05 FUV-Dark Single-MS High-RVS SB1s)
 - **+4 Class A Single-Star-MS FUV-Dark High-RVS Compact-Companion Candidates (`RVamp = 139–184 km/s`, `RUWE = 0.95–1.04`, `ΔM_G = -0.14 to +0.26`, `σ_G = 0.021–0.031 mag`, `21–41` transits, `0` neighbors `<5"`):** `1121964174907557248` (`235.9 pc`, solar twin, `184.0 km/s`), `5083574869809828352` (`115.2 pc`, `G=10.65`, `41` transits, `150.6 km/s`), `6688998288885395968` (`172.0 pc`, `147.7 km/s`), and `6371268909112212864` (`146.7 pc`, `139.1 km/s`).
 - **Transparent Rejection:** Ruthlessly purged `3719202126535830912` (`TYC 0306-00079-1`) after alias audit identified it as a `0.39"` Tycho Double Star visual binary.
+
+### Batch 20 (v4.3 — NASA IRSA Channel J5-Kick Extreme 3D Velocity Halo / Natal-Kick High-RVS Dwarfs)
+- **+2 Class A Halo / Natal-Kick High-RVS Compact-Companion Candidates (`v_3D = 261–362 km/s`, `RUWE = 0.87–1.06`, `0` neighbors `<5"`, FUV-dark, `0` binary papers):** `831609885893131520` (`131.1 pc`, **`v_3D = 361.9 km/s`**, `σ_G = 0.0059 mag` flat, `RV_amp = 65.8 km/s` across `24` transits) and `4787876988639117056` (`HIP 20967`, `G = 10.93`, `134.6 pc`, **`v_3D = 260.9 km/s`**, `RV_amp = 73.8 km/s` across `20` transits).
