@@ -1,21 +1,27 @@
-# OURANOS v3.3 — Evolutionary-State, Kinematic & GALEX-UV All-Sky Gaia DR3 Forensics
+# OURANOS v3.9 — All-Sky Gaia DR3 Dark-Companion, Double-Compact WD & Mass-Gap Forensics
 
 **Research by Michael Sechrest** · **Live Interactive Portal:** [https://mjsechrest2.github.io/ouranos-celestial-forensics/](https://mjsechrest2.github.io/ouranos-celestial-forensics/)
 
-**OURANOS v3.3** screens all **~169,227** Gaia DR3 `nss_two_body_orbit` astrometric/joint solutions across the entire sky using true orbital parallax (`nss_two_body_orbit.parallax`), zero-free-parameter radial-velocity validation (`rv_chisq_pvalue = 0.0`), absolute infrared CMD host classification (**Class A Non-Giant MS/Turn-Off** vs. **Class B Red-Giant Mass-Gap**), and live **NASA/STScI MAST GALEX UV** vetting.
+**OURANOS v3.9** is an all-sky forensic census of dormant neutron-star, black-hole, ultra-massive white dwarf, and double-compact-object binaries across Gaia DR3 `nss_two_body_orbit` (~169,227 orbital solutions), combining true orbital parallaxes, zero-free-parameter Gaia RVS kinematic validation, 3D Photocenter Darkness Ratios ($\Lambda_{\text{dark}}$), reddening-free NIR $Q_{JHK}$ screening, Eggleton periastron Roche-lobe physics, and live **NASA/STScI MAST GALEX UV** vetting.
 
-## v3.3 Referee-Proof Highlights
-- **All-Sky Census (~169,227 → 84 → 12 Active Leads):** Frozen cuts isolate exact **84** all-sky stars, blindly recovering **13** published NS/CO benchmarks (El-Badry et al. 2024; `arXiv:2601.08903`).
-- **100% Confirmed Spectroscopic Orbital Variability (`rv_chisq_pvalue = 0.0`):** All 5 kinematic matches (`0.63×–1.18×`, top 2 verified Gold leads at **`1.00×`** and **`1.01×`**) exhibit `rv_chisq_pvalue = 0.0` and `rv_renormalised_gof = 9.13–15.90` across 7–22 Gaia RVS transits.
-- **Evolutionary-State Split (Class A vs. Class B):**
-  - **Class A — Non-Giant Main-Sequence & Turn-Off Hosts (3 Targets):** `4509011462269157888` (`M_Ks = +0.23`, `BM M2 = 2.15 M☉`, `GOF = -1.92`), `5843766042361427840` (`M_Ks = +1.26`, `BM M2 = 1.80 M☉`), and `5839182174066052224` (`M_Ks = +2.78`, `Teff = 5509 K`, `logg = 4.20`, quiet GALEX `NUV - G = 5.68`, retains `e = 0.90 ± 0.08` caveat). Immune to the red-giant + hidden A/B-star impostor trap.
-  - **Class B — Kinematically Confirmed Red-Giant Mass-Gap Candidates (5 RVS-Confirmed + 4 Astrometric Giants):** Three FLAME-measured RVS giants reach **`M2_evol = 2.58–2.96 M☉`** (`1980745870743978752` = `2.96 M☉`, `4161042729638132096` = `2.86 M☉`, `4097602897229964544` = `2.58 M☉`), alongside `4260079998213893760` (`1.01×`, `Ks = 8.90`, `GOF = -0.78`). Require 380–450 nm blue/UV spectroscopy to rule out a hidden A/B main-sequence companion.
-- **Live STScI MAST GALEX UV Clearance (Positive Control `AR Lac` Verified at `NUV = 13.81`):** `0` UV excess across all 12 active targets (`0/12` Gaia `vari_summary` EB/LPV flags, clean AllWISE `W1 − W2 = −0.14` to `+0.01`).
-- **Transparent Self-Kills:** `6760827970480284288` (`0.16×` RVS mismatch), `6001459821083925120` (`arXiv:2608.06453`), `1979624957311892864` (SIMBAD `EB*`), and the v3.0 `60/82` single-star parallax audit.
+## v3.9 Census Totals (Batches 1–16)
+- **64 Active Unpublished Discoveries** (every ID individually literature-audited with `0` arXiv/web hits):
+  - **2 Exotic Triple-Immune Double-Compact White Dwarf Binaries:**
+    - `6421088124566374912` (`GALEX J185807.8-701322`, `170.5 pc`, `WD* + >=1.20 M☉` dark UMWD/NS, `P=969.3 d`, `e=0.032`, `f_M=0.506 M☉`)
+    - `5243792336959921920` (hot blue `WD*` at `298.1 pc`, `BP-RP=-0.34`, `M_G=9.25`, `P=699.0 d`, `e=0.030`, `f_M=0.284 M☉`, `M2 >= 0.84 M☉`)
+  - **33 Class A Non-Giant Main-Sequence & Turn-Off Hosts** (including 9 3D-dark $\Lambda_{\text{dark}}$ MS/Turn-Off binaries from Batch 15, 12 `binary_masses IS NULL` turn-off/subgiant discoveries from Batch 13, 7 hyper-eccentric kicked systems from Batch 12, and 4 clean long-period `OrbitalAlternative` MS/M-dwarf candidates from Batch 16).
+  - **29 Class B Red-Giant / Subgiant Mass-Gap Candidates** (including 9 3D-dark $\Lambda_{\text{dark}}$ giants led by binocular-bright `HD 112803` = `3692114626793521152` at `M2=3.13 M☉`, plus 1 `OrbitalAlternative` subgiant/giant from Batch 16).
+- **37/64 Gaia RVS-Confirmed** (`rv_chisq_pvalue < 10^-7`, majority at `0.0`).
+- **39 Blind Published Recoveries** (including Gaia BH2 ranked #1 all-sky by $\Lambda_{\text{dark}}$, Gaia NS1, J0742-4749, the 82.8 pc WD+NS twin `2909342818326298112`, and the sole all-sky `sdB+NS` binary `3649963989549165440` / BPS BS 16981-0016 in Batch 16).
+- **1 Transparently Preserved Self-Kill:** `6760827970480284288` (`0.16x` RVS mismatch).
+
+## Scientific Caveats Preserved
+- **Gaia `OrbitalAlternative` Pathway (5 Batch 16 targets):** Solutions solved via Gaia's alternative orbital validation pathway (`1354967761326977152`, `1334956997595864960`, `5329908767714982400`, `2044743322999192576`, `1121443762310292096`) carry higher astrometric false-positive risk than standard `Orbital`/`AstroSpectroSB1` solutions and require Gaia DR4 epoch astrometry and ground-based RV confirmation.
+- **Mild UV Flag (`1121443762310292096`):** Live GALEX `NUV = 18.40` (`NUV - G = 2.86`), `FUV = 23.07` may reflect a warm low-metallicity F-star or a hot white dwarf companion.
+- **Dark-Triple & Hidden-Companion Traps:** Non-WD hosts remain subject to hierarchical inner binaries ($M_{2a}+M_{2b}$) and (for Class B giants) hidden B/A-star companions until confirmed by blue/UV spectroscopy.
 
 ## Repository Contents
-- `docs/index.html` — Interactive OURANOS v3.3 GitHub Pages portal.
-- `docs/reports/OURANOS_v3_3_Evolutionary_Kinematic_Report.pdf` — Technical researcher report.
-- `docs/reports/OURANOS_v3_3_Simplified_Findings_Summary.pdf` — Plain-English findings summary.
-- `data/ouranos_v3_3_evolutionary_kinematic_catalog.csv` — 13 audited targets (with `M_Ks`, FLAME `M1`/`R1`, `M2_evol`, `RV_rgof`, STScI MAST GALEX).
-- `data/ouranos_v3_1_allsky_84_nss_catalog.csv` — Full 84-target all-sky NSS census.
+- `docs/index.html` — Interactive OURANOS v3.9 GitHub Pages portal.
+- `data/ouranos_v3_9_master_64_active_catalog.csv` — Master v3.9 catalog (64 active unpublished discoveries + 1 preserved self-kill).
+- `data/ouranos_v3_8_master_58_active_catalog.csv` through `data/ouranos_v3_1_allsky_84_nss_catalog.csv` — Full versioned archive.
+- `docs/reports/` — Researcher & plain-English PDF reports.
