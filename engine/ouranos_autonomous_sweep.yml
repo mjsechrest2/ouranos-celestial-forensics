@@ -1,0 +1,62 @@
+name: OURANOS Autonomous All-Sky Sweep
+
+on:
+  schedule:
+    # Runs nightly at 03:00 UTC, advancing through 12 sky wedges automatically
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Discovery channel (j2_single_ms)'
+        required: true
+        default: 'j2_single_ms'
+      ra_min:
+        description: 'RA tile start (deg)'
+        required: true
+        default: '0'
+      ra_max:
+        description: 'RA tile end (deg)'
+        required: true
+        default: '30'
+
+permissions:
+  contents: write
+
+jobs:
+  autonomous-sky-sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout OURANOS repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compute nightly RA wedge & execute OURANOS Engine
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            RA_MIN="${{ github.event.inputs.ra_min }}"
+            RA_MAX="${{ github.event.inputs.ra_max }}"
+            CH="${{ github.event.inputs.channel }}"
+          else
+            DAY_MOD=$(( $(date +%-j) % 12 ))
+            RA_MIN=$(( DAY_MOD * 30 ))
+            RA_MAX=$(( RA_MIN + 30 ))
+            CH="j2_single_ms"
+          fi
+          echo "Sweeping Channel=$CH RA=[$RA_MIN, $RA_MAX)"
+          python3 engine/ouranos_engine.py \
+            --score-master data/ouranos_v4_4_master_81_active_catalog.csv \
+            --out-csv data/ouranos_v4_4_ranked_index.csv \
+            --sweep --channel "$CH" --ra-min "$RA_MIN" --ra-max "$RA_MAX" \
+            --out-dir data/staging
+
+      - name: Commit staged discoveries & updated rankings
+        run: |
+          git config user.name "ouranos-bot"
+          git config user.email "ouranos-bot@users.noreply.github.com"
+          git add data/staging/ data/ouranos_v4_4_ranked_index.csv
+          git diff --staged --quiet || git commit -m "OURANOS Autonomous Sweep: $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push

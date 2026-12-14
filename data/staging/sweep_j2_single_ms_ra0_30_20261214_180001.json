@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "20261214_180001",
+  "mirror": "irsa",
+  "channel": "j2_single_ms",
+  "ra_range": [
+    0.0,
+    30.0
+  ],
+  "raw_count": 25,
+  "clean_survivors": [
+    {
+      "source_id": "4925173727154423168",
+      "ra": "10.41226261843",
+      "dec": "-51.81061532739",
+      "b": "-65.24886931256",
+      "parallax": "4.9166",
+      "parallax_over_error": "449.5636",
+      "pmra": "17.291",
+      "pmdec": "1.358",
+      "phot_g_mean_mag": "12.381470",
+      "bp_rp": "1.104686",
+      "phot_g_n_obs": "552",
+      "phot_g_mean_flux_over_error": "749.74377",
+      "ruwe": "0.921",
+      "ipd_frac_multi_peak": "0",
+      "non_single_star": "0",
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "radial_velocity": "13.47",
+      "rv_nb_transits": "24",
+      "rv_expected_sig_to_noise": "32.5116",
+      "rv_amplitude_robust": "152.23",
+      "rv_chisq_pvalue": "0.000000",
+      "rv_renormalised_gof": "34.9998",
+      "vbroad": "",
+      "mg": "5.8397918114294232",
+      "d_pc": 203.4,
+      "dmg": -0.05,
+      "sig_g": 0.034,
+      "galex": {
+        "nuv": 18.2073174,
+        "fuv": -999
+      },
+      "tic": {
+        "ID": 469941956,
+        "TYC": "8030-00296-1",
+        "TWOMASS": "00413891-5148381"
+      },
+      "arxiv_hits": 0
+    },
+    {
+      "source_id": "2803454690312961152",
+      "ra": "10.86394326688",
+      "dec": "24.20853401687",
+      "b": "-38.62710301376",
+      "parallax": "4.9622",
+      "parallax_over_error": "310.4118",
+      "pmra": "13.000",
+      "pmdec": "-21.650",
+      "phot_g_mean_mag": "12.224109",
+      "bp_rp": "1.092144",
+      "phot_g_n_obs": "388",
+      "phot_g_mean_flux_over_error": "746.29517",
+      "ruwe": "1.069",
+      "ipd_frac_multi_peak": "0",
+      "non_single_star": "0",
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "radial_velocity": "-21.03",
+      "rv_nb_transits": "23",
+      "rv_expected_sig_to_noise": "37.1632",
+      "rv_amplitude_robust": "94.29",
+      "rv_chisq_pvalue": "0.000000",
+      "rv_renormalised_gof": "26.1775",
+      "vbroad": "",
+      "mg": "5.7024881893713157",
+      "d_pc": 201.5,
+      "dmg": -0.13,
+      "sig_g": 0.0287,
+      "galex": {
+        "nuv": 18.421896,
+        "fuv": 22.1914139
+      },
+      "tic": {
+        "ID": 400022823,
+        "TYC": "1738-00415-1",
+        "TWOMASS": "00432734+2412310"
+      },
+      "arxiv_hits": 0
+    }
+  ]
+}
