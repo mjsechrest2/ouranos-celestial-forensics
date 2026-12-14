@@ -1,18 +1,19 @@
-# OURANOS v3.9 — All-Sky Gaia DR3 Dark-Companion, Double-Compact WD & Mass-Gap Forensics
+# OURANOS v4.0 — All-Sky Gaia DR3 Dark-Companion, Double-Compact WD & Mass-Gap Forensics
 
 **Research by Michael Sechrest** · **Live Interactive Portal:** [https://mjsechrest2.github.io/ouranos-celestial-forensics/](https://mjsechrest2.github.io/ouranos-celestial-forensics/)
 
-**OURANOS v3.9** is an all-sky forensic census of dormant neutron-star, black-hole, ultra-massive white dwarf, and double-compact-object binaries across Gaia DR3 `nss_two_body_orbit` (~169,227 orbital solutions), combining true orbital parallaxes, zero-free-parameter Gaia RVS kinematic validation, 3D Photocenter Darkness Ratios ($\Lambda_{\text{dark}}$), reddening-free NIR $Q_{JHK}$ screening, Eggleton periastron Roche-lobe physics, and live **NASA/STScI MAST GALEX UV** vetting.
+**OURANOS v4.0** is an all-sky forensic census of dormant neutron-star, black-hole, ultra-massive white dwarf, and double-compact-object binaries across Gaia DR3 `nss_two_body_orbit` (~169,227 orbital solutions), combining true orbital parallaxes, zero-free-parameter Gaia RVS kinematic validation, 3D Photocenter Darkness Ratios ($\Lambda_{\text{dark}}$), reddening-free NIR $Q_{JHK}$ screening, Eggleton periastron Roche-lobe physics, and live **NASA/STScI MAST GALEX UV** vetting.
 
-## v3.9 Census Totals (Batches 1–16)
-- **64 Active Unpublished Discoveries** (every ID individually literature-audited with `0` arXiv/web hits):
-  - **2 Exotic Triple-Immune Double-Compact White Dwarf Binaries:**
+## v4.0 Census Totals (Batches 1–17)
+- **67 Active Unpublished Discoveries** (every ID individually literature-audited with `0` arXiv/web hits):
+  - **5 Exotic Triple-Immune Double-Compact White Dwarf Candidates (2 Orbit-Solved + 3 Nearby DR4-Priority High-RUWE WDs):**
     - `6421088124566374912` (`GALEX J185807.8-701322`, `170.5 pc`, `WD* + >=1.20 M☉` dark UMWD/NS, `P=969.3 d`, `e=0.032`, `f_M=0.506 M☉`)
     - `5243792336959921920` (hot blue `WD*` at `298.1 pc`, `BP-RP=-0.34`, `M_G=9.25`, `P=699.0 d`, `e=0.030`, `f_M=0.284 M☉`, `M2 >= 0.84 M☉`)
+    - **Batch 17 Nearby DR4-Priority Isolated High-RUWE WDs (`non_single_star=0`, `0 AllWISE`, `0` neighbors `<5"`, unsolved DR3 orbits):** `6646462410253708800` (`98.9 pc`, `RUWE=2.83`), `6753112289370768128` (`64.7 pc`, `RUWE=2.61`), `1124895232389190784` (`102.1 pc`, `RUWE=2.56`)
   - **33 Class A Non-Giant Main-Sequence & Turn-Off Hosts** (including 9 3D-dark $\Lambda_{\text{dark}}$ MS/Turn-Off binaries from Batch 15, 12 `binary_masses IS NULL` turn-off/subgiant discoveries from Batch 13, 7 hyper-eccentric kicked systems from Batch 12, and 4 clean long-period `OrbitalAlternative` MS/M-dwarf candidates from Batch 16).
   - **29 Class B Red-Giant / Subgiant Mass-Gap Candidates** (including 9 3D-dark $\Lambda_{\text{dark}}$ giants led by binocular-bright `HD 112803` = `3692114626793521152` at `M2=3.13 M☉`, plus 1 `OrbitalAlternative` subgiant/giant from Batch 16).
-- **37/64 Gaia RVS-Confirmed** (`rv_chisq_pvalue < 10^-7`, majority at `0.0`).
-- **39 Blind Published Recoveries** (including Gaia BH2 ranked #1 all-sky by $\Lambda_{\text{dark}}$, Gaia NS1, J0742-4749, the 82.8 pc WD+NS twin `2909342818326298112`, and the sole all-sky `sdB+NS` binary `3649963989549165440` / BPS BS 16981-0016 in Batch 16).
+- **37/67 Gaia RVS-Confirmed** (`rv_chisq_pvalue < 10^-7`, majority at `0.0`).
+- **40 Blind Published Recoveries** (including Batch 17's Dec 2026 accelerating WD binary `5793586530680665088`) (including Gaia BH2 ranked #1 all-sky by $\Lambda_{\text{dark}}$, Gaia NS1, J0742-4749, the 82.8 pc WD+NS twin `2909342818326298112`, and the sole all-sky `sdB+NS` binary `3649963989549165440` / BPS BS 16981-0016 in Batch 16).
 - **1 Transparently Preserved Self-Kill:** `6760827970480284288` (`0.16x` RVS mismatch).
 
 ## Scientific Caveats Preserved
@@ -22,7 +23,8 @@
 
 ## Repository Contents
 - `docs/index.html` — Interactive OURANOS v3.9 GitHub Pages portal.
-- `data/ouranos_v3_9_master_64_active_catalog.csv` — Master v3.9 catalog (64 active unpublished discoveries + 1 preserved self-kill).
+- `data/ouranos_v4_0_master_67_active_catalog.csv` — Master v4.0 catalog (67 active unpublished discoveries + 1 preserved self-kill).
+- `data/ouranos_v3_9_master_64_active_catalog.csv` — Master v3.9 catalog (archived).
 - `data/ouranos_v3_8_master_58_active_catalog.csv` through `data/ouranos_v3_1_allsky_84_nss_catalog.csv` — Full versioned archive.
 - `docs/reports/OURANOS_v3_9_AllSky_Master_Report.pdf` — Referee-grade OURANOS v3.9 Technical Dossier (64 Active Discoveries, 39 Blind Recoveries).
 - `docs/reports/OURANOS_v3_9_Simplified_Findings_Summary.pdf` — Plain-English OURANOS v3.9 Findings Summary.
