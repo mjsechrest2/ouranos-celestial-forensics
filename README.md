@@ -26,5 +26,5 @@
 - `data/ouranos_v4_0_master_67_active_catalog.csv` — Master v4.0 catalog (67 active unpublished discoveries + 1 preserved self-kill).
 - `data/ouranos_v3_9_master_64_active_catalog.csv` — Master v3.9 catalog (archived).
 - `data/ouranos_v3_8_master_58_active_catalog.csv` through `data/ouranos_v3_1_allsky_84_nss_catalog.csv` — Full versioned archive.
-- `docs/reports/OURANOS_v3_9_AllSky_Master_Report.pdf` — Referee-grade OURANOS v3.9 Technical Dossier (64 Active Discoveries, 39 Blind Recoveries).
-- `docs/reports/OURANOS_v3_9_Simplified_Findings_Summary.pdf` — Plain-English OURANOS v3.9 Findings Summary.
+- `docs/reports/OURANOS_v4_0_AllSky_Master_Report.pdf` — Referee-grade OURANOS v4.0 Technical Dossier (67 Active Discoveries, 40 Blind Recoveries).
+- `docs/reports/OURANOS_v4_0_Simplified_Findings_Summary.pdf` — Plain-English OURANOS v4.0 Findings Summary.
