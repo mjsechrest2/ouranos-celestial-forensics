@@ -24,4 +24,5 @@
 - `docs/index.html` — Interactive OURANOS v3.9 GitHub Pages portal.
 - `data/ouranos_v3_9_master_64_active_catalog.csv` — Master v3.9 catalog (64 active unpublished discoveries + 1 preserved self-kill).
 - `data/ouranos_v3_8_master_58_active_catalog.csv` through `data/ouranos_v3_1_allsky_84_nss_catalog.csv` — Full versioned archive.
-- `docs/reports/` — Researcher & plain-English PDF reports.
+- `docs/reports/OURANOS_v3_9_AllSky_Master_Report.pdf` — Referee-grade OURANOS v3.9 Technical Dossier (64 Active Discoveries, 39 Blind Recoveries).
+- `docs/reports/OURANOS_v3_9_Simplified_Findings_Summary.pdf` — Plain-English OURANOS v3.9 Findings Summary.
