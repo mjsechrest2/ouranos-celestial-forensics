@@ -32,7 +32,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-ENGINE_VERSION = '2.0.0'
+ENGINE_VERSION = '2.1.0'
 UA = 'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)'
 
 MIRRORS = {
@@ -113,6 +113,27 @@ def tap_query(mirror_cfg, adql, timeout=75, retries=2):
             if attempt + 1 < retries:
                 time.sleep(2)
     raise last_err
+
+
+
+def check_neighbors_5arcsec(mirror_cfg, ra, dec, source_id):
+    """Automated 5-arcsec Gaia DR3 crowding/blend check."""
+    q = translate_adql(
+        f"SELECT source_id FROM {{TABLE_SOURCE}} WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, 0.0014))",
+        mirror_cfg
+    )
+    rows = tap_query(mirror_cfg, q, timeout=30)
+    return [r['source_id'] for r in rows if str(r['source_id']) != str(source_id)]
+
+
+def check_allwise_matches(mirror_cfg, source_ids):
+    """Return set of source_ids with an AllWISE cross-match (M-dwarf/IR-companion purge for WDs)."""
+    if not source_ids:
+        return set()
+    id_str = ','.join(str(x) for x in source_ids)
+    q = translate_adql(f"SELECT source_id FROM {{TABLE_ALLWISE}} WHERE source_id IN ({id_str})", mirror_cfg)
+    rows = tap_query(mirror_cfg, q, timeout=30)
+    return set(str(r['source_id']) for r in rows)
 
 
 def empirical_ms_mg(bprp):
@@ -422,6 +443,32 @@ def build_channel_adql(channel, ra_min, ra_max):
           AND (4.74047 * SQRT(pmra*pmra + pmdec*pmdec) / parallax) >= 150.0
         ORDER BY rv_amplitude_robust DESC
         """
+    elif channel == 'j1_dr4_wd':
+        return f"""
+        SELECT TOP 25
+          source_id, ra, dec, b, parallax, parallax_over_error, pmra, pmdec,
+          phot_g_mean_mag, bp_rp, phot_bp_rp_excess_factor, phot_g_n_obs, phot_g_mean_flux_over_error,
+          ruwe, astrometric_excess_noise, astrometric_excess_noise_sig,
+          ipd_frac_multi_peak, ipd_gof_harmonic_amplitude, visibility_periods_used,
+          non_single_star, phot_variable_flag,
+          (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) AS mg
+        FROM {{TABLE_SOURCE}}
+        WHERE ra >= {ra_min} AND ra < {ra_max}
+          AND parallax >= 5.0
+          AND parallax_over_error >= 12.0
+          AND ABS(b) >= 20.0
+          AND phot_g_mean_mag BETWEEN 14.5 AND 18.0
+          AND (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) >= 9.5
+          AND bp_rp BETWEEN -0.6 AND 0.6
+          AND phot_bp_rp_excess_factor < 1.35
+          AND non_single_star = 0
+          AND ruwe >= 2.5
+          AND astrometric_excess_noise_sig >= 20.0
+          AND ipd_frac_multi_peak = 0
+          AND ipd_gof_harmonic_amplitude < 0.15
+          AND visibility_periods_used >= 12
+        ORDER BY astrometric_excess_noise_sig DESC
+        """
     else:
         raise ValueError(f"Unsupported channel: {channel}")
 
@@ -444,9 +491,12 @@ def run_multi_channel_sweep(channels, ra_min=0.0, ra_max=30.0, master_csv=None, 
             print(f"  [WARN] Channel {ch} RA=[{ra_min},{ra_max}) failed: {e}")
             continue
 
+        allwise_set = check_allwise_matches(m_cfg, [x['source_id'] for x in raw]) if (ch == 'j1_dr4_wd' and raw) else set()
         survivors = []
         skipped_dup = 0
         for r in raw:
+            if ch == 'j1_dr4_wd' and str(r['source_id']).strip() in allwise_set:
+                continue
             sid = str(r['source_id']).strip()
             if sid in known_ids:
                 skipped_dup += 1
@@ -463,6 +513,11 @@ def run_multi_channel_sweep(channels, ra_min=0.0, ra_max=30.0, master_csv=None, 
                 if sig_g > 0.015:
                     continue
             ra, dec = float(r['ra']), float(r['dec'])
+            try:
+                if check_neighbors_5arcsec(m_cfg, ra, dec, sid):
+                    continue
+            except Exception:
+                r['neighbor_check_note'] = 'TIMEOUT_RETRY_NEEDED'
             g = query_mast('Mast.Galex.Catalog', ra, dec)
             t = query_mast('Mast.Catalogs.Tic.Cone', ra, dec)
             arxiv_pre = check_arxiv_preliminary(sid)

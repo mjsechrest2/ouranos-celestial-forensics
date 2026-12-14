@@ -43,3 +43,8 @@
 
 ### Batch 21 (v4.4 — NASA IRSA Channel J7 Gaia BH3-Style High-Velocity Halo Red Giants)
 - **+3 Class B Gaia BH3-Style Non-Pulsating (`σ_G <= 0.005 mag`), FUV-Dark Halo Red Giants (`v_3D = 204–319 km/s`, `0` papers):** `803150397496629504` (`TYC 2993-01067-1`, `610.8 pc`, `v_3D = 318.6 km/s`, **both** `RUWE=3.96`/`0.379 AU` wobble AND RVS-confirmed `24` transits `rv_p=0.0`), `2289558318591369728` (`1083.8 pc`, `v_3D = 251.5 km/s`, `RV_amp = 67.9 km/s` across `19` transits), and `6116768904005921024` (`747.1 pc`, `v_3D = 203.6 km/s`, `RUWE=7.22`, `0.479 AU` wobble, `0` GALEX, DR4 priority).
+
+### OURANOS Engine v2.1 & Referee-Grade Hardening
+- **Single-Source-of-Truth Portal:** All KPI cards, filter pills, protocol counts, and chart headers in `docs/index.html` hydrate dynamically from `PRIORITY_DATA` (`data/ouranos_v4_4_ranked_index.csv`).
+- **Evidence-First Heuristic Score (0–100, non-Bayesian):** Orbit-solved mass-function & 3D-darkness/kinematic verification strictly dominates; all unsolved DR3 orbits are hard-capped `<= 74.0`.
+- **Gated Multi-Channel Autonomous Pipeline (`engine/ouranos_engine.py` + `.github/workflows/ouranos_autonomous_sweep.yml`):** Includes live golden-query & invariant tests (`--run-tests`), 4 channels (`j1_dr4_wd` with AllWISE purge, `j2_single_ms`, `j5_halo_kick`, `j7_bh3_giant`), 5-arcsec Gaia DR3 neighbor cone check, cross-tile/cross-channel deduplication, per-row provenance, and a strict staging gate (`data/staging/`).
