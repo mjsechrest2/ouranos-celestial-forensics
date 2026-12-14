@@ -1,4 +1,4 @@
-name: OURANOS Autonomous All-Sky Sweep
+name: OURANOS Autonomous All-Sky Sweep (Gated)
 
 on:
   schedule:
@@ -6,10 +6,10 @@ on:
     - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
-      channel:
-        description: 'Discovery channel (j2_single_ms)'
+      channels:
+        description: 'Comma-separated channels (j2_single_ms,j7_bh3_giant,j5_halo_kick)'
         required: true
-        default: 'j2_single_ms'
+        default: 'j2_single_ms,j7_bh3_giant,j5_halo_kick'
       ra_min:
         description: 'RA tile start (deg)'
         required: true
@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 jobs:
-  autonomous-sky-sweep:
+  gated-autonomous-sky-sweep:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout OURANOS repository
@@ -34,29 +34,30 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Compute nightly RA wedge & execute OURANOS Engine
+      - name: Run Golden-Query & Invariant Gate + Multi-Channel Staged Sweep
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             RA_MIN="${{ github.event.inputs.ra_min }}"
             RA_MAX="${{ github.event.inputs.ra_max }}"
-            CH="${{ github.event.inputs.channel }}"
+            CHS="${{ github.event.inputs.channels }}"
           else
             DAY_MOD=$(( $(date +%-j) % 12 ))
             RA_MIN=$(( DAY_MOD * 30 ))
             RA_MAX=$(( RA_MIN + 30 ))
-            CH="j2_single_ms"
+            CHS="j2_single_ms,j7_bh3_giant,j5_halo_kick"
           fi
-          echo "Sweeping Channel=$CH RA=[$RA_MIN, $RA_MAX)"
+          echo "Gated Sweep: Channels=$CHS RA=[$RA_MIN, $RA_MAX)"
           python3 engine/ouranos_engine.py \
+            --run-tests \
             --score-master data/ouranos_v4_4_master_81_active_catalog.csv \
             --out-csv data/ouranos_v4_4_ranked_index.csv \
-            --sweep --channel "$CH" --ra-min "$RA_MIN" --ra-max "$RA_MAX" \
+            --sweep --channels "$CHS" --ra-min "$RA_MIN" --ra-max "$RA_MAX" \
             --out-dir data/staging
 
-      - name: Commit staged discoveries & updated rankings
+      - name: Commit ONLY staged candidates & refreshed heuristic rankings (never auto-merge master)
         run: |
           git config user.name "ouranos-bot"
           git config user.email "ouranos-bot@users.noreply.github.com"
           git add data/staging/ data/ouranos_v4_4_ranked_index.csv
-          git diff --staged --quiet || git commit -m "OURANOS Autonomous Sweep: $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git diff --staged --quiet || git commit -m "OURANOS Gated Sweep: $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
