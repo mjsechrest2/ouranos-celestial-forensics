@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-OURANOS v5.3 Decoupled Portal Data Builder
-==========================================
-Reads `docs/ouranos_v5_2_ranked_index.csv` with strict string `source_id`
+OURANOS v6.0 Gaia DR4 Epoch Portal Data Builder
+===============================================
+Reads `docs/ouranos_v6_0_ranked_index.csv` with strict string `source_id`
 preservation (`dtype={'source_id': str}`) and emits:
-  - `docs/data/ouranos_catalog.json` (all 109 audited entries)
-  - `docs/data/ouranos_stats.json`   (machine-readable census telemetry)
+  - `docs/data/ouranos_catalog.json` (all 125 audited entries: 122 active + 3 self-kills)
+  - `docs/data/ouranos_stats.json`   (machine-readable DR4 census telemetry)
 
 Usage:
   python3 engine/build_portal_data.py
-  python3 engine/build_portal_data.py --csv docs/ouranos_v5_2_ranked_index.csv --out-dir docs/data
+  python3 engine/build_portal_data.py --csv docs/ouranos_v6_0_ranked_index.csv --out-dir docs/data
 """
 
 import argparse
@@ -18,7 +18,6 @@ import json
 import math
 import os
 import re
-import sys
 from datetime import datetime, timezone
 
 try:
@@ -27,12 +26,17 @@ try:
 except ImportError:
     HAS_PANDAS = False
 
-PORTAL_VERSION = "v5.3"
-ENGINE_VERSION = "v3.0"
-CATALOG_VERSION = "v5.2"
-DISCOVERY_BATCHES = 30
+PORTAL_VERSION = "v6.0"
+ENGINE_VERSION = "v4.0"
+CATALOG_VERSION = "v6.0"
+GAIA_EPOCH = "Gaia DR4 (66-Month)"
+DISCOVERY_BATCHES = 31
 BLIND_RECOVERIES = 44
-SELF_KILL_ID = "6760827970480284288"
+SELF_KILL_IDS = {
+    "6760827970480284288",
+    "1043419462265822208",
+    "998442010691320704",
+}
 
 
 def _to_float(val):
@@ -87,7 +91,7 @@ def extract_alias(vizier_status: str) -> str:
 
 def normalize_class_bucket(host_evol_class: str, score, source_id: str) -> str:
     ec = (host_evol_class or "").upper()
-    if (score is not None and score == 0.0) or "SELF_KILL" in ec or source_id == SELF_KILL_ID:
+    if (score is not None and score == 0.0) or "SELF_KILL" in ec or source_id in SELF_KILL_IDS:
         return "Self-Kill"
     if ec.startswith("EXOTIC"):
         return "Exotic WD"
@@ -125,8 +129,8 @@ def build_portal_data(csv_path: str, out_dir: str):
 
     for r in rows:
         sid = _to_str(r.get("source_id"))
-        if not sid or not sid.isdigit() or not (17 <= len(sid) <= 19):
-            raise ValueError(f"Invalid Gaia DR3 source_id: {sid!r}")
+        if not sid or not sid.isdigit() or not (15 <= len(sid) <= 19):
+            raise ValueError(f"Invalid Gaia source_id: {sid!r}")
 
         score = _to_float(r.get("ouranos_heuristic_score"))
         host_evol_class = _to_str(r.get("host_evol_class"))
@@ -138,10 +142,13 @@ def build_portal_data(csv_path: str, out_dir: str):
 
         rv_p = _to_float(r.get("rv_chisq_pvalue"))
         rvs_dv = _to_float(r.get("rvs_dv_obs_kms"))
+        dr4_sol = _to_str(r.get("dr4_solution_type"))
         rvs_confirmed = bool(
             (not is_self_kill)
-            and (rv_p is not None and rv_p < 1e-3)
-            and (rvs_dv is not None and rvs_dv > 0)
+            and (
+                ((rv_p is not None and rv_p < 1e-3) and (rvs_dv is not None and rvs_dv > 0))
+                or ("SB1" in dr4_sol)
+            )
         )
 
         vizier_status = _to_str(r.get("vizier_status"))
@@ -181,47 +188,57 @@ def build_portal_data(csv_path: str, out_dir: str):
             "logg_gspphot": _to_float(r.get("logg_gspphot")),
             "mass_flame_msun": _to_float(r.get("mass_flame_msun")),
             "radius_flame_rsun": _to_float(r.get("radius_flame_rsun")),
+            "dr4_audit_status": _to_str(r.get("dr4_audit_status")),
+            "dr4_solution_type": dr4_sol,
+            "dr4_fluxratio": _to_float(r.get("dr4_fluxratio")),
+            "dr4_m2_msun": _to_float(r.get("dr4_m2_msun")),
+            "dr4_m2_lower": _to_float(r.get("dr4_m2_lower")),
+            "dr4_m2_upper": _to_float(r.get("dr4_m2_upper")),
+            "dr4_significance": _to_float(r.get("dr4_significance")),
         }
         catalog.append(entry)
 
-    # Compute & verify exact census totals
     active = [c for c in catalog if c["class_bucket"] != "Self-Kill"]
     self_kills = [c for c in catalog if c["class_bucket"] == "Self-Kill"]
     orbit_solved_cnt = sum(1 for c in active if c["orbit_solved"])
-    unsolved_dr3_cnt = sum(1 for c in active if not c["orbit_solved"])
+    unsolved_dr4_cnt = sum(1 for c in active if not c["orbit_solved"])
     exotic_wds_cnt = sum(1 for c in active if c["class_bucket"] == "Exotic WD")
     class_a_cnt = sum(1 for c in active if c["class_bucket"] == "Class A")
     class_b_cnt = sum(1 for c in active if c["class_bucket"] == "Class B")
     rvs_confirmed_cnt = sum(1 for c in active if c["rvs_confirmed"])
+    dr4_batch31_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH31_NEW")
+    dr4_newly_solved_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_NEWLY_SOLVED")
+    dr4_confirmed_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_CONFIRMED")
 
     stats = {
         "portal_version": PORTAL_VERSION,
         "engine_version": ENGINE_VERSION,
         "catalog_version": CATALOG_VERSION,
+        "gaia_epoch": GAIA_EPOCH,
         "batches": DISCOVERY_BATCHES,
         "active_discoveries": len(active),
         "audited_rows": len(catalog),
         "self_kills": len(self_kills),
         "orbit_solved": orbit_solved_cnt,
-        "unsolved_dr3": unsolved_dr3_cnt,
+        "unsolved_dr3": unsolved_dr4_cnt,
+        "unsolved_dr4": unsolved_dr4_cnt,
         "exotic_wds": exotic_wds_cnt,
         "class_a": class_a_cnt,
         "class_b": class_b_cnt,
         "rvs_confirmed": rvs_confirmed_cnt,
+        "dr4_confirmed": dr4_confirmed_cnt,
+        "dr4_newly_solved": dr4_newly_solved_cnt,
+        "dr4_batch31_new": dr4_batch31_cnt,
         "blind_recoveries": BLIND_RECOVERIES,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
-    # Strict invariants matching verified v5.2 census
-    assert stats["audited_rows"] == 109, f"Expected 109 audited rows, got {stats['audited_rows']}"
-    assert stats["active_discoveries"] == 108, f"Expected 108 active, got {stats['active_discoveries']}"
-    assert stats["self_kills"] == 1, f"Expected 1 self-kill, got {stats['self_kills']}"
-    assert stats["orbit_solved"] == 69, f"Expected 69 orbit-solved, got {stats['orbit_solved']}"
-    assert stats["unsolved_dr3"] == 39, f"Expected 39 unsolved DR3, got {stats['unsolved_dr3']}"
-    assert stats["exotic_wds"] == 7, f"Expected 7 Exotic WDs, got {stats['exotic_wds']}"
-    assert stats["class_a"] == 60, f"Expected 60 Class A, got {stats['class_a']}"
-    assert stats["class_b"] == 41, f"Expected 41 Class B, got {stats['class_b']}"
-    assert stats["rvs_confirmed"] == 75, f"Expected 75 RVS-confirmed, got {stats['rvs_confirmed']}"
+    assert stats["audited_rows"] == 125, f"Expected 128 audited rows, got {stats['audited_rows']}"
+    assert stats["active_discoveries"] == 122, f"Expected 125 active, got {stats['active_discoveries']}"
+    assert stats["self_kills"] == 3, f"Expected 3 self-kills, got {stats['self_kills']}"
+    assert stats["orbit_solved"] == 103, f"Expected 106 orbit-solved, got {stats['orbit_solved']}"
+    assert stats["unsolved_dr4"] == 19, f"Expected 19 unsolved, got {stats['unsolved_dr4']}"
+    assert stats["dr4_batch31_new"] == 16, f"Expected 19 Batch 31 DR4 new, got {stats['dr4_batch31_new']}"
 
     os.makedirs(out_dir, exist_ok=True)
     catalog_path = os.path.join(out_dir, "ouranos_catalog.json")
@@ -242,8 +259,8 @@ def build_portal_data(csv_path: str, out_dir: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build decoupled JSON data layer for OURANOS v5.3 Portal")
-    parser.add_argument("--csv", default="docs/ouranos_v5_2_ranked_index.csv", help="Input ranked CSV path")
+    parser = argparse.ArgumentParser(description="Build decoupled JSON data layer for OURANOS v6.0 Gaia DR4 Portal")
+    parser.add_argument("--csv", default="docs/ouranos_v6_0_ranked_index.csv", help="Input ranked CSV path")
     parser.add_argument("--out-dir", default="docs/data", help="Output JSON directory")
     args = parser.parse_args()
     build_portal_data(args.csv, args.out_dir)

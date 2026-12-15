@@ -1,4 +1,4 @@
-name: OURANOS Autonomous All-Sky Sweep (Gated · Engine v3.0)
+name: OURANOS Autonomous All-Sky Sweep (Gated · Engine v4.0)
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       channels:
-        description: 'Comma-separated Engine v3.0 channels (e.g. j2_single_ms,j7_bh3_giant,j5_halo_kick,j8_kdyn_dual_ms)'
+        description: 'Comma-separated Engine v4.0 channels (e.g. j2_single_ms,j7_bh3_giant,j5_halo_kick,j8_kdyn_dual_ms)'
         required: true
         default: 'j2_single_ms,j7_bh3_giant,j5_halo_kick'
       ra_min:
@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Rebuild Decoupled Portal JSON & Run Engine v3.0 Catalog Audit Gate
+      - name: Rebuild Decoupled Portal JSON & Run Engine v4.0 Catalog Audit Gate
         run: |
           python3 engine/build_portal_data.py
           python3 engine/ouranos_engine.py --audit-catalog
@@ -51,11 +51,11 @@ jobs:
             RA_MAX=$(( RA_MIN + 30 ))
             CHS="j2_single_ms,j7_bh3_giant,j5_halo_kick"
           fi
-          echo "Engine v3.0 Gated Sweep: Channels=$CHS RA=[$RA_MIN, $RA_MAX)"
+          echo "Engine v4.0 Gated Sweep: Channels=$CHS RA=[$RA_MIN, $RA_MAX)"
           python3 engine/ouranos_engine.py \
             --run-tests \
-            --score-master data/ouranos_v5_2_master_108_active_catalog.csv \
-            --out-csv data/ouranos_v5_2_ranked_index.csv \
+            --score-master data/ouranos_v6_0_master_122_active_catalog.csv \
+            --out-csv data/ouranos_v6_0_ranked_index.csv \
             --sweep --channels "$CHS" --ra-min "$RA_MIN" --ra-max "$RA_MAX" \
             --out-dir data/staging
 
@@ -63,6 +63,6 @@ jobs:
         run: |
           git config user.name "ouranos-bot"
           git config user.email "ouranos-bot@users.noreply.github.com"
-          git add data/staging/ data/ouranos_v5_2_ranked_index.csv docs/data/ouranos_catalog.json docs/data/ouranos_stats.json
-          git diff --staged --quiet || git commit -m "OURANOS Engine v3.0 Gated Sweep: $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git add data/staging/ data/ouranos_v6_0_ranked_index.csv docs/data/ouranos_catalog.json docs/data/ouranos_stats.json
+          git diff --staged --quiet || git commit -m "OURANOS Engine v4.0 Gated Sweep: $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push

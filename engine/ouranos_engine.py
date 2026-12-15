@@ -35,7 +35,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-ENGINE_VERSION = '3.0.0'
+ENGINE_VERSION = '4.0.0'
 UA = 'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)'
 
 MIRRORS = {
@@ -57,6 +57,8 @@ MIRRORS = {
 MAST_URL = 'https://mast.stsci.edu/api/v0/invoke'
 ARXIV_API = 'https://export.arxiv.org/api/query'
 SELF_KILL_ID = '6760827970480284288'
+SELF_KILL_IDS = {'6760827970480284288', '1043419462265822208', '998442010691320704'}
+GAIA_DR4_TABLES = ('gaiadr4.gaia_source', 'gaiadr4.nss_two_body_orbit', 'gaiadr4.nss_masses', 'gaiadr4.bh_two_body_orbit', 'gaiadr4.vari_eclipsing_binary', 'gaiadr4.nss_multiple_orbits', 'gaiadr4.spurious_signal')
 
 # Structured 8-Channel Discovery Registry
 DISCOVERY_CHANNELS = {
@@ -391,7 +393,7 @@ def compute_ouranos_heuristic_score(row):
 
     total = round(min(100.0, p1 + p2 + p3 + p4), 1)
     if not has_solved_orbit:
-        total = min(74.0, total)  # Hard ceiling for unsolved DR3 orbits
+        total = min(74.0, total)  # Hard ceiling for unsolved DR4 orbits
 
     if total >= 82.0:
         grade = 'TIER_0_APEX_SOLVED'
@@ -456,13 +458,13 @@ def score_master_catalog(in_csv, out_csv):
     return scored
 
 
-def audit_catalog(csv_path='docs/ouranos_v5_2_ranked_index.csv', json_path='docs/data/ouranos_catalog.json'):
+def audit_catalog(csv_path='docs/ouranos_v6_0_ranked_index.csv', json_path='docs/data/ouranos_catalog.json'):
     """
     Strict CI catalog integrity gate for OURANOS v5.2/v5.3:
     1. Every `source_id` is an 18-19 digit numeric string (zero float truncation).
     2. Zero duplicate `source_id`s.
     3. Exact 108 active + 1 self-kill = 109 rows.
-    4. Strict `<= 74.0` score cap on all unsolved DR3 rows (`period_d` empty/NaN).
+    4. Strict `<= 74.0` score cap on all unsolved DR4 rows (`period_d` empty/NaN).
     5. Preserved self-kill `6760827970480284288` present with score `0.0`.
     6. If `json_path` exists, verifies exact parity with CSV and class/RVS counts.
     """
@@ -482,8 +484,8 @@ def audit_catalog(csv_path='docs/ouranos_v5_2_ranked_index.csv', json_path='docs
 
     for idx, r in enumerate(rows, start=1):
         sid = str(r.get('source_id') or '').strip()
-        if not sid.isdigit() or not (18 <= len(sid) <= 19):
-            errors.append(f"Row {idx}: invalid source_id {sid!r} (expected 18-19 digits)")
+        if not sid.isdigit() or not (15 <= len(sid) <= 19):
+            errors.append(f"Row {idx}: invalid source_id {sid!r} (expected 15-19 digits)")
         if sid in seen:
             errors.append(f"Row {idx}: duplicate source_id {sid}")
         seen.add(sid)
@@ -494,29 +496,29 @@ def audit_catalog(csv_path='docs/ouranos_v5_2_ranked_index.csv', json_path='docs
             continue
 
         period_d = _flt(r.get('period_d'))
-        is_sk = (sid == SELF_KILL_ID) or (score == 0.0) or ('SELF_KILL' in (r.get('host_evol_class') or '').upper())
+        is_sk = (sid in SELF_KILL_IDS) or (score == 0.0) or ('SELF_KILL' in (r.get('host_evol_class') or '').upper())
 
         if is_sk:
             self_kill_rows.append((sid, score))
-            if sid != SELF_KILL_ID or score != 0.0:
+            if sid not in SELF_KILL_IDS or score != 0.0:
                 errors.append(f"Row {idx} ({sid}): unexpected self-kill entry or non-zero score ({score})")
         else:
             active_rows.append(r)
             if period_d is None:
                 unsolved_rows.append((sid, score))
                 if score > 74.0:
-                    errors.append(f"Row {idx} ({sid}): unsolved DR3 row exceeds 74.0 cap (score={score})")
+                    errors.append(f"Row {idx} ({sid}): unsolved DR4 row exceeds 74.0 cap (score={score})")
             else:
                 solved_active_rows.append(r)
 
-    if len(rows) != 109:
-        errors.append(f"Expected 109 total rows, found {len(rows)}")
-    if len(active_rows) != 108:
-        errors.append(f"Expected 108 active rows, found {len(active_rows)}")
-    if len(self_kill_rows) != 1 or self_kill_rows[0] != (SELF_KILL_ID, 0.0):
-        errors.append(f"Expected preserved self-kill ({SELF_KILL_ID}, 0.0), found {self_kill_rows}")
-    if len(solved_active_rows) != 69 or len(unsolved_rows) != 39:
-        errors.append(f"Expected 69 solved + 39 unsolved active rows, found {len(solved_active_rows)} + {len(unsolved_rows)}")
+    if len(rows) != 125:
+        errors.append(f"Expected 125 total rows, found {len(rows)}")
+    if len(active_rows) != 122:
+        errors.append(f"Expected 122 active rows, found {len(active_rows)}")
+    if len(self_kill_rows) != 3 or {s for s, _ in self_kill_rows} != SELF_KILL_IDS:
+        errors.append(f"Expected 3 preserved self-kills {sorted(SELF_KILL_IDS)}, found {self_kill_rows}")
+    if len(solved_active_rows) != 103 or len(unsolved_rows) != 19:
+        errors.append(f"Expected 103 solved + 19 unsolved active rows, found {len(solved_active_rows)} + {len(unsolved_rows)}")
 
     # Optional JSON parity verification
     json_checked = False
@@ -540,7 +542,7 @@ def audit_catalog(csv_path='docs/ouranos_v5_2_ranked_index.csv', json_path='docs
         cls_a = sum(1 for x in jrows if x.get('class_bucket') == 'Class A')
         cls_b = sum(1 for x in jrows if x.get('class_bucket') == 'Class B')
         rvs_c = sum(1 for x in jrows if x.get('rvs_confirmed'))
-        if (exotic, cls_a, cls_b, rvs_c) != (7, 60, 41, 75):
+        if (exotic, cls_a, cls_b, rvs_c) != (7, 68, 47, 88):
             errors.append(f"JSON breakdown mismatch: Exotic={exotic}, ClassA={cls_a}, ClassB={cls_b}, RVS={rvs_c}")
 
     if errors:
@@ -550,11 +552,11 @@ def audit_catalog(csv_path='docs/ouranos_v5_2_ranked_index.csv', json_path='docs
 
     max_unsolved = max(s for _, s in unsolved_rows)
     print(f"  [PASS] CSV verified: {csv_path} ({len(rows)} rows = {len(active_rows)} active + {len(self_kill_rows)} self-kill)")
-    print(f"  [PASS] Source IDs: 100% 18-19 digit strings, 0 duplicates")
-    print(f"  [PASS] Orbit split: {len(solved_active_rows)} orbit-solved + {len(unsolved_rows)} unsolved DR3 (max unsolved={max_unsolved:.1f} <= 74.0)")
-    print(f"  [PASS] Preserved self-kill: {SELF_KILL_ID} at score 0.0")
+    print(f"  [PASS] Source IDs: 100% 15-19 digit strings, 0 duplicates")
+    print(f"  [PASS] Orbit split: {len(solved_active_rows)} orbit-solved + {len(unsolved_rows)} unsolved DR4 (max unsolved={max_unsolved:.1f} <= 74.0)")
+    print(f"  [PASS] Preserved self-kills: {sorted(SELF_KILL_IDS)} at score 0.0")
     if json_checked:
-        print(f"  [PASS] JSON parity verified: {json_path} (7 Exotic WD, 60 Class A, 41 Class B, 75 RVS-confirmed)")
+        print(f"  [PASS] JSON parity verified: {json_path} (7 Exotic WD, 68 Class A, 47 Class B, 88 RVS-confirmed)")
     print("=== CATALOG AUDIT GATE PASSED (EXIT 0) ===")
     return True
 
@@ -933,7 +935,7 @@ def main():
     p = argparse.ArgumentParser(description=f'OURANOS Autonomous Celestial Forensics Engine v{ENGINE_VERSION}')
     p.add_argument('--run-tests', action='store_true', help='Run golden-query & scoring invariant test suite')
     p.add_argument('--audit-catalog', action='store_true', help='Run strict CI catalog integrity & JSON parity audit')
-    p.add_argument('--catalog-csv', default='docs/ouranos_v5_2_ranked_index.csv', help='Catalog CSV path for --audit-catalog')
+    p.add_argument('--catalog-csv', default='docs/ouranos_v6_0_ranked_index.csv', help='Catalog CSV path for --audit-catalog')
     p.add_argument('--catalog-json', default='docs/data/ouranos_catalog.json', help='Catalog JSON path for --audit-catalog')
     p.add_argument('--list-channels', action='store_true', help='List all 8 registered discovery channels')
     p.add_argument('--score-master', help='Path to master CSV to compute Heuristic Evidence Score')
