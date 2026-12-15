@@ -1,0 +1,71 @@
+{
+  "engine_version": "4.0.0",
+  "timestamp_utc": "20261215_222454",
+  "mirror": "esa",
+  "channel": "j7_bh3_giant",
+  "ra_range": [
+    30.0,
+    60.0
+  ],
+  "query_sha256_12": "3bff2da396e0",
+  "raw_count": 1,
+  "skipped_duplicates": 0,
+  "clean_survivors": [
+    {
+      "source_id": "3263447272559021184",
+      "ra": "54.84598932665576",
+      "dec": "-0.8789201369293913",
+      "b": "-41.9473124461189",
+      "parallax": "0.706721884091285",
+      "parallax_over_error": "15.039164",
+      "pmra": "43.84962988044706",
+      "pmdec": "-12.28008940972738",
+      "phot_g_mean_mag": "11.153493",
+      "bp_rp": "1.2055616",
+      "phot_g_n_obs": "399",
+      "phot_g_mean_flux_over_error": "2568.9604",
+      "ruwe": "2.970919",
+      "astrometric_excess_noise": "0.36346602",
+      "astrometric_excess_noise_sig": "316.36584",
+      "ipd_frac_multi_peak": "0",
+      "non_single_star": "0",
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "radial_velocity": "172.87729",
+      "rv_nb_transits": "26",
+      "rv_amplitude_robust": "4.19281",
+      "rv_chisq_pvalue": "0.9132057",
+      "rv_renormalised_gof": "-1.7929009",
+      "mg": "0.3997356261861107",
+      "vtan": "305.44595229083416",
+      "ra_j2000": 54.8457944,
+      "dec_j2000": -0.8788656,
+      "d_pc": 1415.0,
+      "sig_g": 0.0084,
+      "galex": {
+        "nuv": 17.5687637,
+        "fuv": -999
+      },
+      "tic": {
+        "ID": 301562182,
+        "TYC": "4716-00930-1",
+        "TWOMASS": "03392298-0052439",
+        "HIP": null
+      },
+      "preliminary_arxiv_id_hits": 0,
+      "tess_short_period_eligible": false,
+      "provenance": {
+        "engine_version": "4.0.0",
+        "mirror": "esa",
+        "channel": "j7_bh3_giant",
+        "ra_range": [
+          30.0,
+          60.0
+        ],
+        "query_sha256_12": "3bff2da396e0",
+        "timestamp_utc": "2026-12-15T22:24:54.048821+00:00",
+        "staging_status": "UNVETTED_STAGED_AWAITING_ALIAS_AND_COORD_AUDIT",
+        "note": "Preliminary Gaia-ID arXiv hit count does not prove novelty; full alias/WDS/TESS-EB/coordinate audit required before master merge."
+      }
+    }
+  ]
+}

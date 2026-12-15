@@ -1,0 +1,127 @@
+{
+  "engine_version": "4.0.0",
+  "timestamp_utc": "20261215_222430",
+  "mirror": "esa",
+  "channel": "j2_single_ms",
+  "ra_range": [
+    30.0,
+    60.0
+  ],
+  "query_sha256_12": "34a8dfb10d55",
+  "raw_count": 23,
+  "skipped_duplicates": 1,
+  "clean_survivors": [
+    {
+      "source_id": "4698354751905005184",
+      "ra": "31.890993362096136",
+      "dec": "-65.42358583807307",
+      "b": "-49.87089387211557",
+      "parallax": "2.5695792509192654",
+      "parallax_over_error": "237.63759",
+      "pmra": "4.036259869005799",
+      "pmdec": "-10.728473895829849",
+      "phot_g_mean_mag": "12.316683",
+      "bp_rp": "0.7786846",
+      "phot_g_n_obs": "372",
+      "phot_g_mean_flux_over_error": "3095.6318",
+      "ruwe": "1.1214306",
+      "ipd_frac_multi_peak": "0",
+      "non_single_star": "0",
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "radial_velocity": "-29.066132",
+      "rv_nb_transits": "25",
+      "rv_expected_sig_to_noise": "27.878166",
+      "rv_amplitude_robust": "116.51222",
+      "rv_chisq_pvalue": "0.0",
+      "rv_renormalised_gof": "34.601902",
+      "vbroad": "",
+      "mg": "4.3659928992053985",
+      "dmg": -0.11,
+      "ra_j2000": 31.8909502,
+      "dec_j2000": -65.4235382,
+      "d_pc": 389.2,
+      "sig_g": 0.0068,
+      "galex": {
+        "nuv": 16.4195461,
+        "fuv": 21.9931831
+      },
+      "tic": {
+        "ID": 233960374,
+        "TYC": "8857-00487-1",
+        "TWOMASS": "02073382-6525247",
+        "HIP": null
+      },
+      "preliminary_arxiv_id_hits": 0,
+      "tess_short_period_eligible": true,
+      "provenance": {
+        "engine_version": "4.0.0",
+        "mirror": "esa",
+        "channel": "j2_single_ms",
+        "ra_range": [
+          30.0,
+          60.0
+        ],
+        "query_sha256_12": "34a8dfb10d55",
+        "timestamp_utc": "2026-12-15T22:24:03.928007+00:00",
+        "staging_status": "UNVETTED_STAGED_AWAITING_ALIAS_AND_COORD_AUDIT",
+        "note": "Preliminary Gaia-ID arXiv hit count does not prove novelty; full alias/WDS/TESS-EB/coordinate audit required before master merge."
+      }
+    },
+    {
+      "source_id": "4946431169570142976",
+      "ra": "36.35876414411242",
+      "dec": "-45.27132830498438",
+      "b": "-63.94036428208448",
+      "parallax": "5.07517174457574",
+      "parallax_over_error": "374.11197",
+      "pmra": "-55.32544029953932",
+      "pmdec": "-42.209217732411304",
+      "phot_g_mean_mag": "11.039193",
+      "bp_rp": "0.80861664",
+      "phot_g_n_obs": "585",
+      "phot_g_mean_flux_over_error": "1141.3049",
+      "ruwe": "0.9082683",
+      "ipd_frac_multi_peak": "0",
+      "non_single_star": "0",
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "radial_velocity": "-13.978474",
+      "rv_nb_transits": "33",
+      "rv_expected_sig_to_noise": "75.01189",
+      "rv_amplitude_robust": "98.5209",
+      "rv_chisq_pvalue": "0.0",
+      "rv_renormalised_gof": "76.76298",
+      "vbroad": "11.666455",
+      "mg": "4.566446870504148",
+      "dmg": -0.05,
+      "ra_j2000": 36.3591135,
+      "dec_j2000": -45.2711407,
+      "d_pc": 197.0,
+      "sig_g": 0.023,
+      "galex": {
+        "nuv": 16.11965,
+        "fuv": 21.66089
+      },
+      "tic": {
+        "ID": 142150238,
+        "TYC": "8049-00544-1",
+        "TWOMASS": "02252619-4516160",
+        "HIP": null
+      },
+      "preliminary_arxiv_id_hits": 0,
+      "tess_short_period_eligible": true,
+      "provenance": {
+        "engine_version": "4.0.0",
+        "mirror": "esa",
+        "channel": "j2_single_ms",
+        "ra_range": [
+          30.0,
+          60.0
+        ],
+        "query_sha256_12": "34a8dfb10d55",
+        "timestamp_utc": "2026-12-15T22:24:16.715576+00:00",
+        "staging_status": "UNVETTED_STAGED_AWAITING_ALIAS_AND_COORD_AUDIT",
+        "note": "Preliminary Gaia-ID arXiv hit count does not prove novelty; full alias/WDS/TESS-EB/coordinate audit required before master merge."
+      }
+    }
+  ]
+}

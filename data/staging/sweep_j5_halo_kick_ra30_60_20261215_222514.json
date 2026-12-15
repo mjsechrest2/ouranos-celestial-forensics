@@ -1,0 +1,14 @@
+{
+  "engine_version": "4.0.0",
+  "timestamp_utc": "20261215_222514",
+  "mirror": "esa",
+  "channel": "j5_halo_kick",
+  "ra_range": [
+    30.0,
+    60.0
+  ],
+  "query_sha256_12": "53b74e2267db",
+  "raw_count": 0,
+  "skipped_duplicates": 0,
+  "clean_survivors": []
+}
