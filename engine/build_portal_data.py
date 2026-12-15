@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""
+OURANOS v5.3 Decoupled Portal Data Builder
+==========================================
+Reads `docs/ouranos_v5_2_ranked_index.csv` with strict string `source_id`
+preservation (`dtype={'source_id': str}`) and emits:
+  - `docs/data/ouranos_catalog.json` (all 109 audited entries)
+  - `docs/data/ouranos_stats.json`   (machine-readable census telemetry)
+
+Usage:
+  python3 engine/build_portal_data.py
+  python3 engine/build_portal_data.py --csv docs/ouranos_v5_2_ranked_index.csv --out-dir docs/data
+"""
+
+import argparse
+import csv
+import json
+import math
+import os
+import re
+import sys
+from datetime import datetime, timezone
+
+try:
+    import pandas as pd
+    HAS_PANDAS = True
+except ImportError:
+    HAS_PANDAS = False
+
+PORTAL_VERSION = "v5.3"
+ENGINE_VERSION = "v3.0"
+CATALOG_VERSION = "v5.2"
+DISCOVERY_BATCHES = 30
+BLIND_RECOVERIES = 44
+SELF_KILL_ID = "6760827970480284288"
+
+
+def _to_float(val):
+    if val is None:
+        return None
+    if isinstance(val, (int, float)):
+        if math.isnan(val) or math.isinf(val):
+            return None
+        return float(val)
+    s = str(val).strip()
+    if s == "" or s.lower() in ("nan", "none", "null"):
+        return None
+    try:
+        f = float(s)
+        return None if (math.isnan(f) or math.isinf(f)) else f
+    except ValueError:
+        return None
+
+
+def _to_int(val):
+    f = _to_float(val)
+    return int(round(f)) if f is not None else None
+
+
+def _to_str(val):
+    if val is None:
+        return ""
+    if isinstance(val, float) and math.isnan(val):
+        return ""
+    s = str(val).strip()
+    return "" if s.lower() == "nan" else s
+
+
+def extract_alias(vizier_status: str) -> str:
+    """Extract clean primary astronomical alias from vizier_status."""
+    if not vizier_status:
+        return ""
+    patterns = [
+        r"\b(HD\s+\d+[A-Za-z]?)\b",
+        r"\b(HIP\s+\d+)\b",
+        r"\b(GALEX\s+J[0-9.\-+]+)\b",
+        r"\b(TYC\s+\d+-\d+-\d+)\b",
+        r"\b(TIC\s+\d+)\b",
+        r"\b(2MASS\s+J?[0-9.\-+]+)\b",
+    ]
+    for pat in patterns:
+        m = re.search(pat, vizier_status)
+        if m:
+            return re.sub(r"\s+", " ", m.group(1)).strip()
+    return ""
+
+
+def normalize_class_bucket(host_evol_class: str, score, source_id: str) -> str:
+    ec = (host_evol_class or "").upper()
+    if (score is not None and score == 0.0) or "SELF_KILL" in ec or source_id == SELF_KILL_ID:
+        return "Self-Kill"
+    if ec.startswith("EXOTIC"):
+        return "Exotic WD"
+    if ec.startswith("CLASS A") or ec.startswith("CLASS_A"):
+        return "Class A"
+    if ec.startswith("CLASS B") or ec.startswith("CLASS_B"):
+        return "Class B"
+    raise ValueError(f"Unrecognized host_evol_class for {source_id}: {host_evol_class}")
+
+
+def extract_batch_label(v32_tier: str) -> str:
+    if not v32_tier:
+        return ""
+    m = re.search(r"Batch\s*(\d+)", v32_tier, re.IGNORECASE)
+    if m:
+        return f"Batch {m.group(1)}"
+    if "TIER_1A" in v32_tier.upper():
+        return "Batches 1–9"
+    if "DEMOTED" in v32_tier.upper():
+        return "Self-Kill Audit"
+    return v32_tier
+
+
+def read_catalog_rows(csv_path: str):
+    if HAS_PANDAS:
+        df = pd.read_csv(csv_path, dtype={"source_id": str})
+        return df.to_dict(orient="records")
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def build_portal_data(csv_path: str, out_dir: str):
+    rows = read_catalog_rows(csv_path)
+    catalog = []
+
+    for r in rows:
+        sid = _to_str(r.get("source_id"))
+        if not sid or not sid.isdigit() or not (17 <= len(sid) <= 19):
+            raise ValueError(f"Invalid Gaia DR3 source_id: {sid!r}")
+
+        score = _to_float(r.get("ouranos_heuristic_score"))
+        host_evol_class = _to_str(r.get("host_evol_class"))
+        class_bucket = normalize_class_bucket(host_evol_class, score, sid)
+        is_self_kill = class_bucket == "Self-Kill"
+
+        period_d = _to_float(r.get("period_d"))
+        orbit_solved = bool((not is_self_kill) and (period_d is not None) and (period_d > 0))
+
+        rv_p = _to_float(r.get("rv_chisq_pvalue"))
+        rvs_dv = _to_float(r.get("rvs_dv_obs_kms"))
+        rvs_confirmed = bool(
+            (not is_self_kill)
+            and (rv_p is not None and rv_p < 1e-3)
+            and (rvs_dv is not None and rvs_dv > 0)
+        )
+
+        vizier_status = _to_str(r.get("vizier_status"))
+        v32_tier = _to_str(r.get("v32_tier"))
+
+        entry = {
+            "source_id": sid,
+            "alias": extract_alias(vizier_status),
+            "batch": extract_batch_label(v32_tier),
+            "ra_deg": _to_float(r.get("ra_deg")),
+            "dec_deg": _to_float(r.get("dec_deg")),
+            "gal_b_deg": _to_float(r.get("gal_b_deg")),
+            "phot_g_mean_mag": _to_float(r.get("phot_g_mean_mag")),
+            "dist_nss_pc": _to_float(r.get("dist_nss_pc")),
+            "period_d": period_d,
+            "eccentricity": _to_float(r.get("eccentricity")),
+            "inc_campbell_deg": _to_float(r.get("inc_campbell_deg")),
+            "f_m_msun": _to_float(r.get("f_m_msun")),
+            "m2_evol_msun": _to_float(r.get("m2_evol_msun")),
+            "two_K1_pred_kms": _to_float(r.get("two_K1_pred_kms")),
+            "rvs_dv_obs_kms": rvs_dv,
+            "rvs_to_2K1_ratio": _to_float(r.get("rvs_to_2K1_ratio")),
+            "rv_nb_transits": _to_int(r.get("rv_nb_transits")),
+            "rv_chisq_pvalue": rv_p,
+            "mast_galex_uv": _to_str(r.get("mast_galex_uv")),
+            "host_evol_class": host_evol_class,
+            "class_bucket": class_bucket,
+            "orbit_solved": orbit_solved,
+            "rvs_confirmed": rvs_confirmed,
+            "ouranos_heuristic_score": score,
+            "ouranos_grade": _to_str(r.get("ouranos_grade")),
+            "v32_tier": v32_tier,
+            "vizier_status": vizier_status,
+            "kinematic_verdict": _to_str(r.get("kinematic_verdict")),
+            "gaia_vari_eb_lpv": _to_str(r.get("gaia_vari_eb_lpv")),
+            "teff_gspphot": _to_float(r.get("teff_gspphot")),
+            "logg_gspphot": _to_float(r.get("logg_gspphot")),
+            "mass_flame_msun": _to_float(r.get("mass_flame_msun")),
+            "radius_flame_rsun": _to_float(r.get("radius_flame_rsun")),
+        }
+        catalog.append(entry)
+
+    # Compute & verify exact census totals
+    active = [c for c in catalog if c["class_bucket"] != "Self-Kill"]
+    self_kills = [c for c in catalog if c["class_bucket"] == "Self-Kill"]
+    orbit_solved_cnt = sum(1 for c in active if c["orbit_solved"])
+    unsolved_dr3_cnt = sum(1 for c in active if not c["orbit_solved"])
+    exotic_wds_cnt = sum(1 for c in active if c["class_bucket"] == "Exotic WD")
+    class_a_cnt = sum(1 for c in active if c["class_bucket"] == "Class A")
+    class_b_cnt = sum(1 for c in active if c["class_bucket"] == "Class B")
+    rvs_confirmed_cnt = sum(1 for c in active if c["rvs_confirmed"])
+
+    stats = {
+        "portal_version": PORTAL_VERSION,
+        "engine_version": ENGINE_VERSION,
+        "catalog_version": CATALOG_VERSION,
+        "batches": DISCOVERY_BATCHES,
+        "active_discoveries": len(active),
+        "audited_rows": len(catalog),
+        "self_kills": len(self_kills),
+        "orbit_solved": orbit_solved_cnt,
+        "unsolved_dr3": unsolved_dr3_cnt,
+        "exotic_wds": exotic_wds_cnt,
+        "class_a": class_a_cnt,
+        "class_b": class_b_cnt,
+        "rvs_confirmed": rvs_confirmed_cnt,
+        "blind_recoveries": BLIND_RECOVERIES,
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+    # Strict invariants matching verified v5.2 census
+    assert stats["audited_rows"] == 109, f"Expected 109 audited rows, got {stats['audited_rows']}"
+    assert stats["active_discoveries"] == 108, f"Expected 108 active, got {stats['active_discoveries']}"
+    assert stats["self_kills"] == 1, f"Expected 1 self-kill, got {stats['self_kills']}"
+    assert stats["orbit_solved"] == 69, f"Expected 69 orbit-solved, got {stats['orbit_solved']}"
+    assert stats["unsolved_dr3"] == 39, f"Expected 39 unsolved DR3, got {stats['unsolved_dr3']}"
+    assert stats["exotic_wds"] == 7, f"Expected 7 Exotic WDs, got {stats['exotic_wds']}"
+    assert stats["class_a"] == 60, f"Expected 60 Class A, got {stats['class_a']}"
+    assert stats["class_b"] == 41, f"Expected 41 Class B, got {stats['class_b']}"
+    assert stats["rvs_confirmed"] == 75, f"Expected 75 RVS-confirmed, got {stats['rvs_confirmed']}"
+
+    os.makedirs(out_dir, exist_ok=True)
+    catalog_path = os.path.join(out_dir, "ouranos_catalog.json")
+    stats_path = os.path.join(out_dir, "ouranos_stats.json")
+
+    with open(catalog_path, "w", encoding="utf-8") as f:
+        json.dump(catalog, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+    with open(stats_path, "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+    print(f"[build_portal_data] Wrote {len(catalog)} entries -> {catalog_path}")
+    print(f"[build_portal_data] Wrote stats -> {stats_path}")
+    print(json.dumps(stats, indent=2))
+    return catalog, stats
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Build decoupled JSON data layer for OURANOS v5.3 Portal")
+    parser.add_argument("--csv", default="docs/ouranos_v5_2_ranked_index.csv", help="Input ranked CSV path")
+    parser.add_argument("--out-dir", default="docs/data", help="Output JSON directory")
+    args = parser.parse_args()
+    build_portal_data(args.csv, args.out_dir)
+
+
+if __name__ == "__main__":
+    main()

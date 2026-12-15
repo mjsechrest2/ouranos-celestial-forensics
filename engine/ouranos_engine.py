@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """
-OURANOS Autonomous Celestial Forensics Engine (v2.0 — Battle-Hardened)
-======================================================================
-- Multi-mirror self-healing TAP router (ESA Gaia Archive + NASA/IPAC IRSA)
-  with deterministic ADQL dialect translation & golden-query equivalence tests.
-- Multi-channel sky-sharded runner (j1_dr4_wd, j2_single_ms, j5_halo_kick,
-  j7_bh3_giant; auto-enables nss_two_body_orbit channels when ESA is online).
-- Strict cross-tile / cross-channel deduplication against master + staging.
-- Full per-row provenance & mandatory staging gate (staged rows stay staged
-  until full alias/coordinate/WDS/literature vetting; Gaia-ID arXiv API is
-  treated strictly as a preliminary pre-filter, never proof of novelty).
+OURANOS Autonomous Celestial Forensics Engine (v3.0 — Production)
+=================================================================
+- Automatic ESA Gaia TAP <-> NASA/IPAC IRSA TAP failover router
+  (`query_gaia_tap_with_failover`) with deterministic ADQL dialect
+  translation & golden-query equivalence tests.
+- Built-in J2016.0 -> J2000.0 proper-motion propagation
+  (`propagate_j2016_to_j2000`) for high-PM MAST/2MASS/TIC/AllWISE cone queries.
+- Structured 8-Channel Discovery Registry (`DISCOVERY_CHANNELS`) spanning
+  WD wobble, single-MS high-RVS, halo/natal-kick, BH3-style giants,
+  dual-channel RUWE+RVS (MS/subgiant/giant), and 3D Lambda_dark NSS orbits.
+- Strict `--audit-catalog` CI gate verifying 18-19 digit string Gaia DR3 IDs,
+  zero duplicates, 108 active + 1 self-kill = 109 rows, `<= 74.0` unsolved cap,
+  preserved self-kill `6760827970480284288` at score `0.0`, and JSON parity.
 - Evidence-first Heuristic Score (0-100, NOT Bayesian): orbit-solved &
   3D-darkness/kinematic evidence strictly dominates; unsolved orbits are
-  hard-capped below Tier-0 Apex.
+  hard-capped at `<= 74.0`.
 
 Author: Michael Sechrest / OURANOS Project
 Repo:   https://github.com/mjsechrest2/ouranos-celestial-forensics
@@ -32,7 +35,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-ENGINE_VERSION = '2.1.0'
+ENGINE_VERSION = '3.0.0'
 UA = 'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)'
 
 MIRRORS = {
@@ -53,6 +56,67 @@ MIRRORS = {
 }
 MAST_URL = 'https://mast.stsci.edu/api/v0/invoke'
 ARXIV_API = 'https://export.arxiv.org/api/query'
+SELF_KILL_ID = '6760827970480284288'
+
+# Structured 8-Channel Discovery Registry
+DISCOVERY_CHANNELS = {
+    'j1_dr4_wd': {
+        'code': 'Ch J1',
+        'name': 'Isolated High-RUWE White Dwarfs (DR4 Priority)',
+        'target_class': 'Exotic WD',
+        'requires_nss': False,
+        'description': 'Nearby (<200 pc) M-dwarf-free white dwarfs with RUWE >= 2.5 and 0 AllWISE IR excess.',
+    },
+    'j2_single_ms': {
+        'code': 'Ch J2',
+        'name': 'Single-MS Ultra-High-RVS Short-Period SB1s',
+        'target_class': 'Class A',
+        'requires_nss': False,
+        'description': 'Photometrically single main-sequence dwarfs with RUWE < 1.20 and RV_amp >= 90 km/s.',
+    },
+    'j5_halo_kick': {
+        'code': 'Ch J5',
+        'name': 'Extreme 3D-Velocity Halo / Natal-Kick Dwarfs',
+        'target_class': 'Class A',
+        'requires_nss': False,
+        'description': 'High-velocity (v_tan >= 150 km/s) dwarfs with strong RVS variability (post-SN kick candidates).',
+    },
+    'j7_bh3_giant': {
+        'code': 'Ch J7',
+        'name': 'Gaia BH3-Style High-Velocity Halo Red Giants',
+        'target_class': 'Class B',
+        'requires_nss': False,
+        'description': 'Non-pulsating halo giants (v_tan >= 180 km/s) with RUWE >= 2.5 astrometric wobble.',
+    },
+    'j8_kdyn_dual_ms': {
+        'code': 'Ch J8',
+        'name': 'Dual-Channel RUWE+RVS Single-MS (K_dyn Priority)',
+        'target_class': 'Class A',
+        'requires_nss': False,
+        'description': 'Single-MS stars exhibiting simultaneous astrometric wobble (RUWE >= 2.5) and RVS amplitude >= 40 km/s.',
+    },
+    'j9_kdyn_giant': {
+        'code': 'Ch J9',
+        'name': 'Dual-Channel RUWE+RVS Non-Pulsating Red Giants',
+        'target_class': 'Class B',
+        'requires_nss': False,
+        'description': 'Photometrically flat red giants (sig_G <= 0.015) with dual RUWE >= 2.5 and RVS >= 35 km/s.',
+    },
+    'j12_kdyn_subgiant': {
+        'code': 'Ch J12',
+        'name': 'Dual-Channel RUWE+RVS Subgiants & Turn-Off Stars',
+        'target_class': 'Class A',
+        'requires_nss': False,
+        'description': 'Subgiant and turn-off hosts with combined high-RUWE astrometric wobble and RVS confirmation.',
+    },
+    'j13_lambda_dark_3d': {
+        'code': 'Ch J13',
+        'name': '3D Photocenter Darkness Ratio (Lambda_dark) NSS Orbits',
+        'target_class': 'Class A/B',
+        'requires_nss': True,
+        'description': 'Full AstroSpectroSB1 orbits from nss_two_body_orbit vetted via 3D Lambda_dark photocenter darkness.',
+    },
+}
 
 # Golden anchor fixture (verified from Gaia DR3) for dialect & mirror equivalence tests
 GOLDEN_ANCHORS = {
@@ -65,10 +129,29 @@ GOLDEN_ANCHORS = {
 }
 
 
+def propagate_j2016_to_j2000(ra_deg, dec_deg, pmra_mas_yr, pmdec_mas_yr):
+    """
+    Propagate Gaia DR3 coordinates from epoch J2016.0 back to J2000.0 (dt = -16.0 yr)
+    for accurate cone queries against J2000 catalogs (2MASS, TIC, AllWISE, GALEX).
+    Gaia `pmra` is already `d(RA)/dt * cos(Dec)` in mas/yr.
+    """
+    dt_yr = -16.0
+    pmra = float(pmra_mas_yr or 0.0)
+    pmdec = float(pmdec_mas_yr or 0.0)
+    ra = float(ra_deg)
+    dec = float(dec_deg)
+    dec_2000 = max(-90.0, min(90.0, dec + (pmdec * dt_yr) / 3600000.0))
+    cos_dec = max(math.cos(math.radians(dec)), 1e-6)
+    ra_2000 = (ra + (pmra * dt_yr) / (3600000.0 * cos_dec)) % 360.0
+    return round(ra_2000, 7), round(dec_2000, 7)
+
+
 def translate_adql(template_sql, mirror_cfg):
     """Deterministic ADQL dialect translator (table names + LOG10 vs Oracle LOG(10, x))."""
     sql = template_sql.replace('{TABLE_SOURCE}', mirror_cfg['table_source'])
     sql = sql.replace('{TABLE_ALLWISE}', mirror_cfg['table_allwise'])
+    if mirror_cfg.get('table_nss'):
+        sql = sql.replace('{TABLE_NSS}', mirror_cfg['table_nss'])
     if mirror_cfg['dialect'] == 'oracle_irsa':
         sql = sql.replace('LOG10(parallax)', 'LOG(10, parallax)')
     return sql
@@ -78,22 +161,6 @@ def http_get_text(url, data=None, timeout=45):
     req = urllib.request.Request(url, data=data, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode('utf-8', errors='replace')
-
-
-def detect_live_mirror(need_nss=False):
-    """Auto-detect fastest live Gaia DR3 TAP mirror."""
-    for name in ['esa', 'irsa']:
-        m = MIRRORS[name]
-        if need_nss and not m['table_nss']:
-            continue
-        try:
-            q = f"SELECT TOP 1 source_id FROM {m['table_source']} WHERE source_id = 5083574869809828352"
-            rows = tap_query(m, q, timeout=20)
-            if rows and str(rows[0].get('source_id', '')).strip() == '5083574869809828352':
-                return name, m
-        except Exception:
-            continue
-    raise RuntimeError("No live Gaia DR3 TAP mirror reachable.")
 
 
 def tap_query(mirror_cfg, adql, timeout=75, retries=2):
@@ -114,6 +181,36 @@ def tap_query(mirror_cfg, adql, timeout=75, retries=2):
                 time.sleep(2)
     raise last_err
 
+
+def query_gaia_tap_with_failover(adql_template, need_nss=False, timeout=75, retries=2):
+    """
+    Execute an ADQL template against ESA Gaia TAP first, automatically failing
+    over to NASA/IPAC IRSA TAP with deterministic dialect translation if ESA is
+    unreachable or returns an error.
+    Returns `(mirror_name, rows)`.
+    """
+    errors = []
+    for name in ('esa', 'irsa'):
+        m = MIRRORS[name]
+        if need_nss and not m.get('table_nss'):
+            continue
+        adql = translate_adql(adql_template, m)
+        try:
+            rows = tap_query(m, adql, timeout=timeout, retries=retries)
+            return name, rows
+        except Exception as e:
+            errors.append(f"{name.upper()}: {e}")
+            continue
+    raise RuntimeError(f"All Gaia DR3 TAP mirrors failed ({'; '.join(errors)})")
+
+
+def detect_live_mirror(need_nss=False):
+    """Auto-detect fastest live Gaia DR3 TAP mirror."""
+    q_tmpl = "SELECT TOP 1 source_id FROM {TABLE_SOURCE} WHERE source_id = 5083574869809828352"
+    m_name, rows = query_gaia_tap_with_failover(q_tmpl, need_nss=need_nss, timeout=20, retries=1)
+    if rows and str(rows[0].get('source_id', '')).strip() == '5083574869809828352':
+        return m_name, MIRRORS[m_name]
+    raise RuntimeError("No live Gaia DR3 TAP mirror returned valid golden anchor.")
 
 
 def check_neighbors_5arcsec(mirror_cfg, ra, dec, source_id):
@@ -179,7 +276,7 @@ def check_arxiv_preliminary(identifier):
 
 def _flt(v):
     try:
-        if v is None or str(v).strip() == '':
+        if v is None or str(v).strip() == '' or str(v).strip().lower() == 'nan':
             return None
         return float(v)
     except Exception:
@@ -198,9 +295,9 @@ def compute_ouranos_heuristic_score(row):
     tier = (row.get('v32_tier') or '').upper()
     viz = (row.get('vizier_status') or '').upper()
     uv = (row.get('mast_galex_uv') or '').upper()
-    sid = str(row.get('source_id') or '')
+    sid = str(row.get('source_id') or '').strip()
 
-    if 'DEMOTED' in tier or 'SELF_KILL' in ec or sid == '6760827970480284288':
+    if 'DEMOTED' in tier or 'SELF_KILL' in ec or sid == SELF_KILL_ID:
         return 0.0, 'SELF_KILL_PRESERVED'
 
     period_d = _flt(row.get('period_d'))
@@ -311,14 +408,14 @@ def load_known_source_ids(master_csv=None, staging_dir='data/staging'):
     """Load all existing source_ids from master catalog + prior staging files for strict dedup."""
     known = set()
     if master_csv and os.path.exists(master_csv):
-        with open(master_csv, newline='') as f:
+        with open(master_csv, newline='', encoding='utf-8') as f:
             for r in csv.DictReader(f):
                 if r.get('source_id'):
                     known.add(str(r['source_id']).strip())
     if staging_dir and os.path.isdir(staging_dir):
         for p in glob.glob(os.path.join(staging_dir, 'sweep_*.json')):
             try:
-                with open(p) as f:
+                with open(p, encoding='utf-8') as f:
                     d = json.load(f)
                 for s in d.get('clean_survivors', []):
                     if s.get('source_id'):
@@ -329,7 +426,7 @@ def load_known_source_ids(master_csv=None, staging_dir='data/staging'):
 
 
 def score_master_catalog(in_csv, out_csv):
-    with open(in_csv, newline='') as f:
+    with open(in_csv, newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)
         fields = list(reader.fieldnames)
         rows = list(reader)
@@ -346,7 +443,7 @@ def score_master_catalog(in_csv, out_csv):
         scored.append(r)
 
     scored.sort(key=lambda x: float(x['ouranos_heuristic_score']), reverse=True)
-    with open(out_csv, 'w', newline='') as f:
+    with open(out_csv, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(scored)
@@ -357,6 +454,109 @@ def score_master_catalog(in_csv, out_csv):
         p_txt = f"P={r['period_d']}d" if r.get('period_d') else "Unsolved"
         print(f"  #{i:2d} | {r['ouranos_heuristic_score']:5.1f} [{r['ouranos_grade']:24s}] | {r['source_id']:19s} | {p_txt:10s} | {r['host_evol_class'][:48]}")
     return scored
+
+
+def audit_catalog(csv_path='docs/ouranos_v5_2_ranked_index.csv', json_path='docs/data/ouranos_catalog.json'):
+    """
+    Strict CI catalog integrity gate for OURANOS v5.2/v5.3:
+    1. Every `source_id` is an 18-19 digit numeric string (zero float truncation).
+    2. Zero duplicate `source_id`s.
+    3. Exact 108 active + 1 self-kill = 109 rows.
+    4. Strict `<= 74.0` score cap on all unsolved DR3 rows (`period_d` empty/NaN).
+    5. Preserved self-kill `6760827970480284288` present with score `0.0`.
+    6. If `json_path` exists, verifies exact parity with CSV and class/RVS counts.
+    """
+    print(f"=== OURANOS ENGINE v{ENGINE_VERSION} CATALOG AUDIT GATE ===")
+    if not os.path.exists(csv_path):
+        raise FileNotFoundError(f"Catalog CSV not found: {csv_path}")
+
+    with open(csv_path, newline='', encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+
+    errors = []
+    seen = set()
+    active_rows = []
+    self_kill_rows = []
+    unsolved_rows = []
+    solved_active_rows = []
+
+    for idx, r in enumerate(rows, start=1):
+        sid = str(r.get('source_id') or '').strip()
+        if not sid.isdigit() or not (18 <= len(sid) <= 19):
+            errors.append(f"Row {idx}: invalid source_id {sid!r} (expected 18-19 digits)")
+        if sid in seen:
+            errors.append(f"Row {idx}: duplicate source_id {sid}")
+        seen.add(sid)
+
+        score = _flt(r.get('ouranos_heuristic_score'))
+        if score is None:
+            errors.append(f"Row {idx} ({sid}): missing numeric ouranos_heuristic_score")
+            continue
+
+        period_d = _flt(r.get('period_d'))
+        is_sk = (sid == SELF_KILL_ID) or (score == 0.0) or ('SELF_KILL' in (r.get('host_evol_class') or '').upper())
+
+        if is_sk:
+            self_kill_rows.append((sid, score))
+            if sid != SELF_KILL_ID or score != 0.0:
+                errors.append(f"Row {idx} ({sid}): unexpected self-kill entry or non-zero score ({score})")
+        else:
+            active_rows.append(r)
+            if period_d is None:
+                unsolved_rows.append((sid, score))
+                if score > 74.0:
+                    errors.append(f"Row {idx} ({sid}): unsolved DR3 row exceeds 74.0 cap (score={score})")
+            else:
+                solved_active_rows.append(r)
+
+    if len(rows) != 109:
+        errors.append(f"Expected 109 total rows, found {len(rows)}")
+    if len(active_rows) != 108:
+        errors.append(f"Expected 108 active rows, found {len(active_rows)}")
+    if len(self_kill_rows) != 1 or self_kill_rows[0] != (SELF_KILL_ID, 0.0):
+        errors.append(f"Expected preserved self-kill ({SELF_KILL_ID}, 0.0), found {self_kill_rows}")
+    if len(solved_active_rows) != 69 or len(unsolved_rows) != 39:
+        errors.append(f"Expected 69 solved + 39 unsolved active rows, found {len(solved_active_rows)} + {len(unsolved_rows)}")
+
+    # Optional JSON parity verification
+    json_checked = False
+    if json_path and os.path.exists(json_path):
+        json_checked = True
+        with open(json_path, encoding='utf-8') as f:
+            jrows = json.load(f)
+        if len(jrows) != len(rows):
+            errors.append(f"JSON row count ({len(jrows)}) != CSV row count ({len(rows)})")
+        j_ids = {str(x.get('source_id')) for x in jrows}
+        if j_ids != seen:
+            errors.append("JSON source_id set does not match CSV source_id set")
+        for x in jrows:
+            if not isinstance(x.get('source_id'), str):
+                errors.append(f"JSON source_id is not a string: {x.get('source_id')!r}")
+                break
+            if (not x.get('orbit_solved')) and x.get('class_bucket') != 'Self-Kill' and (x.get('ouranos_heuristic_score') or 0) > 74.0:
+                errors.append(f"JSON unsolved row {x.get('source_id')} exceeds 74.0 cap")
+
+        exotic = sum(1 for x in jrows if x.get('class_bucket') == 'Exotic WD')
+        cls_a = sum(1 for x in jrows if x.get('class_bucket') == 'Class A')
+        cls_b = sum(1 for x in jrows if x.get('class_bucket') == 'Class B')
+        rvs_c = sum(1 for x in jrows if x.get('rvs_confirmed'))
+        if (exotic, cls_a, cls_b, rvs_c) != (7, 60, 41, 75):
+            errors.append(f"JSON breakdown mismatch: Exotic={exotic}, ClassA={cls_a}, ClassB={cls_b}, RVS={rvs_c}")
+
+    if errors:
+        for e in errors:
+            print(f"  [FAIL] {e}", file=sys.stderr)
+        sys.exit(1)
+
+    max_unsolved = max(s for _, s in unsolved_rows)
+    print(f"  [PASS] CSV verified: {csv_path} ({len(rows)} rows = {len(active_rows)} active + {len(self_kill_rows)} self-kill)")
+    print(f"  [PASS] Source IDs: 100% 18-19 digit strings, 0 duplicates")
+    print(f"  [PASS] Orbit split: {len(solved_active_rows)} orbit-solved + {len(unsolved_rows)} unsolved DR3 (max unsolved={max_unsolved:.1f} <= 74.0)")
+    print(f"  [PASS] Preserved self-kill: {SELF_KILL_ID} at score 0.0")
+    if json_checked:
+        print(f"  [PASS] JSON parity verified: {json_path} (7 Exotic WD, 60 Class A, 41 Class B, 75 RVS-confirmed)")
+    print("=== CATALOG AUDIT GATE PASSED (EXIT 0) ===")
+    return True
 
 
 def build_channel_adql(channel, ra_min, ra_max):
@@ -469,29 +669,128 @@ def build_channel_adql(channel, ra_min, ra_max):
           AND visibility_periods_used >= 12
         ORDER BY astrometric_excess_noise_sig DESC
         """
+    elif channel == 'j8_kdyn_dual_ms':
+        return f"""
+        SELECT TOP 25
+          source_id, ra, dec, b, parallax, parallax_over_error, pmra, pmdec,
+          phot_g_mean_mag, bp_rp, phot_g_n_obs, phot_g_mean_flux_over_error,
+          ruwe, astrometric_excess_noise, astrometric_excess_noise_sig,
+          ipd_frac_multi_peak, non_single_star, phot_variable_flag,
+          radial_velocity, rv_nb_transits, rv_amplitude_robust, rv_chisq_pvalue, rv_renormalised_gof, vbroad,
+          (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) AS mg
+        FROM {{TABLE_SOURCE}}
+        WHERE ra >= {ra_min} AND ra < {ra_max}
+          AND phot_g_mean_mag <= 12.8
+          AND parallax >= 1.5
+          AND parallax_over_error >= 15.0
+          AND ABS(b) >= 20.0
+          AND (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) >= 3.5
+          AND bp_rp BETWEEN 0.60 AND 1.80
+          AND non_single_star = 0
+          AND phot_variable_flag != 'VARIABLE'
+          AND ipd_frac_multi_peak = 0
+          AND ruwe >= 2.5
+          AND astrometric_excess_noise_sig >= 30.0
+          AND rv_nb_transits >= 12
+          AND rv_amplitude_robust >= 40.0
+          AND rv_chisq_pvalue < 1e-10
+        ORDER BY rv_amplitude_robust DESC
+        """
+    elif channel == 'j9_kdyn_giant':
+        return f"""
+        SELECT TOP 25
+          source_id, ra, dec, b, parallax, parallax_over_error, pmra, pmdec,
+          phot_g_mean_mag, bp_rp, phot_g_n_obs, phot_g_mean_flux_over_error,
+          ruwe, astrometric_excess_noise, astrometric_excess_noise_sig,
+          ipd_frac_multi_peak, non_single_star, phot_variable_flag,
+          radial_velocity, rv_nb_transits, rv_amplitude_robust, rv_chisq_pvalue, rv_renormalised_gof,
+          (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) AS mg
+        FROM {{TABLE_SOURCE}}
+        WHERE ra >= {ra_min} AND ra < {ra_max}
+          AND phot_g_mean_mag <= 12.0
+          AND parallax >= 0.8
+          AND parallax_over_error >= 15.0
+          AND ABS(b) >= 20.0
+          AND (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) BETWEEN -1.5 AND 2.5
+          AND bp_rp BETWEEN 0.90 AND 1.80
+          AND non_single_star = 0
+          AND phot_variable_flag != 'VARIABLE'
+          AND ipd_frac_multi_peak = 0
+          AND ruwe >= 2.5
+          AND astrometric_excess_noise_sig >= 30.0
+          AND rv_nb_transits >= 12
+          AND rv_amplitude_robust >= 35.0
+          AND rv_chisq_pvalue < 1e-10
+        ORDER BY rv_amplitude_robust DESC
+        """
+    elif channel == 'j12_kdyn_subgiant':
+        return f"""
+        SELECT TOP 25
+          source_id, ra, dec, b, parallax, parallax_over_error, pmra, pmdec,
+          phot_g_mean_mag, bp_rp, phot_g_n_obs, phot_g_mean_flux_over_error,
+          ruwe, astrometric_excess_noise, astrometric_excess_noise_sig,
+          ipd_frac_multi_peak, non_single_star, phot_variable_flag,
+          radial_velocity, rv_nb_transits, rv_amplitude_robust, rv_chisq_pvalue, rv_renormalised_gof,
+          (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) AS mg
+        FROM {{TABLE_SOURCE}}
+        WHERE ra >= {ra_min} AND ra < {ra_max}
+          AND phot_g_mean_mag <= 12.5
+          AND parallax >= 1.2
+          AND parallax_over_error >= 15.0
+          AND ABS(b) >= 20.0
+          AND (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) BETWEEN 2.0 AND 3.8
+          AND bp_rp BETWEEN 0.65 AND 1.40
+          AND non_single_star = 0
+          AND phot_variable_flag != 'VARIABLE'
+          AND ipd_frac_multi_peak = 0
+          AND ruwe >= 2.5
+          AND astrometric_excess_noise_sig >= 25.0
+          AND rv_nb_transits >= 12
+          AND rv_amplitude_robust >= 40.0
+          AND rv_chisq_pvalue < 1e-10
+        ORDER BY rv_amplitude_robust DESC
+        """
+    elif channel == 'j13_lambda_dark_3d':
+        return f"""
+        SELECT TOP 25
+          n.source_id, s.ra, s.dec, s.b, n.parallax, n.parallax_error,
+          s.pmra, s.pmdec, s.phot_g_mean_mag, s.bp_rp, s.phot_g_n_obs, s.phot_g_mean_flux_over_error,
+          n.period, n.eccentricity, n.semi_amplitude_primary, n.goodness_of_fit,
+          s.rv_nb_transits, s.rv_amplitude_robust, s.rv_chisq_pvalue
+        FROM {{TABLE_NSS}} AS n
+        JOIN {{TABLE_SOURCE}} AS s ON n.source_id = s.source_id
+        WHERE s.ra >= {ra_min} AND s.ra < {ra_max}
+          AND n.nss_solution_type = 'AstroSpectroSB1'
+          AND n.period >= 100.0
+          AND n.goodness_of_fit < 5.0
+          AND n.parallax / n.parallax_error >= 10.0
+        ORDER BY n.semi_amplitude_primary DESC
+        """
     else:
-        raise ValueError(f"Unsupported channel: {channel}")
+        raise ValueError(f"Unsupported channel: {channel}. Available: {sorted(DISCOVERY_CHANNELS.keys())}")
 
 
 def run_multi_channel_sweep(channels, ra_min=0.0, ra_max=30.0, master_csv=None, out_dir='data/staging'):
-    """Multi-channel sharded sweep with strict cross-tile/cross-channel dedup & full provenance."""
+    """Multi-channel sharded sweep with automatic TAP failover, J2000 PM propagation, strict dedup & provenance."""
     m_name, m_cfg = detect_live_mirror(need_nss=False)
     known_ids = load_known_source_ids(master_csv, out_dir)
     print(f"[ENGINE v{ENGINE_VERSION}] Live mirror: {m_name.upper()} | Dedup registry: {len(known_ids)} known IDs")
 
     total_staged = 0
     for ch in channels:
+        ch_meta = DISCOVERY_CHANNELS.get(ch)
+        need_nss = bool(ch_meta and ch_meta.get('requires_nss'))
         tmpl = build_channel_adql(ch, ra_min, ra_max)
-        adql = translate_adql(tmpl, m_cfg)
-        q_hash = hashlib.sha256(adql.encode('utf-8')).hexdigest()[:12]
+        q_hash = hashlib.sha256(tmpl.encode('utf-8')).hexdigest()[:12]
         t0 = time.time()
         try:
-            raw = tap_query(m_cfg, adql, timeout=75)
+            used_mirror, raw = query_gaia_tap_with_failover(tmpl, need_nss=need_nss, timeout=75)
+            active_cfg = MIRRORS[used_mirror]
         except Exception as e:
             print(f"  [WARN] Channel {ch} RA=[{ra_min},{ra_max}) failed: {e}")
             continue
 
-        allwise_set = check_allwise_matches(m_cfg, [x['source_id'] for x in raw]) if (ch == 'j1_dr4_wd' and raw) else set()
+        allwise_set = check_allwise_matches(active_cfg, [x['source_id'] for x in raw]) if (ch == 'j1_dr4_wd' and raw) else set()
         survivors = []
         skipped_dup = 0
         for r in raw:
@@ -501,43 +800,46 @@ def run_multi_channel_sweep(channels, ra_min=0.0, ra_max=30.0, master_csv=None, 
             if sid in known_ids:
                 skipped_dup += 1
                 continue
-            bprp = float(r['bp_rp'])
-            mg = float(r['mg'])
-            sig_g = 1.0857 * math.sqrt(float(r['phot_g_n_obs'] or 1)) / float(r['phot_g_mean_flux_over_error'] or 1)
-            if ch in ('j2_single_ms', 'j5_halo_kick'):
+            bprp = _flt(r.get('bp_rp'))
+            mg = _flt(r.get('mg'))
+            sig_g = 1.0857 * math.sqrt(float(r.get('phot_g_n_obs') or 1)) / float(r.get('phot_g_mean_flux_over_error') or 1)
+            if ch in ('j2_single_ms', 'j5_halo_kick', 'j8_kdyn_dual_ms') and bprp is not None and mg is not None:
                 dmg = mg - empirical_ms_mg(bprp)
                 if dmg < -0.15 or sig_g > 0.035:
                     continue
                 r['dmg'] = round(dmg, 2)
-            elif ch == 'j7_bh3_giant':
+            elif ch in ('j7_bh3_giant', 'j9_kdyn_giant'):
                 if sig_g > 0.015:
                     continue
             ra, dec = float(r['ra']), float(r['dec'])
+            ra_j2000, dec_j2000 = propagate_j2016_to_j2000(ra, dec, r.get('pmra'), r.get('pmdec'))
             try:
-                if check_neighbors_5arcsec(m_cfg, ra, dec, sid):
+                if check_neighbors_5arcsec(active_cfg, ra, dec, sid):
                     continue
             except Exception:
                 r['neighbor_check_note'] = 'TIMEOUT_RETRY_NEEDED'
-            g = query_mast('Mast.Galex.Catalog', ra, dec)
-            t = query_mast('Mast.Catalogs.Tic.Cone', ra, dec)
+            g = query_mast('Mast.Galex.Catalog', ra_j2000, dec_j2000)
+            t = query_mast('Mast.Catalogs.Tic.Cone', ra_j2000, dec_j2000)
             arxiv_pre = check_arxiv_preliminary(sid)
             stamp_iso = datetime.now(timezone.utc).isoformat()
 
+            r['ra_j2000'] = ra_j2000
+            r['dec_j2000'] = dec_j2000
             r['d_pc'] = round(1000.0 / float(r['parallax']), 1)
             r['sig_g'] = round(sig_g, 4)
             r['galex'] = {'nuv': g[0].get('nuv_mag'), 'fuv': g[0].get('fuv_mag')} if g else None
             r['tic'] = {'ID': t[0].get('ID'), 'TYC': t[0].get('TYC'), 'TWOMASS': t[0].get('TWOMASS'), 'HIP': t[0].get('HIP')} if t else None
             r['preliminary_arxiv_id_hits'] = arxiv_pre
-            r['tess_short_period_eligible'] = (ch == 'j2_single_ms')
+            r['tess_short_period_eligible'] = (ch in ('j2_single_ms', 'j8_kdyn_dual_ms'))
             r['provenance'] = {
                 'engine_version': ENGINE_VERSION,
-                'mirror': m_name,
+                'mirror': used_mirror,
                 'channel': ch,
                 'ra_range': [ra_min, ra_max],
                 'query_sha256_12': q_hash,
                 'timestamp_utc': stamp_iso,
                 'staging_status': 'UNVETTED_STAGED_AWAITING_ALIAS_AND_COORD_AUDIT',
-                'note': 'Preliminary Gaia-ID arXiv hit count does not prove novelty; full alias/WDS/coordinate audit required before master merge.'
+                'note': 'Preliminary Gaia-ID arXiv hit count does not prove novelty; full alias/WDS/TESS-EB/coordinate audit required before master merge.'
             }
             known_ids.add(sid)
             survivors.append(r)
@@ -545,11 +847,11 @@ def run_multi_channel_sweep(channels, ra_min=0.0, ra_max=30.0, master_csv=None, 
         os.makedirs(out_dir, exist_ok=True)
         stamp = datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')
         out_path = os.path.join(out_dir, f'sweep_{ch}_ra{int(ra_min)}_{int(ra_max)}_{stamp}.json')
-        with open(out_path, 'w') as f:
+        with open(out_path, 'w', encoding='utf-8') as f:
             json.dump({
                 'engine_version': ENGINE_VERSION,
                 'timestamp_utc': stamp,
-                'mirror': m_name,
+                'mirror': used_mirror,
                 'channel': ch,
                 'ra_range': [ra_min, ra_max],
                 'query_sha256_12': q_hash,
@@ -558,13 +860,13 @@ def run_multi_channel_sweep(channels, ra_min=0.0, ra_max=30.0, master_csv=None, 
                 'clean_survivors': survivors
             }, f, indent=2)
         total_staged += len(survivors)
-        print(f"  [{ch}] {len(raw)} raw ({time.time()-t0:.1f}s) | {skipped_dup} dups skipped | {len(survivors)} newly staged -> {out_path}")
+        print(f"  [{ch}] {len(raw)} raw ({time.time()-t0:.1f}s via {used_mirror.upper()}) | {skipped_dup} dups skipped | {len(survivors)} newly staged -> {out_path}")
     return total_staged
 
 
 def run_golden_tests(master_csv=None):
-    """Automated self-test gate: dialect translation, golden anchor query, dedup, and scoring invariants."""
-    print("=== RUNNING OURANOS ENGINE GOLDEN & INVARIANT TESTS ===")
+    """Automated self-test gate: dialect translation, PM propagation, 8-channel registry, golden anchor, scoring invariants."""
+    print(f"=== RUNNING OURANOS ENGINE v{ENGINE_VERSION} GOLDEN & INVARIANT TESTS ===")
 
     # 1. Dialect translation determinism
     tmpl = "SELECT (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) AS mg FROM {TABLE_SOURCE}"
@@ -574,24 +876,37 @@ def run_golden_tests(master_csv=None):
     assert 'gaia_dr3_source' in q_irsa and 'LOG(10, parallax)' in q_irsa
     print("  [PASS] 1. ADQL dialect translation (ESA <-> IRSA) verified")
 
-    # 2. Live Golden-Query verification on reachable mirror(s)
-    m_name, m_cfg = detect_live_mirror(need_nss=False)
+    # 2. J2016 -> J2000 proper-motion propagation
+    ra0, dec0 = propagate_j2016_to_j2000(180.0, 0.0, 100.0, -100.0)
+    assert abs(ra0 - (180.0 - 1600.0 / 3600000.0)) < 1e-6
+    assert abs(dec0 - (0.0 + 1600.0 / 3600000.0)) < 1e-6
+    print(f"  [PASS] 2. J2016 -> J2000 PM propagation verified (ra2000={ra0}, dec2000={dec0})")
+
+    # 3. 8-Channel Registry check
+    assert len(DISCOVERY_CHANNELS) == 8
+    for ch in DISCOVERY_CHANNELS:
+        q = build_channel_adql(ch, 0.0, 30.0)
+        assert 'SELECT' in q
+    print(f"  [PASS] 3. 8-Channel Discovery Registry verified ({len(DISCOVERY_CHANNELS)} channels)")
+
+    # 4. Live Golden-Query verification on reachable mirror(s) via failover helper
     anchor_id = next(iter(GOLDEN_ANCHORS.keys()))
     exp = GOLDEN_ANCHORS[anchor_id]
-    q_gold = translate_adql(
-        f"SELECT source_id, phot_g_mean_mag, parallax, rv_amplitude_robust, (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) AS mg FROM {{TABLE_SOURCE}} WHERE source_id = {anchor_id}",
-        m_cfg
+    q_gold_tmpl = (
+        f"SELECT source_id, phot_g_mean_mag, parallax, rv_amplitude_robust, "
+        f"(phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) AS mg "
+        f"FROM {{TABLE_SOURCE}} WHERE source_id = {anchor_id}"
     )
-    rows = tap_query(m_cfg, q_gold, timeout=60)
+    m_name, rows = query_gaia_tap_with_failover(q_gold_tmpl, need_nss=False, timeout=60)
     assert len(rows) == 1, f"Golden anchor {anchor_id} missing on {m_name}"
     r0 = rows[0]
     assert abs(float(r0['phot_g_mean_mag']) - exp['phot_g_mean_mag']) < 0.05
     assert abs(float(r0['mg']) - exp['mg_expected']) < 0.05
     assert abs(float(r0['rv_amplitude_robust']) - exp['rv_amplitude_robust']) < 0.5
-    print(f"  [PASS] 2. Live golden-anchor query on {m_name.upper()} matched ground truth (M_G={float(r0['mg']):.2f}, RVamp={float(r0['rv_amplitude_robust']):.1f})")
+    print(f"  [PASS] 4. Live golden-anchor failover query on {m_name.upper()} matched ground truth (M_G={float(r0['mg']):.2f}, RVamp={float(r0['rv_amplitude_robust']):.1f})")
 
-    # 3. Scoring invariant tests (evidence-first!)
-    s_kill, g_kill = compute_ouranos_heuristic_score({'source_id': '6760827970480284288', 'v32_tier': 'DEMOTED'})
+    # 5. Scoring invariant tests (evidence-first!)
+    s_kill, g_kill = compute_ouranos_heuristic_score({'source_id': SELF_KILL_ID, 'v32_tier': 'DEMOTED'})
     assert s_kill == 0.0 and g_kill == 'SELF_KILL_PRESERVED'
 
     s_wd_solved, _ = compute_ouranos_heuristic_score({
@@ -604,19 +919,23 @@ def run_golden_tests(master_csv=None):
     })
     assert s_wd_solved > s_halo_unsolved, f"Invariant violated: solved WD ({s_wd_solved}) must outrank unsolved halo ({s_halo_unsolved})"
     assert s_halo_unsolved <= 74.0, f"Unsolved cap violated: {s_halo_unsolved}"
-    print(f"  [PASS] 3. Evidence-first scoring invariants verified (Solved WD={s_wd_solved} > Unsolved Halo={s_halo_unsolved} <= 74.0 cap; Self-Kill=0.0)")
+    print(f"  [PASS] 5. Evidence-first scoring invariants verified (Solved WD={s_wd_solved} > Unsolved Halo={s_halo_unsolved} <= 74.0 cap; Self-Kill=0.0)")
 
-    # 4. Dedup registry check
+    # 6. Dedup registry check
     if master_csv and os.path.exists(master_csv):
         known = load_known_source_ids(master_csv)
-        assert anchor_id in known and '6760827970480284288' in known
-        print(f"  [PASS] 4. Cross-tile/master dedup registry loaded ({len(known)} IDs)")
+        assert anchor_id in known and SELF_KILL_ID in known
+        print(f"  [PASS] 6. Cross-tile/master dedup registry loaded ({len(known)} IDs)")
     print("=== ALL GOLDEN & INVARIANT TESTS PASSED ===")
 
 
 def main():
-    p = argparse.ArgumentParser(description='OURANOS Autonomous Celestial Forensics Engine v2.0')
+    p = argparse.ArgumentParser(description=f'OURANOS Autonomous Celestial Forensics Engine v{ENGINE_VERSION}')
     p.add_argument('--run-tests', action='store_true', help='Run golden-query & scoring invariant test suite')
+    p.add_argument('--audit-catalog', action='store_true', help='Run strict CI catalog integrity & JSON parity audit')
+    p.add_argument('--catalog-csv', default='docs/ouranos_v5_2_ranked_index.csv', help='Catalog CSV path for --audit-catalog')
+    p.add_argument('--catalog-json', default='docs/data/ouranos_catalog.json', help='Catalog JSON path for --audit-catalog')
+    p.add_argument('--list-channels', action='store_true', help='List all 8 registered discovery channels')
     p.add_argument('--score-master', help='Path to master CSV to compute Heuristic Evidence Score')
     p.add_argument('--out-csv', help='Output CSV path for scored catalog')
     p.add_argument('--sweep', action='store_true', help='Run multi-channel sharded sky-tile sweep')
@@ -626,6 +945,12 @@ def main():
     p.add_argument('--out-dir', default='data/staging')
     args = p.parse_args()
 
+    if args.list_channels:
+        for k, meta in DISCOVERY_CHANNELS.items():
+            nss_tag = ' [ESA NSS]' if meta['requires_nss'] else ' [ESA/IRSA]'
+            print(f"  {k:20s} | {meta['code']:6s} | {meta['target_class']:9s}{nss_tag:10s} | {meta['name']}")
+    if args.audit_catalog:
+        audit_catalog(args.catalog_csv, args.catalog_json)
     if args.run_tests:
         run_golden_tests(args.score_master)
     if args.score_master:

@@ -1,4 +1,4 @@
-name: OURANOS Autonomous Sky Sweep
+name: OURANOS Autonomous Sky Sweep (Engine v3.0 Audited)
 
 on:
   schedule:
@@ -50,6 +50,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install numpy scipy pandas matplotlib requests pillow opencv-python-headless
+
+      - name: Run Engine v3.0 Portal Data Build & Catalog Integrity Gate
+        run: |
+          python3 engine/build_portal_data.py
+          python3 engine/ouranos_engine.py --audit-catalog
 
       - name: Execute OURANOS 12-Channel Live Sweep
         run: |
