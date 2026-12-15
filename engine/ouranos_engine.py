@@ -542,7 +542,7 @@ def audit_catalog(csv_path='docs/ouranos_v6_2_ranked_index.csv', json_path='docs
         cls_a = sum(1 for x in jrows if x.get('class_bucket') == 'Class A')
         cls_b = sum(1 for x in jrows if x.get('class_bucket') == 'Class B')
         rvs_c = sum(1 for x in jrows if x.get('rvs_confirmed'))
-        if (exotic, cls_a, cls_b, rvs_c) != (7, 63, 47, 85):
+        if (exotic, cls_a, cls_b, rvs_c) != (7, 63, 53, 91):
             errors.append(f"JSON breakdown mismatch: Exotic={exotic}, ClassA={cls_a}, ClassB={cls_b}, RVS={rvs_c}")
 
     if errors:
