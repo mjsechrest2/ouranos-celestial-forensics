@@ -2,14 +2,14 @@
 """
 OURANOS v6.0 Gaia DR4 Epoch Portal Data Builder
 ===============================================
-Reads `docs/ouranos_v7_9_ranked_index.csv` with strict string `source_id`
+Reads `docs/ouranos_v8_0_ranked_index.csv` with strict string `source_id`
 preservation (`dtype={'source_id': str}`) and emits:
   - `docs/data/ouranos_catalog.json` (all 125 audited entries: 122 active + 3 self-kills)
   - `docs/data/ouranos_stats.json`   (machine-readable DR4 census telemetry)
 
 Usage:
   python3 engine/build_portal_data.py
-  python3 engine/build_portal_data.py --csv docs/ouranos_v7_9_ranked_index.csv --out-dir docs/data
+  python3 engine/build_portal_data.py --csv docs/ouranos_v8_0_ranked_index.csv --out-dir docs/data
 """
 
 import argparse
@@ -27,12 +27,12 @@ try:
 except ImportError:
     HAS_PANDAS = False
 
-PORTAL_VERSION = "v7.9"
+PORTAL_VERSION = "v8.0"
 ENGINE_VERSION = "v4.0"
-CATALOG_VERSION = "v7.9"
+CATALOG_VERSION = "v8.0"
 GAIA_EPOCH = "Gaia DR4 (66-Month)"
-DISCOVERY_BATCHES = 50
-BLIND_RECOVERIES = 97
+DISCOVERY_BATCHES = 51
+BLIND_RECOVERIES = 98
 SELF_KILL_IDS = {
     "6760827970480284288",
     "1043419462265822208",
@@ -228,6 +228,7 @@ def build_portal_data(csv_path: str, out_dir: str):
     dr4_batch48_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH48_NEW")
     dr4_batch49_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH49_NEW")
     dr4_batch50_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH50_NEW")
+    dr4_batch51_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH51_NEW")
     dr4_newly_solved_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_NEWLY_SOLVED")
     dr4_confirmed_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_CONFIRMED")
 
@@ -269,14 +270,15 @@ def build_portal_data(csv_path: str, out_dir: str):
         "dr4_batch48_new": dr4_batch48_cnt,
         "dr4_batch49_new": dr4_batch49_cnt,
         "dr4_batch50_new": dr4_batch50_cnt,
+        "dr4_batch51_new": dr4_batch51_cnt,
         "blind_recoveries": BLIND_RECOVERIES,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
-    assert stats["audited_rows"] == 297, f"Expected 297 audited rows, got {stats['audited_rows']}"
-    assert stats["active_discoveries"] == 291, f"Expected 291 active, got {stats['active_discoveries']}"
+    assert stats["audited_rows"] == 307, f"Expected 307 audited rows, got {stats['audited_rows']}"
+    assert stats["active_discoveries"] == 301, f"Expected 301 active, got {stats['active_discoveries']}"
     assert stats["self_kills"] == 6, f"Expected 6 self-kills, got {stats['self_kills']}"
-    assert stats["orbit_solved"] == 273, f"Expected 273 orbit_solved, got {stats['orbit_solved']}"
+    assert stats["orbit_solved"] == 283, f"Expected 283 orbit_solved, got {stats['orbit_solved']}"
     assert stats["unsolved_dr4"] == 18, f"Expected 18 unsolved, got {stats['unsolved_dr4']}"
     assert stats["dr4_batch31_new"] == 9, f"Expected 9 Batch 31 DR4 new, got {stats['dr4_batch31_new']}"
     assert stats["dr4_batch32_supp"] == 4
@@ -298,6 +300,7 @@ def build_portal_data(csv_path: str, out_dir: str):
     assert stats["dr4_batch48_new"] == 10
     assert stats["dr4_batch49_new"] == 10
     assert stats["dr4_batch50_new"] == 10
+    assert stats["dr4_batch51_new"] == 10
 
     os.makedirs(out_dir, exist_ok=True)
     catalog_path = os.path.join(out_dir, "ouranos_catalog.json")
@@ -381,7 +384,7 @@ def sync_portal_html(catalog, stats, html_path: str = "docs/index.html"):
 
 def main():
     parser = argparse.ArgumentParser(description="Build decoupled JSON data layer for OURANOS v6.0 Gaia DR4 Portal")
-    parser.add_argument("--csv", default="docs/ouranos_v7_9_ranked_index.csv", help="Input ranked CSV path")
+    parser.add_argument("--csv", default="docs/ouranos_v8_0_ranked_index.csv", help="Input ranked CSV path")
     parser.add_argument("--out-dir", default="docs/data", help="Output JSON directory")
     parser.add_argument("--html", default="docs/index.html", help="Portal HTML file to synchronize")
     parser.add_argument("--no-html", action="store_true", help="Skip synchronizing docs/index.html")

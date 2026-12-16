@@ -206,8 +206,8 @@ def check_and_sync(version=None, ranked_csv=None, blind_recoveries=None, sync=Fa
                      f'if len(active_rows) != {truth["active_discoveries"]}:\n        errors.append(f"Expected {truth["active_discoveries"]} active rows, found {{len(active_rows)}}")', eng_new, count=1)
     eng_new = re.sub(r"if len\(solved_active_rows\) != \d+ or len\(unsolved_rows\) != \d+:\s*\n\s*errors\.append\(f\"Expected \d+ solved \+ \d+ unsolved active rows, found \{len\(solved_active_rows\)\} \+ \{len\(unsolved_rows\)\}\"\)",
                      f'if len(solved_active_rows) != {truth["orbit_solved"]} or len(unsolved_rows) != {truth["unsolved_dr4"]}:\n        errors.append(f"Expected {truth["orbit_solved"]} solved + {truth["unsolved_dr4"]} unsolved active rows, found {{len(solved_active_rows)}} + {{len(unsolved_rows)}}")', eng_new, count=1)
-    eng_new = re.sub(r"if \(exotic, cls_a, cls_b, rvs_c\) != \(\d+, \d+, \d+, \d+\):\s*\n\s*errors\.append\(f\"Expected \(\d+, \d+, \d+, \d+\)",
-                     f'if (exotic, cls_a, cls_b, rvs_c) != ({truth["exotic_wds"]}, {truth["class_a"]}, {truth["class_b"]}, {truth["rvs_confirmed"]}):\n            errors.append(f"Expected ({truth["exotic_wds"]}, {truth["class_a"]}, {truth["class_b"]}, {truth["rvs_confirmed"]})', eng_new, count=1)
+    eng_new = re.sub(r"if \(exotic, cls_a, cls_b, rvs_c\) != \(\d+, \d+, \d+, \d+\):",
+                     f'if (exotic, cls_a, cls_b, rvs_c) != ({truth["exotic_wds"]}, {truth["class_a"]}, {truth["class_b"]}, {truth["rvs_confirmed"]}):', eng_new, count=1)
 
     if eng_new != eng_orig:
         drifts.append(f"{eng_path} default CSV or assertions out of sync with {v_dot}")
