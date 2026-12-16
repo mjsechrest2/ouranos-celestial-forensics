@@ -27,12 +27,12 @@ try:
 except ImportError:
     HAS_PANDAS = False
 
-PORTAL_VERSION = "v6.9"
+PORTAL_VERSION = "v7.0"
 ENGINE_VERSION = "v4.0"
-CATALOG_VERSION = "v6.9"
+CATALOG_VERSION = "v7.0"
 GAIA_EPOCH = "Gaia DR4 (66-Month)"
-DISCOVERY_BATCHES = 40
-BLIND_RECOVERIES = 68
+DISCOVERY_BATCHES = 41
+BLIND_RECOVERIES = 70
 SELF_KILL_IDS = {
     "6760827970480284288",
     "1043419462265822208",
@@ -218,6 +218,7 @@ def build_portal_data(csv_path: str, out_dir: str):
     dr4_batch38_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH38_NEW")
     dr4_batch39_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH39_NEW")
     dr4_batch40_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH40_NEW")
+    dr4_batch41_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH41_NEW")
     dr4_newly_solved_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_NEWLY_SOLVED")
     dr4_confirmed_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_CONFIRMED")
 
@@ -249,14 +250,15 @@ def build_portal_data(csv_path: str, out_dir: str):
         "dr4_batch38_new": dr4_batch38_cnt,
         "dr4_batch39_new": dr4_batch39_cnt,
         "dr4_batch40_new": dr4_batch40_cnt,
+        "dr4_batch41_new": dr4_batch41_cnt,
         "blind_recoveries": BLIND_RECOVERIES,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
-    assert stats["audited_rows"] == 197, f"Expected 197 audited rows, got {stats['audited_rows']}"
-    assert stats["active_discoveries"] == 191, f"Expected 191 active, got {stats['active_discoveries']}"
+    assert stats["audited_rows"] == 207, f"Expected 207 audited rows, got {stats['audited_rows']}"
+    assert stats["active_discoveries"] == 201, f"Expected 201 active, got {stats['active_discoveries']}"
     assert stats["self_kills"] == 6, f"Expected 6 self-kills, got {stats['self_kills']}"
-    assert stats["orbit_solved"] == 173, f"Expected 173 orbit_solved, got {stats['orbit_solved']}"
+    assert stats["orbit_solved"] == 183, f"Expected 183 orbit_solved, got {stats['orbit_solved']}"
     assert stats["unsolved_dr4"] == 18, f"Expected 18 unsolved, got {stats['unsolved_dr4']}"
     assert stats["dr4_batch31_new"] == 9, f"Expected 9 Batch 31 DR4 new, got {stats['dr4_batch31_new']}"
     assert stats["dr4_batch32_supp"] == 4
@@ -268,6 +270,7 @@ def build_portal_data(csv_path: str, out_dir: str):
     assert stats["dr4_batch38_new"] == 9
     assert stats["dr4_batch39_new"] == 11
     assert stats["dr4_batch40_new"] == 10
+    assert stats["dr4_batch41_new"] == 10
 
     os.makedirs(out_dir, exist_ok=True)
     catalog_path = os.path.join(out_dir, "ouranos_catalog.json")
@@ -351,7 +354,7 @@ def sync_portal_html(catalog, stats, html_path: str = "docs/index.html"):
 
 def main():
     parser = argparse.ArgumentParser(description="Build decoupled JSON data layer for OURANOS v6.0 Gaia DR4 Portal")
-    parser.add_argument("--csv", default="docs/ouranos_v6_9_ranked_index.csv", help="Input ranked CSV path")
+    parser.add_argument("--csv", default="docs/ouranos_v7_0_ranked_index.csv", help="Input ranked CSV path")
     parser.add_argument("--out-dir", default="docs/data", help="Output JSON directory")
     parser.add_argument("--html", default="docs/index.html", help="Portal HTML file to synchronize")
     parser.add_argument("--no-html", action="store_true", help="Skip synchronizing docs/index.html")
