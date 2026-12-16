@@ -369,6 +369,128 @@ def sync_portal_html(catalog, stats, html_path: str = "docs/index.html"):
             count=1,
         )
 
+    pv = stats["portal_version"]
+    pv_under = pv.replace(".", "_")
+    pct_solved = 100.0 * stats["orbit_solved"] / stats["active_discoveries"] if stats["active_discoveries"] else 0.0
+    active = [c for c in catalog if c.get("class_bucket") != "Self-Kill"]
+    max_active_score = max((c["ouranos_heuristic_score"] or 0.0) for c in active) if active else 96.0
+    max_unsolved_score = max(((c["ouranos_heuristic_score"] or 0.0) for c in active if not c["orbit_solved"]), default=69.0)
+
+    html = re.sub(
+        r"<title>OURANOS v\d+\.\d+ — Gaia DR4 Epoch All-Sky Dark-Companion &amp; Compact-Remnant Forensics</title>",
+        f"<title>OURANOS {pv} — Gaia DR4 Epoch All-Sky Dark-Companion &amp; Compact-Remnant Forensics</title>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<a href="#catalog-section">Catalog \()\d+(\)</a>)',
+        rf"\g<1>{stats['audited_rows']}\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<span class="pill-live" id="topVersionBadge">)[^<]*(</span>)',
+        rf"\g<1>{pv} · Gaia DR4 · {stats['engine_version']}\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<div class="hero-badge" id="heroBadge">)[^<]*(</div>)',
+        rf"\g<1>OURANOS {pv} · Gaia DR4 Epoch · {stats['engine_version']} · {stats['batches']} Batches\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'<strong>\d+ unpublished dark-companion discoveries</strong> \(\d+ orbit-solved; \d+\.\d+%\)',
+        f"<strong>{stats['active_discoveries']} unpublished dark-companion discoveries</strong> ({stats['orbit_solved']} orbit-solved; {pct_solved:.1f}%)",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'href="ouranos_v\d+_\d+_ranked_index\.csv" download>ouranos_v\d+_\d+_ranked_index\.csv</a>',
+        f'href="ouranos_{pv_under}_ranked_index.csv" download>ouranos_{pv_under}_ranked_index.csv</a>',
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<p class="viz-sub">)All \d+ audited Gaia DR4 systems in Galactic coordinates \(l, b\)(</p>)',
+        rf"\g<1>All {stats['audited_rows']} audited Gaia DR4 systems in Galactic coordinates (l, b)\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<i class="leg-dot" style="background:#7c3aed"></i>Exotic WD \()\d+(\)</span>)',
+        rf"\g<1>{stats['exotic_wds']}\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<i class="leg-dot" style="background:#0f766e"></i>Class A \()\d+(\)</span>)',
+        rf"\g<1>{stats['class_a']}\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<i class="leg-dot" style="background:#d97706"></i>Class B \()\d+(\)</span>)',
+        rf"\g<1>{stats['class_b']}\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<i class="leg-dot" style="background:#e11d48"></i>Self-Kill \()\d+(\)</span>)',
+        rf"\g<1>{stats['self_kills']}\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<p class="viz-sub">)\d+ orbit-solved active systems with Neutron Star &amp; Lower Mass Gap bands(</p>)',
+        rf"\g<1>{stats['orbit_solved']} orbit-solved active systems with Neutron Star &amp; Lower Mass Gap bands\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<button class="hub-tab" data-tab="blind" role="tab">2\. )\d+( Blind Recoveries</button>)',
+        rf"\g<1>{stats['blind_recoveries']}\g<2>",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'\(up to <code class="mono">[0-9.]+</code>\)\. All \d+ unsolved DR[34] leads are hard-capped at <code class="mono">&le; 74\.0</code> \(actual max <code class="mono">[0-9.]+</code>\)',
+        f'(up to <code class="mono">{max_active_score:.1f}</code>). All {unsolved} unsolved DR4 leads are hard-capped at <code class="mono">&le; 74.0</code> (actual max <code class="mono">{max_unsolved_score:.1f}</code>)',
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'<h4>All-Sky Benchmark Recoveries \(\d+ Published Systems\)</h4>',
+        f'<h4>All-Sky Benchmark &amp; Blind Recoveries ({stats["blind_recoveries"]} Published Systems)</h4>',
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'<h4>Recent Late-Batch Blind Recoveries \(Batches 22–\d+\)</h4>',
+        f'<h4>Unified Blind-Recovery Ledger (Batches 1–{stats["batches"]} = {stats["blind_recoveries"]})</h4>',
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'<li><strong>44th Recovery \(Batch 27\):</strong> <code class="mono">4441393313920391936</code> recovered during <code class="mono">Ch J15</code> halo/thick-disk dual-channel RUWE\+RVS vetting\.</li>',
+        f'<li><strong>44th Recovery (Batch 27):</strong> <code class="mono">4441393313920391936</code> recovered during <code class="mono">Ch J15</code> halo/thick-disk dual-channel RUWE+RVS vetting.</li>\n              <li><strong>Batches 28–{stats["batches"]} (+{stats["blind_recoveries"] - 44} Web-Vet Exclusions = {stats["blind_recoveries"]} Total):</strong> All {stats["blind_recoveries"] - 44} subsequent published/SIMBAD/arXiv matches excluded from novel counts and reconciled in <code class="mono">data/ouranos_blind_recoveries_roster.json</code>.</li>',
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'retained permanently in the \d+-row audited registry',
+        f'retained permanently in the {stats["audited_rows"]}-row audited registry',
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'exact \d+ active \+ \d+ preserved self-kills = \d+ rows \(\d+ orbit-solved \+ \d+ unsolved\)',
+        f'exact {stats["active_discoveries"]} active + {stats["self_kills"]} preserved self-kills = {stats["audited_rows"]} rows ({stats["orbit_solved"]} orbit-solved + {unsolved} unsolved)',
+        html,
+        count=1,
+    )
+
     scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html, flags=re.S)
     tmp_js = "/tmp/ouranos_build_check.js"
     with open(tmp_js, "w", encoding="utf-8") as f:

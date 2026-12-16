@@ -275,6 +275,39 @@ def check_and_sync(version=None, ranked_csv=None, blind_recoveries=None, sync=Fa
                 if st.get(k) != truth[k]:
                     drifts.append(f"{stats_path}.{k}={st.get(k)!r} != {truth[k]!r}")
 
+    # 6b. Check docs/index.html parity & blind recoveries roster parity (when not syncing)
+    if not sync:
+        roster_path = "data/ouranos_blind_recoveries_roster.json"
+        if not os.path.exists(roster_path):
+            drifts.append(f"Missing {roster_path}")
+        else:
+            with open(roster_path, encoding="utf-8") as f:
+                rost = json.load(f)
+            if rost.get("total_blind_recoveries") != truth["blind_recoveries"] or rost.get("reconciliation", {}).get("sum_check") != truth["blind_recoveries"]:
+                drifts.append(f"{roster_path} total != {truth['blind_recoveries']}")
+            if rost.get("catalog_version") != v_dot:
+                drifts.append(f"{roster_path}.catalog_version={rost.get('catalog_version')!r} != {v_dot!r}")
+        html_path = "docs/index.html"
+        if os.path.exists(html_path):
+            with open(html_path, encoding="utf-8") as f:
+                ht = f.read()
+            if f"<title>OURANOS {v_dot} " not in ht:
+                drifts.append(f"{html_path}: <title> version != {v_dot}")
+            if f'id="topVersionBadge">{v_dot} ' not in ht:
+                drifts.append(f"{html_path}: #topVersionBadge != {v_dot}")
+            if f'id="heroBadge">OURANOS {v_dot} ' not in ht:
+                drifts.append(f"{html_path}: #heroBadge != {v_dot}")
+            if f"All {truth['audited_rows']} audited Gaia DR4 systems" not in ht:
+                drifts.append(f"{html_path}: map subtitle audited count != {truth['audited_rows']}")
+            if f">{truth['orbit_solved']} orbit-solved active systems" not in ht:
+                drifts.append(f"{html_path}: mass plane subtitle != {truth['orbit_solved']}")
+            if f"2. {truth['blind_recoveries']} Blind Recoveries</button>" not in ht:
+                drifts.append(f"{html_path}: blind tab button != {truth['blind_recoveries']}")
+            if f"All-Sky Benchmark &amp; Blind Recoveries ({truth['blind_recoveries']} Published Systems)" not in ht:
+                drifts.append(f"{html_path}: #tab-blind heading != {truth['blind_recoveries']}")
+            if f"exact {truth['active_discoveries']} active + {truth['self_kills']} preserved self-kills = {truth['audited_rows']} rows" not in ht:
+                drifts.append(f"{html_path}: CI gate text out of sync")
+
     # 7. Stale version string scan in active config/engine files
     for scan_path in (bpd_path, eng_path, ".github/workflows/ouranos_autonomous_sweep.yml", "engine/ouranos_autonomous_sweep.yml"):
         with open(scan_path, encoding="utf-8") as f:

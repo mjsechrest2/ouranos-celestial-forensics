@@ -1,0 +1,77 @@
+{
+  "batch": "Batch 52 (Exotic Hunt)",
+  "date_utc": "2026-12-16",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "outcome": "HONEST_NULL",
+  "counts": {
+    "staged": 2,
+    "promoted": 0,
+    "red_team_killed": 2,
+    "survivors": 0,
+    "self_kills_preserved": 6,
+    "scout_rejections": 3134
+  },
+  "candidates": [
+    {
+      "source_id": "2924341084643425024",
+      "scout": "Scout 4 (Unsolved RUWE+RVS Exotic Tail)",
+      "staged_class": "Exotic WD (Unsolved Candidate)",
+      "host_class": "Late-A/Early-F Turnoff (G=10.694, M_G=3.948, BP-RP=0.283, d=223.5 pc)",
+      "companion_mass_method": "Unconstrained (Orbital NSS P=593.08 d, e=0.038, gof=10.92; no nss_masses or K1)",
+      "orbit_solved": true,
+      "rvs_status": "rv_nb_transits=69, rv_renormalised_gof=15.165, rv_assumed_sb2=false",
+      "alias_checks_performed": [
+        "gaiadr4.gaia_source",
+        "gaiadr4.nss_two_body_orbit",
+        "gaiadr4.nss_two_body_orbit_supp",
+        "gaiadr4.nss_multiple_orbits",
+        "gaiadr4.nss_multiple_orbits_supp",
+        "gaiadr4.vari_eclipsing_binary",
+        "gaiadr4.bh_two_body_orbit",
+        "SIMBAD TAP 10\" cone",
+        "Google web search"
+      ],
+      "red_team_attempts": [
+        {"step": "1. SIMBAD/alias", "outcome": "pass", "detail": "0 SIMBAD 10\" cone matches, 0 web hits"},
+        {"step": "2. TIC/TESS EB", "outcome": "pass", "detail": "0 in gaiadr4.vari_eclipsing_binary"},
+        {"step": "3. WDS/visual double", "outcome": "pass", "detail": "Isolated within 5\" in DR4"},
+        {"step": "4. Photometric blend", "outcome": "pass", "detail": "ipd_frac_multi_peak=0"},
+        {"step": "5. Hierarchical triple", "outcome": "pass", "detail": "0 in nss_multiple_orbits/_supp"},
+        {"step": "6. Instrument/NSS status", "outcome": "KILL", "detail": "Already solved in gaiadr4.nss_two_body_orbit (Orbital P=593.08d, gof=10.92); M_G=3.95/BP-RP=0.283 is F-type, not WD/sdB"}
+      ],
+      "verdict": "kill",
+      "confidence": "High",
+      "unchecked_items": ["TESS lightcurve", "VizieR WDS/TIC", "arXiv (aborted post-kill)"]
+    },
+    {
+      "source_id": "4617874623921982848",
+      "scout": "Scout 4 (Unsolved RUWE+RVS Exotic Tail)",
+      "staged_class": "Exotic WD (Unsolved Candidate)",
+      "host_class": "Blue B/A/sdB-locus (G=11.658, M_G=4.053, BP-RP=-0.074, d=331.8 pc)",
+      "companion_mass_method": "Unconstrained (unsolved RUWE=2.261, rv_renormalised_gof=22.155)",
+      "orbit_solved": false,
+      "rvs_status": "rv_nb_transits=6, rv_renormalised_gof=22.155, rv_assumed_sb2=false",
+      "alias_checks_performed": [
+        "gaiadr4.gaia_source",
+        "gaiadr4.nss_two_body_orbit",
+        "gaiadr4.nss_two_body_orbit_supp",
+        "gaiadr4.nss_multiple_orbits",
+        "gaiadr4.nss_multiple_orbits_supp",
+        "gaiadr4.vari_eclipsing_binary",
+        "gaiadr4.bh_two_body_orbit",
+        "SIMBAD TAP 10\" cone",
+        "Google web search"
+      ],
+      "red_team_attempts": [
+        {"step": "1. SIMBAD/alias", "outcome": "pass", "detail": "0 SIMBAD 10\" cone matches, 0 web hits"},
+        {"step": "2. TIC/TESS EB", "outcome": "pass", "detail": "0 in gaiadr4.vari_eclipsing_binary"},
+        {"step": "3-4. WDS/visual double & Photometric blend", "outcome": "KILL", "detail": "DR4 5\" cone shows bright physical companion 4617874619625353984 at sep=1.488\" (G=8.815, 2.84 mag brighter, plx=2.988 mas, RUWE=4.825) + ipd_frac_multi_peak=9"}
+      ],
+      "verdict": "kill",
+      "confidence": "High",
+      "unchecked_items": ["TESS lightcurve", "Hierarchical triple/arXiv (aborted post-kill)"]
+    }
+  ]
+}
