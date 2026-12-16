@@ -1,0 +1,48 @@
+name: OURANOS Bookkeeper Agent (Version & Filename Guard)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      auto_sync:
+        description: 'Run --sync and commit repairs if drift is found (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  bookkeeper-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout OURANOS repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install pandas
+        run: pip install pandas
+
+      - name: Run Bookkeeper Agent
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.auto_sync }}" = "true" ]; then
+            python3 engine/ouranos_bookkeeper.py --sync
+          fi
+          python3 engine/ouranos_bookkeeper.py --check
+          python3 engine/ouranos_auditor.py
+
+      - name: Commit Bookkeeper Sync (workflow_dispatch auto_sync only)
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.auto_sync == 'true'
+        run: |
+          git config user.name "ouranos-bot"
+          git config user.email "ouranos-bot@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "chore(bookkeeper): sync versions, filenames, and counts"
+          git push

@@ -2,14 +2,14 @@
 """
 OURANOS v6.0 Gaia DR4 Epoch Portal Data Builder
 ===============================================
-Reads `docs/ouranos_v6_9_ranked_index.csv` with strict string `source_id`
+Reads `docs/ouranos_v7_9_ranked_index.csv` with strict string `source_id`
 preservation (`dtype={'source_id': str}`) and emits:
   - `docs/data/ouranos_catalog.json` (all 125 audited entries: 122 active + 3 self-kills)
   - `docs/data/ouranos_stats.json`   (machine-readable DR4 census telemetry)
 
 Usage:
   python3 engine/build_portal_data.py
-  python3 engine/build_portal_data.py --csv docs/ouranos_v6_7_ranked_index.csv --out-dir docs/data
+  python3 engine/build_portal_data.py --csv docs/ouranos_v7_9_ranked_index.csv --out-dir docs/data
 """
 
 import argparse
