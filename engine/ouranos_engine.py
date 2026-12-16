@@ -7,7 +7,7 @@ OURANOS Autonomous Celestial Forensics Engine (v3.0 — Production)
   translation & golden-query equivalence tests.
 - Built-in J2016.0 -> J2000.0 proper-motion propagation
   (`propagate_j2016_to_j2000`) for high-PM MAST/2MASS/TIC/AllWISE cone queries.
-- Structured 8-Channel Discovery Registry (`DISCOVERY_CHANNELS`) spanning
+- Structured 9-Channel Discovery Registry (`DISCOVERY_CHANNELS`) spanning
   WD wobble, single-MS high-RVS, halo/natal-kick, BH3-style giants,
   dual-channel RUWE+RVS (MS/subgiant/giant), and 3D Lambda_dark NSS orbits.
 - Strict `--audit-catalog` CI gate verifying 18-19 digit string Gaia DR3 IDs,
@@ -60,7 +60,7 @@ SELF_KILL_ID = '6760827970480284288'
 SELF_KILL_IDS = {'1043419462265822208', '1885764013319712128', '2768313821948462208', '3955957835041869952', '6760827970480284288', '998442010691320704'}
 GAIA_DR4_TABLES = ('gaiadr4.gaia_source', 'gaiadr4.nss_two_body_orbit', 'gaiadr4.nss_masses', 'gaiadr4.bh_two_body_orbit', 'gaiadr4.vari_eclipsing_binary', 'gaiadr4.nss_multiple_orbits', 'gaiadr4.spurious_signal')
 
-# Structured 8-Channel Discovery Registry
+# Structured 9-Channel Discovery Registry
 DISCOVERY_CHANNELS = {
     'j1_dr4_wd': {
         'code': 'Ch J1',
@@ -117,6 +117,13 @@ DISCOVERY_CHANNELS = {
         'target_class': 'Class A/B',
         'requires_nss': True,
         'description': 'Full AstroSpectroSB1 orbits from nss_two_body_orbit vetted via 3D Lambda_dark photocenter darkness.',
+    },
+    'j14_dr4_exoplanet': {
+        'code': 'Ch J14',
+        'name': 'Substellar / Exoplanet Astrometric Candidates (DR4 Orbital)',
+        'target_class': 'Planet Candidate',
+        'requires_nss': True,
+        'description': 'Isolated, RVS-flat Orbital NSS systems (<200 pc) with planetary-mass f_a(M) (<=13 M_Jup) outside gaia_exoplanet_candidates.',
     },
 }
 
@@ -768,6 +775,24 @@ def build_channel_adql(channel, ra_min, ra_max):
           AND n.parallax / n.parallax_error >= 10.0
         ORDER BY n.semi_amplitude_primary DESC
         """
+    elif channel == 'j14_dr4_exoplanet':
+        return f"""
+        SELECT TOP 25
+          n.source_id, s.ra, s.dec, s.b, n.parallax, n.parallax_error,
+          s.pmra, s.pmdec, s.phot_g_mean_mag, s.bp_rp, s.phot_g_n_obs, s.phot_g_mean_flux_over_error,
+          n.period, n.eccentricity, n.semi_major_axis, n.inclination, n.goodness_of_fit, n.significance
+        FROM {{TABLE_NSS}} AS n
+        JOIN {{TABLE_SOURCE}} AS s ON n.source_id = s.source_id
+        WHERE s.ra >= {ra_min} AND s.ra < {ra_max}
+          AND n.nss_solution_type = 'Orbital'
+          AND n.semi_major_axis IS NOT NULL
+          AND n.period >= 100.0
+          AND n.goodness_of_fit < 5.0
+          AND n.significance >= 12.0
+          AND n.parallax > 5.0
+          AND n.parallax >= 10.0 * n.parallax_error
+        ORDER BY (POWER(n.semi_major_axis / n.parallax, 3.0) / POWER(n.period / 365.25, 2.0)) ASC
+        """
     else:
         raise ValueError(f"Unsupported channel: {channel}. Available: {sorted(DISCOVERY_CHANNELS.keys())}")
 
@@ -885,11 +910,11 @@ def run_golden_tests(master_csv=None):
     print(f"  [PASS] 2. J2016 -> J2000 PM propagation verified (ra2000={ra0}, dec2000={dec0})")
 
     # 3. 8-Channel Registry check
-    assert len(DISCOVERY_CHANNELS) == 8
+    assert len(DISCOVERY_CHANNELS) == 9
     for ch in DISCOVERY_CHANNELS:
         q = build_channel_adql(ch, 0.0, 30.0)
         assert 'SELECT' in q
-    print(f"  [PASS] 3. 8-Channel Discovery Registry verified ({len(DISCOVERY_CHANNELS)} channels)")
+    print(f"  [PASS] 3. 9-Channel Discovery Registry verified ({len(DISCOVERY_CHANNELS)} channels)")
 
     # 4. Live Golden-Query verification on reachable mirror(s) via failover helper
     anchor_id = next(iter(GOLDEN_ANCHORS.keys()))
