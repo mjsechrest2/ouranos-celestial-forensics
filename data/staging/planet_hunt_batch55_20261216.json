@@ -1,0 +1,44 @@
+{
+  "batch": "Batch 55 (Adjacent Frontier Sweep — Ch J14, sig 8-12 & 13-35 M_Jup, d < 100 pc)",
+  "date_utc": "2026-12-16",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "channel": "j14_dr4_exoplanet",
+  "sweeps": {
+    "55A_low_sig_planets_d_lt_100pc": {
+      "query": "solution_type='Orbital', parallax>10, gof<4, sig 8..12, eff>=0.1, f_m<3e-6",
+      "total": 88,
+      "novel_screened": 7,
+      "survivors": 1
+    },
+    "55B_bd_desert_13_35mjup_d_lt_100pc": {
+      "query": "solution_type='Orbital', parallax>10, gof<4, sig>=12, eff>=0.1, f_m 2e-6..3e-5",
+      "total": 73,
+      "novel_screened": 42,
+      "survivors": 0,
+      "note": "All 42 novel systems failed flat-RVS (rv_renormalised_gof < 2.0) or single-star MS CMD (-0.35 < delta_MG < +0.60)"
+    }
+  },
+  "staged_survivors": [
+    {
+      "source_id": "5882042344287383936",
+      "staged_class": "Sub-Threshold Planet Candidate (sig=10.0)",
+      "host_class": "M0.5V-M1V Dwarf (G=10.225, BP-RP=1.972, M_G=8.220, delta_MG=-0.329 mag, d=25.18 pc)",
+      "period_d": 1702.4,
+      "eccentricity": 0.30,
+      "semi_major_axis_mas": 0.161,
+      "inclination_deg": 116.7,
+      "m2_est_mjup": 0.97,
+      "mass_method": "DR4 Orbital astrometric f_a(M) under F2=0 assumption",
+      "orbit_solved": true,
+      "solution_quality": "Standard Orbital (k1_a0=0 rows), sig=10.0 (below 12.0 DPAC cut)",
+      "rvs_status": "FLAT (rv_nb_transits=21, rv_renormalised_gof=-1.422, rv=0.546+/-0.164 km/s)",
+      "checks_passed": ["k1_a0=0", "gaia_exoplanet_candidates=0", "nss_multiple_orbits=0", "DR3 ruwe=0.943"],
+      "caveats": ["Faint G=19.37 neighbor within 5 arcsec (5882042344272444544, delta_G=+9.14 mag)", "Borderline delta_MG=-0.329 mag", "Low astrometric significance (10.0) and small wobble (0.161 mas)"],
+      "verdict": "stage",
+      "unchecked_items": ["Ground-based RV follow-up", "High-contrast AO imaging", "TESS lightcurve"]
+    }
+  ],
+  "promoted": 0
+}
