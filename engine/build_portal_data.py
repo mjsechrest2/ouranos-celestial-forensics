@@ -2,14 +2,14 @@
 """
 OURANOS v6.0 Gaia DR4 Epoch Portal Data Builder
 ===============================================
-Reads `docs/ouranos_v6_2_ranked_index.csv` with strict string `source_id`
+Reads `docs/ouranos_v6_3_ranked_index.csv` with strict string `source_id`
 preservation (`dtype={'source_id': str}`) and emits:
   - `docs/data/ouranos_catalog.json` (all 125 audited entries: 122 active + 3 self-kills)
   - `docs/data/ouranos_stats.json`   (machine-readable DR4 census telemetry)
 
 Usage:
   python3 engine/build_portal_data.py
-  python3 engine/build_portal_data.py --csv docs/ouranos_v6_2_ranked_index.csv --out-dir docs/data
+  python3 engine/build_portal_data.py --csv docs/ouranos_v6_3_ranked_index.csv --out-dir docs/data
 """
 
 import argparse
@@ -26,12 +26,12 @@ try:
 except ImportError:
     HAS_PANDAS = False
 
-PORTAL_VERSION = "v6.2"
+PORTAL_VERSION = "v6.3"
 ENGINE_VERSION = "v4.0"
-CATALOG_VERSION = "v6.2"
+CATALOG_VERSION = "v6.3"
 GAIA_EPOCH = "Gaia DR4 (66-Month)"
-DISCOVERY_BATCHES = 33
-BLIND_RECOVERIES = 56
+DISCOVERY_BATCHES = 34
+BLIND_RECOVERIES = 57
 SELF_KILL_IDS = {
     "6760827970480284288",
     "1043419462265822208",
@@ -209,6 +209,7 @@ def build_portal_data(csv_path: str, out_dir: str):
     dr4_batch31_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH31_NEW")
     dr4_batch32_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH32_SUPP")
     dr4_batch33_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH33_NEW")
+    dr4_batch34_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_BATCH34_NEW")
     dr4_newly_solved_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_NEWLY_SOLVED")
     dr4_confirmed_cnt = sum(1 for c in active if c["dr4_audit_status"] == "DR4_CONFIRMED")
 
@@ -233,18 +234,20 @@ def build_portal_data(csv_path: str, out_dir: str):
         "dr4_batch31_new": dr4_batch31_cnt,
         "dr4_batch32_supp": dr4_batch32_cnt,
         "dr4_batch33_new": dr4_batch33_cnt,
+        "dr4_batch34_new": dr4_batch34_cnt,
         "blind_recoveries": BLIND_RECOVERIES,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
-    assert stats["audited_rows"] == 128, f"Expected 128 audited rows, got {stats['audited_rows']}"
-    assert stats["active_discoveries"] == 123, f"Expected 123 active, got {stats['active_discoveries']}"
+    assert stats["audited_rows"] == 135, f"Expected 135 audited rows, got {stats['audited_rows']}"
+    assert stats["active_discoveries"] == 130, f"Expected 130 active, got {stats['active_discoveries']}"
     assert stats["self_kills"] == 5, f"Expected 5 self-kills, got {stats['self_kills']}"
-    assert stats["orbit_solved"] == 105, f"Expected 105 orbit_solved, got {stats['orbit_solved']}"
+    assert stats["orbit_solved"] == 112, f"Expected 112 orbit_solved, got {stats['orbit_solved']}"
     assert stats["unsolved_dr4"] == 18, f"Expected 18 unsolved, got {stats['unsolved_dr4']}"
     assert stats["dr4_batch31_new"] == 9, f"Expected 9 Batch 31 DR4 new, got {stats['dr4_batch31_new']}"
     assert stats["dr4_batch32_supp"] == 4
-    assert stats["dr4_batch33_new"] == 6, f"Expected 4 Batch 32 DR4 supp, got {stats['dr4_batch32_supp']}"
+    assert stats["dr4_batch33_new"] == 6
+    assert stats["dr4_batch34_new"] == 7, f"Expected 4 Batch 32 DR4 supp, got {stats['dr4_batch32_supp']}"
 
     os.makedirs(out_dir, exist_ok=True)
     catalog_path = os.path.join(out_dir, "ouranos_catalog.json")
@@ -266,7 +269,7 @@ def build_portal_data(csv_path: str, out_dir: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Build decoupled JSON data layer for OURANOS v6.0 Gaia DR4 Portal")
-    parser.add_argument("--csv", default="docs/ouranos_v6_2_ranked_index.csv", help="Input ranked CSV path")
+    parser.add_argument("--csv", default="docs/ouranos_v6_3_ranked_index.csv", help="Input ranked CSV path")
     parser.add_argument("--out-dir", default="docs/data", help="Output JSON directory")
     args = parser.parse_args()
     build_portal_data(args.csv, args.out_dir)

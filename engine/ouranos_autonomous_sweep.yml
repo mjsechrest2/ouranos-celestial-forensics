@@ -55,7 +55,7 @@ jobs:
           python3 engine/ouranos_engine.py \
             --run-tests \
             --score-master data/ouranos_v6_0_master_122_active_catalog.csv \
-            --out-csv data/ouranos_v6_2_ranked_index.csv \
+            --out-csv data/ouranos_v6_3_ranked_index.csv \
             --sweep --channels "$CHS" --ra-min "$RA_MIN" --ra-max "$RA_MAX" \
             --out-dir data/staging
 
@@ -63,6 +63,6 @@ jobs:
         run: |
           git config user.name "ouranos-bot"
           git config user.email "ouranos-bot@users.noreply.github.com"
-          git add data/staging/ data/ouranos_v6_2_ranked_index.csv docs/data/ouranos_catalog.json docs/data/ouranos_stats.json
+          git add data/staging/ data/ouranos_v6_3_ranked_index.csv docs/data/ouranos_catalog.json docs/data/ouranos_stats.json
           git diff --staged --quiet || git commit -m "OURANOS Engine v4.0 Gated Sweep: $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
