@@ -56,7 +56,7 @@ jobs:
           echo "Engine v4.0 Gated Sweep: Channels=$CHS RA=[$RA_MIN, $RA_MAX)"
           python3 engine/ouranos_engine.py \
             --run-tests \
-            --score-master data/ouranos_v7_7_master_271_active_catalog.csv \
+            --score-master data/ouranos_v7_8_master_281_active_catalog.csv \
             --out-csv data/ouranos_v6_7_ranked_index.csv \
             --sweep --channels "$CHS" --ra-min "$RA_MIN" --ra-max "$RA_MAX" \
             --out-dir data/staging
