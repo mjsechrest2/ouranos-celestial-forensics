@@ -5,14 +5,14 @@
   "baseline_version": "v8.0",
   "baseline_active": 301,
   "channel": "j14_dr4_exoplanet",
-  "caveat": "Astrometric mass estimates assume a dark companion (F2 = 0); luminous twin binaries with photocenter cancellation must be ruled out by flat RV/RVS and high-contrast imaging.",
+  "caveat": "Astrometric mass estimates assume a dark companion (F2 = 0); luminous twin binaries with photocenter cancellation must be ruled out by k1_a0 p_dark, CMD single-star MS locus (delta_MG), flat RV/RVS, and high-contrast imaging.",
   "counts": {
     "orbital_small_fa_screened": 500,
     "known_in_gaia_exoplanet_candidates": 229,
     "known_in_nss_multiple_orbits": 14,
     "novel_planetary_mass_staged": 9,
-    "red_team_killed": 5,
-    "staged_survivors": 4,
+    "red_team_killed": 8,
+    "staged_survivors": 1,
     "promoted": 0
   },
   "red_team_kills": [
@@ -20,76 +20,62 @@
     {"source_id": "492883751039785344", "reason": "RVS_VARIABLE_AND_CROWDED (rv_renormalised_gof=4.56, 3 neighbors within 5 arcsec)"},
     {"source_id": "5416930886795996032", "reason": "RVS_VARIABLE_AND_CROWDED (rv_renormalised_gof=4.04, 2 neighbors within 5 arcsec)"},
     {"source_id": "2477335010324830592", "reason": "CROWDED_NEIGHBOR (2 neighbors within 5 arcsec)"},
-    {"source_id": "1616867690147963392", "reason": "WDS_KNOWN_DOUBLE (WDS / Stella-Vega pair with 1616867690147963520)"}
+    {"source_id": "1616867690147963392", "reason": "WDS_KNOWN_DOUBLE (WDS / Stella-Vega pair with 1616867690147963520)"},
+    {
+      "source_id": "5909429907547731200",
+      "aliases": ["2MASS J17590865-6401035"],
+      "reason": "LUMINOUS_TWIN_BINARY (k1_a0 p_dark=0.0091, c_bright=0.232, CMD delta_MG=-0.746 mag at BP-RP=1.397, DR3 rv_amplitude_robust=13.80 km/s vs K1_twin=11.13 km/s)"
+    },
+    {
+      "source_id": "2862419265528395520",
+      "aliases": ["2MASS J00183557+3134119"],
+      "reason": "LUMINOUS_TWIN_BINARY (k1_a0 p_dark=0.297, c_bright=0.063, CMD delta_MG=-0.696 mag at BP-RP=1.892, DR3 rv_amplitude_robust=13.51 km/s vs K1_twin=9.22 km/s, vbroad=22.04 km/s)"
+    },
+    {
+      "source_id": "5860952474301981568",
+      "aliases": ["HIP 60601", "TYC 8987-1671-1", "2MASS J12251756-6546114"],
+      "reason": "EVOLVED_GIANT_AND_ASTROMETRIC_RISK (M_G=2.605, delta_MG=-3.246 mag, teff_gspspec=4858 K, logg_gspspec=2.95 subgiant/giant invalidating MS EEM M1; OrbitalAlternative with 241/781 rejected AL obs and rv_renormalised_gof=null)"
+    }
   ],
   "staged_survivors": [
     {
       "source_id": "3232591299792476672",
+      "aliases": ["G 82-48", "TYC 88-356-1", "2MASS J04471174+0209396"],
       "staged_class": "Planet Candidate",
-      "host_class": "M1V/M2V Dwarf (G=10.582, BP-RP=1.986, M1=0.502 Msun, d=26.20 pc)",
+      "host_class": "M0.5V/M1V Dwarf (G=10.582, BP-RP=1.986, M_G=8.490, delta_MG=-0.099 mag on single-star MS, teff_gspspec=3917 K, logg_gspspec=5.02, [M/H]=-0.16, M1=0.502 Msun, d=26.20 pc)",
       "period_d": 1754.66,
       "period_err_d": 116.47,
       "eccentricity": 0.749,
+      "eccentricity_err": 0.078,
       "semi_major_axis_mas": 0.804,
+      "semi_major_axis_err_mas": 0.064,
       "inclination_deg": 53.04,
+      "inclination_err_deg": 7.14,
       "m2_est_mjup": 4.90,
+      "predicted_rv_k1_ms": 156.6,
+      "twin_binary_k1_kms": 10.29,
       "mass_method": "DR4 Orbital astrometric f_a(M) with M1=0.502 Msun (F2=0 dark-companion assumption)",
       "orbit_solved": true,
-      "rvs_status": "FLAT (rv_nb_transits=21, rv_renormalised_gof=-0.928, rv_assumed_sb2=false)",
-      "checks_passed": ["gaiadr4.gaia_exoplanet_candidates=0", "gaiadr4.vari_planetary_transit=0", "gaiadr4.vari_eclipsing_binary=0", "gaiadr4.nss_multiple_orbits=0", "NASA Exoplanet Archive=0", "5-arcsec neighbors=1", "ipd_frac_multi_peak=0", "Google web search=0"],
+      "solution_quality": "Standard Orbital (not OrbitalAlternative; k1_a0=0 rows), gof=2.89, significance=12.50, tuwe=0.891, astrometric_jitter=0.028 mas, 483/578 good AL obs",
+      "rvs_status": "FLAT (rv_nb_transits=21, rv_renormalised_gof=-0.928, rv=8.163+/-0.178 km/s, rv_assumed_sb2=false; rules out 10.29 km/s twin binary)",
+      "checks_passed": [
+        "gaiadr4.gaia_exoplanet_candidates=0",
+        "gaiadr4.vari_planetary_transit=0",
+        "gaiadr4.vari_eclipsing_binary=0",
+        "gaiadr4.nss_multiple_orbits=0",
+        "gaiadr4.nss_orbital_alternative_validation_criteria_k1_a0=0",
+        "NASA Exoplanet Archive=0",
+        "5-arcsec neighbors=1",
+        "ipd_frac_multi_peak=0",
+        "CMD single-star MS locus (delta_MG=-0.099 mag)",
+        "Google web search=0"
+      ],
       "verdict": "stage",
-      "unchecked_items": ["TESS lightcurve", "High-contrast AO imaging", "Ground-based RV precision follow-up (<100 m/s)"]
-    },
-    {
-      "source_id": "5860952474301981568",
-      "staged_class": "Planet Candidate",
-      "host_class": "G/K Subgiant-Giant (G=6.058, BP-RP=1.125, M1=0.996 Msun, d=49.04 pc)",
-      "period_d": 1001.37,
-      "period_err_d": 10.13,
-      "eccentricity": 0.504,
-      "semi_major_axis_mas": 0.283,
-      "inclination_deg": 70.67,
-      "m2_est_mjup": 7.41,
-      "mass_method": "DR4 Orbital astrometric f_a(M) with M1=0.996 Msun (F2=0 dark-companion assumption)",
-      "orbit_solved": true,
-      "rvs_status": "rv_nb_transits=41, rv_assumed_sb2=false (rv_renormalised_gof null; requires ground RV check)",
-      "checks_passed": ["gaiadr4.gaia_exoplanet_candidates=0", "gaiadr4.vari_planetary_transit=0", "gaiadr4.vari_eclipsing_binary=0", "gaiadr4.nss_multiple_orbits=0", "NASA Exoplanet Archive=0", "5-arcsec neighbors=1", "ipd_frac_multi_peak=0"],
-      "verdict": "stage",
-      "unchecked_items": ["HD/HIP alias cross-check", "Ground-based RV precision follow-up", "TESS lightcurve"]
-    },
-    {
-      "source_id": "2862419265528395520",
-      "staged_class": "Planet Candidate",
-      "host_class": "K/M Dwarf (G=13.031, BP-RP=1.892, M1=0.681 Msun, d=120.35 pc)",
-      "period_d": 1322.22,
-      "period_err_d": 58.51,
-      "eccentricity": 0.130,
-      "semi_major_axis_mas": 0.253,
-      "inclination_deg": 118.31,
-      "m2_est_mjup": 10.48,
-      "mass_method": "DR4 Orbital astrometric f_a(M) with M1=0.681 Msun (F2=0 dark-companion assumption)",
-      "orbit_solved": true,
-      "rvs_status": "FLAT (rv_nb_transits=38, rv_renormalised_gof=0.282, rv_assumed_sb2=false)",
-      "checks_passed": ["gaiadr4.gaia_exoplanet_candidates=0", "gaiadr4.vari_planetary_transit=0", "gaiadr4.vari_eclipsing_binary=0", "gaiadr4.nss_multiple_orbits=0", "NASA Exoplanet Archive=0", "5-arcsec neighbors=1", "ipd_frac_multi_peak=0", "Google web search=0"],
-      "verdict": "stage",
-      "unchecked_items": ["TESS lightcurve", "High-contrast AO imaging", "Ground-based RV precision follow-up"]
-    },
-    {
-      "source_id": "5909429907547731200",
-      "staged_class": "Planet Candidate",
-      "host_class": "K Dwarf (G=12.515, BP-RP=1.397, M1=0.879 Msun, d=185.74 pc)",
-      "period_d": 1343.28,
-      "period_err_d": 42.50,
-      "eccentricity": 0.122,
-      "semi_major_axis_mas": 0.145,
-      "inclination_deg": 79.09,
-      "m2_est_mjup": 10.90,
-      "mass_method": "DR4 Orbital astrometric f_a(M) with M1=0.879 Msun (F2=0 dark-companion assumption)",
-      "orbit_solved": true,
-      "rvs_status": "FLAT (rv_nb_transits=46, rv_renormalised_gof=1.910, rv_assumed_sb2=false)",
-      "checks_passed": ["gaiadr4.gaia_exoplanet_candidates=0", "gaiadr4.vari_planetary_transit=0", "gaiadr4.vari_eclipsing_binary=0", "gaiadr4.nss_multiple_orbits=0", "NASA Exoplanet Archive=0", "5-arcsec neighbors=1", "ipd_frac_multi_peak=0", "Google web search=0"],
-      "verdict": "stage",
-      "unchecked_items": ["TESS lightcurve", "High-contrast AO imaging", "Ground-based RV precision follow-up"]
+      "unchecked_items": [
+        "TESS lightcurve",
+        "High-contrast AO imaging",
+        "Ground-based RV precision follow-up (K1 ~ 157 m/s)"
+      ]
     }
   ]
 }
