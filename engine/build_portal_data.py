@@ -35,6 +35,7 @@ BLIND_RECOVERIES = 68
 SELF_KILL_IDS = {
     "6760827970480284288",
     "1043419462265822208",
+    "3955957835041869952",
     "998442010691320704",
 }
 
@@ -252,9 +253,9 @@ def build_portal_data(csv_path: str, out_dir: str):
     }
 
     assert stats["audited_rows"] == 197, f"Expected 197 audited rows, got {stats['audited_rows']}"
-    assert stats["active_discoveries"] == 192, f"Expected 192 active, got {stats['active_discoveries']}"
-    assert stats["self_kills"] == 5, f"Expected 5 self-kills, got {stats['self_kills']}"
-    assert stats["orbit_solved"] == 174, f"Expected 174 orbit_solved, got {stats['orbit_solved']}"
+    assert stats["active_discoveries"] == 191, f"Expected 191 active, got {stats['active_discoveries']}"
+    assert stats["self_kills"] == 6, f"Expected 6 self-kills, got {stats['self_kills']}"
+    assert stats["orbit_solved"] == 173, f"Expected 173 orbit_solved, got {stats['orbit_solved']}"
     assert stats["unsolved_dr4"] == 18, f"Expected 18 unsolved, got {stats['unsolved_dr4']}"
     assert stats["dr4_batch31_new"] == 9, f"Expected 9 Batch 31 DR4 new, got {stats['dr4_batch31_new']}"
     assert stats["dr4_batch32_supp"] == 4
@@ -263,7 +264,7 @@ def build_portal_data(csv_path: str, out_dir: str):
     assert stats["dr4_batch35_new"] == 10
     assert stats["dr4_batch36_new"] == 13
     assert stats["dr4_batch37_new"] == 8
-    assert stats["dr4_batch38_new"] == 10
+    assert stats["dr4_batch38_new"] == 9
     assert stats["dr4_batch39_new"] == 11
     assert stats["dr4_batch40_new"] == 10
 

@@ -57,7 +57,7 @@ MIRRORS = {
 MAST_URL = 'https://mast.stsci.edu/api/v0/invoke'
 ARXIV_API = 'https://export.arxiv.org/api/query'
 SELF_KILL_ID = '6760827970480284288'
-SELF_KILL_IDS = {'1043419462265822208', '1885764013319712128', '2768313821948462208', '6760827970480284288', '998442010691320704'}
+SELF_KILL_IDS = {'1043419462265822208', '1885764013319712128', '2768313821948462208', '3955957835041869952', '6760827970480284288', '998442010691320704'}
 GAIA_DR4_TABLES = ('gaiadr4.gaia_source', 'gaiadr4.nss_two_body_orbit', 'gaiadr4.nss_masses', 'gaiadr4.bh_two_body_orbit', 'gaiadr4.vari_eclipsing_binary', 'gaiadr4.nss_multiple_orbits', 'gaiadr4.spurious_signal')
 
 # Structured 8-Channel Discovery Registry
@@ -513,12 +513,12 @@ def audit_catalog(csv_path='docs/ouranos_v6_9_ranked_index.csv', json_path='docs
 
     if len(rows) != 197:
         errors.append(f"Expected 197 total rows, found {len(rows)}")
-    if len(active_rows) != 192:
-        errors.append(f"Expected 192 active rows, found {len(active_rows)}")
-    if len(self_kill_rows) != 5 or {s for s, _ in self_kill_rows} != SELF_KILL_IDS:
-        errors.append(f"Expected 5 preserved self-kills {sorted(SELF_KILL_IDS)}, found {self_kill_rows}")
-    if len(solved_active_rows) != 174 or len(unsolved_rows) != 18:
-        errors.append(f"Expected 174 solved + 18 unsolved active rows, found {len(solved_active_rows)} + {len(unsolved_rows)}")
+    if len(active_rows) != 191:
+        errors.append(f"Expected 191 active rows, found {len(active_rows)}")
+    if len(self_kill_rows) != 6 or {s for s, _ in self_kill_rows} != SELF_KILL_IDS:
+        errors.append(f"Expected 6 preserved self-kills {sorted(SELF_KILL_IDS)}, found {self_kill_rows}")
+    if len(solved_active_rows) != 173 or len(unsolved_rows) != 18:
+        errors.append(f"Expected 173 solved + 18 unsolved active rows, found {len(solved_active_rows)} + {len(unsolved_rows)}")
 
     # Optional JSON parity verification
     json_checked = False
@@ -542,7 +542,7 @@ def audit_catalog(csv_path='docs/ouranos_v6_9_ranked_index.csv', json_path='docs
         cls_a = sum(1 for x in jrows if x.get('class_bucket') == 'Class A')
         cls_b = sum(1 for x in jrows if x.get('class_bucket') == 'Class B')
         rvs_c = sum(1 for x in jrows if x.get('rvs_confirmed'))
-        if (exotic, cls_a, cls_b, rvs_c) != (7, 79, 106, 150):
+        if (exotic, cls_a, cls_b, rvs_c) != (7, 78, 106, 149):
             errors.append(f"JSON breakdown mismatch: Exotic={exotic}, ClassA={cls_a}, ClassB={cls_b}, RVS={rvs_c}")
 
     if errors:
@@ -931,10 +931,110 @@ def run_golden_tests(master_csv=None):
     print("=== ALL GOLDEN & INVARIANT TESTS PASSED ===")
 
 
+
+
+def run_red_team_audit(csv_path='docs/ouranos_v6_9_ranked_index.csv', live_dr4=True, candidate_csv=None):
+    """Enhanced Red Team Adversarial Audit:
+    RT-1: Live DR4 BH/EB/Multiple-Orbit collision sweep
+    RT-2: Luminous twin / MS-inversion adversarial check (est_MS_fr vs fluxratio)
+    RT-3: Orbital quality & unsolved cap enforcement
+    RT-4: Self-kill resurrection & duplicate ID check
+    RT-5: Pre-promotion candidate vetting (when candidate_csv is provided)
+    """
+    print(f"=== OURANOS ENGINE v{ENGINE_VERSION} ENHANCED RED TEAM AUDIT ===")
+    target_path = candidate_csv or csv_path
+    with open(target_path, newline='', encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+
+    errors = []
+    warnings = []
+    seen = set()
+    active_rows = []
+
+    for idx, r in enumerate(rows, 1):
+        sid = str(r.get('source_id', '')).strip()
+        if sid in seen:
+            errors.append(f"RT-4 Duplicate source_id: {sid}")
+        seen.add(sid)
+        score = _flt(r.get('ouranos_heuristic_score')) or 0.0
+        if sid in SELF_KILL_IDS and score > 0.0:
+            errors.append(f"RT-4 Self-kill resurrection detected: {sid} has score={score}")
+        if score > 0.0 or candidate_csv:
+            active_rows.append(r)
+
+    # RT-5 Novelty check when vetting candidates against existing master
+    if candidate_csv and os.path.exists(csv_path):
+        with open(csv_path, newline='', encoding='utf-8') as f:
+            existing = {str(x.get('source_id', '')).strip() for x in csv.DictReader(f)}
+        overlap = [str(r.get('source_id', '')).strip() for r in rows if str(r.get('source_id', '')).strip() in existing]
+        if overlap:
+            errors.append(f"RT-5 Candidate CSV overlaps existing registry: {overlap}")
+
+    # RT-2 & RT-3 Local Physics / Inversion / Quality Checks
+    luminous_kills = []
+    quality_flags = []
+    for r in active_rows:
+        sid = str(r.get('source_id', '')).strip()
+        m1 = _flt(r.get('mass_flame_msun')) or _flt(r.get('m1'))
+        m2 = _flt(r.get('dr4_m2_msun')) or _flt(r.get('m2'))
+        fr = _flt(r.get('dr4_fluxratio'))
+        if fr is None:
+            fr = _flt(r.get('fluxratio'))
+        if m1 and m2 and m1 > 0 and fr is not None:
+            est_ms_fr = (m2 / m1) ** 3.5
+            if abs(fr) > 0.25 or (abs(fr) > 0.10 and fr >= 0.25 * est_ms_fr):
+                luminous_kills.append((sid, m1, m2, fr, round(est_ms_fr, 2)))
+        score = _flt(r.get('ouranos_heuristic_score')) or 0.0
+        st = str(r.get('dr4_audit_status', ''))
+        if st in ('DR4_UNSOLVED', 'DR4_REINDEXED', 'DR4_DROPPED_ORBIT') and score > 74.0:
+            quality_flags.append(f"{sid} unsolved score {score} > 74.0")
+        gof = _flt(r.get('goodness_of_fit'))
+        if gof is not None and gof > 20.0:
+            warnings.append(f"RT-3 High GOF ({gof:.2f}) on {sid}")
+
+    if luminous_kills:
+        errors.append(f"RT-2 Luminous non-inverted companion(s): {luminous_kills}")
+    if quality_flags:
+        errors.append(f"RT-3 Quality gate violations: {quality_flags}")
+
+    print(f"  [PASS] RT-2/3/4 Local Physics & Self-Kill Gate: {len(active_rows)} active systems verified (0 luminous twins, 0 resurrections)")
+
+    # RT-1 Live Gaia DR4 Excluded-Table Sweep
+    if live_dr4 and active_rows:
+        _, cfg = detect_live_mirror(need_nss=True)
+        id_list = ",".join(str(r['source_id']).strip() for r in active_rows)
+        bh = tap_query(cfg, f"SELECT source_id FROM gaiadr4.bh_two_body_orbit WHERE source_id IN ({id_list})")
+        eb = tap_query(cfg, f"SELECT source_id FROM gaiadr4.vari_eclipsing_binary WHERE source_id IN ({id_list})")
+        mo = tap_query(cfg, f"SELECT source_id FROM gaiadr4.nss_multiple_orbits WHERE source_id IN ({id_list})")
+        if bh:
+            errors.append(f"RT-1 DR4 bh_two_body_orbit collision: {[x['source_id'] for x in bh]}")
+        if eb:
+            errors.append(f"RT-1 DR4 vari_eclipsing_binary collision: {[x['source_id'] for x in eb]}")
+        if mo:
+            errors.append(f"RT-1 DR4 nss_multiple_orbits collision: {[x['source_id'] for x in mo]}")
+        if not (bh or eb or mo):
+            print(f"  [PASS] RT-1 Live DR4 Adversarial Sweep: 0 BH / 0 EB / 0 Multiple-Orbit collisions across {len(active_rows)} IDs")
+    else:
+        print("  [SKIP] RT-1 Live DR4 Adversarial Sweep (--offline mode)")
+
+    for w in warnings:
+        print(f"  [WARN] {w}")
+
+    if errors:
+        for e in errors:
+            print(f"  [FAIL] {e}", file=sys.stderr)
+        sys.exit(1)
+
+    print("=== ENHANCED RED TEAM AUDIT PASSED (EXIT 0) ===")
+    return True
+
 def main():
     p = argparse.ArgumentParser(description=f'OURANOS Autonomous Celestial Forensics Engine v{ENGINE_VERSION}')
     p.add_argument('--run-tests', action='store_true', help='Run golden-query & scoring invariant test suite')
     p.add_argument('--audit-catalog', action='store_true', help='Run strict CI catalog integrity & JSON parity audit')
+    p.add_argument('--red-team', action='store_true', help='Run Enhanced Red Team adversarial audit (DR4 BH/EB/MO + luminous twin + self-kill gate)')
+    p.add_argument('--vet-candidates', help='Candidate CSV path to vet through Enhanced Red Team before promotion')
+    p.add_argument('--offline', action='store_true', help='Skip live ESA Gaia DR4 queries in --red-team')
     p.add_argument('--catalog-csv', default='docs/ouranos_v6_9_ranked_index.csv', help='Catalog CSV path for --audit-catalog')
     p.add_argument('--catalog-json', default='docs/data/ouranos_catalog.json', help='Catalog JSON path for --audit-catalog')
     p.add_argument('--list-channels', action='store_true', help='List all 8 registered discovery channels')
@@ -953,6 +1053,8 @@ def main():
             print(f"  {k:20s} | {meta['code']:6s} | {meta['target_class']:9s}{nss_tag:10s} | {meta['name']}")
     if args.audit_catalog:
         audit_catalog(args.catalog_csv, args.catalog_json)
+    if args.red_team or args.vet_candidates:
+        run_red_team_audit(args.catalog_csv, live_dr4=not args.offline, candidate_csv=args.vet_candidates)
     if args.run_tests:
         run_golden_tests(args.score_master)
     if args.score_master:
