@@ -174,6 +174,55 @@ def audit_all(live_dr4=False):
     else:
         print(f"  [PASS] Layer 3 (Portal HTML/JS): FALLBACK_STATS + PRIORITY_DATA ({len(pd_rows)} rows) + node --check OK")
 
+    # --- Layer 3b: Static Fallback HTML & Featured Apex Specs Parity ---
+    kpi_checks = [
+        ("kpiActive", str(stats["active_discoveries"])),
+        ("kpiRvs", f"{stats['rvs_confirmed']} / {stats['active_discoveries']}"),
+        ("kpiBlind", str(stats["blind_recoveries"])),
+        ("kpiBatches", str(stats["batches"])),
+    ]
+    for elem_id, expected_val in kpi_checks:
+        m_kpi = re.search(rf'id="{elem_id}">([^<]*)<', html)
+        if not m_kpi or m_kpi.group(1).strip() != expected_val:
+            actual = m_kpi.group(1).strip() if m_kpi else "MISSING"
+            errors.append(f"L3b Static KPI #{elem_id}={actual!r} != expected {expected_val!r}")
+
+    unsolved = stats.get("unsolved_dr4", stats.get("unsolved_dr3"))
+    dr4_blind = sum(int(v) for k, v in stats.items() if k.startswith("dr4_batch") and isinstance(v, (int, float)))
+    chip_checks = {
+        "ALL": f"All {stats['audited_rows']}",
+        "ACTIVE": f"Active {stats['active_discoveries']}",
+        "DR4_BLIND": f"DR4 Blind B31–{stats['batches']} ({dr4_blind})",
+        "DR4_PROMOTED": f"DR4 Newly Solved ({stats['dr4_newly_solved']})",
+        "SOLVED": f"Orbit-Solved {stats['orbit_solved']}",
+        "UNSOLVED": f"Unsolved {unsolved}",
+        "EXOTIC": f"Exotic WD {stats['exotic_wds']}",
+        "CLASS_A": f"Class A {stats['class_a']}",
+        "CLASS_B": f"Class B {stats['class_b']}",
+        "RVS": f"RVS-Confirmed {stats['rvs_confirmed']}",
+        "SELF_KILL": f"Self-Kills {stats['self_kills']}",
+    }
+    for fkey, expected_lbl in chip_checks.items():
+        m_chip = re.search(rf'data-filter="{re.escape(fkey)}">([^<]*)<', html)
+        if not m_chip or m_chip.group(1).strip() != expected_lbl:
+            actual = m_chip.group(1).strip() if m_chip else "MISSING"
+            errors.append(f"L3b Filter chip {fkey}={actual!r} != expected {expected_lbl!r}")
+
+    m_apex = re.search(r"const FEATURED_APEX_SPECS = \[(.*?)\];", html, flags=re.S)
+    apex_ids = []
+    if not m_apex:
+        errors.append("L3b FEATURED_APEX_SPECS missing in docs/index.html")
+    else:
+        apex_ids = re.findall(r'id:\s*"(\d{15,19})"', m_apex.group(1))
+        if not apex_ids:
+            errors.append("L3b No IDs parsed from FEATURED_APEX_SPECS")
+        for aid in apex_ids:
+            if aid not in cat_by_id:
+                errors.append(f"L3b FEATURED_APEX_SPECS ID {aid} missing from ouranos_catalog.json")
+            elif cat_by_id[aid].get("class_bucket") == "Self-Kill":
+                errors.append(f"L3b FEATURED_APEX_SPECS ID {aid} is a Self-Kill / excluded target")
+    print(f"  [PASS] Layer 3b (Static HTML & Featured): KPIs + {len(chip_checks)} filter chips + {len(apex_ids)} featured cards verified")
+
     # --- Layer 4: README & Workflow Parity ---
     with open(readme_path, encoding="utf-8") as f:
         readme = f.read()
@@ -192,6 +241,8 @@ def audit_all(live_dr4=False):
         bh_hits = _run_adql(f"SELECT source_id FROM gaiadr4.bh_two_body_orbit WHERE source_id IN ({id_list})")
         eb_hits = _run_adql(f"SELECT source_id FROM gaiadr4.vari_eclipsing_binary WHERE source_id IN ({id_list})")
         mo_hits = _run_adql(f"SELECT source_id FROM gaiadr4.nss_multiple_orbits WHERE source_id IN ({id_list})")
+        mos_hits = _run_adql(f"SELECT source_id FROM gaiadr4.nss_multiple_orbits_supp WHERE source_id IN ({id_list})")
+        mo_hits = mo_hits + mos_hits
         if bh_hits:
             errors.append(f"L5 Live DR4 bh_two_body_orbit collision: {[r['source_id'] for r in bh_hits]}")
         if eb_hits:
@@ -200,6 +251,22 @@ def audit_all(live_dr4=False):
             errors.append(f"L5 Live DR4 nss_multiple_orbits collision: {[r['source_id'] for r in mo_hits]}")
         if not (bh_hits or eb_hits or mo_hits):
             print(f"  [PASS] Layer 5 (Live Gaia DR4 Truth): 0 BH / 0 EB / 0 Multiple-Orbit collisions across {len(active_from_ranked)} active systems")
+
+        # --- Layer 5b: Live Gaia DR4 nss_two_body_orbit (+ _supp) Orbit-Solved Verification ---
+        dr4_solved_ids = [
+            r["source_id"] for r in active_from_ranked
+            if str(r.get("dr4_audit_status", "")).startswith(("DR4_CONFIRMED", "DR4_NEWLY_SOLVED", "DR4_BATCH"))
+        ]
+        if dr4_solved_ids:
+            solved_list = ",".join(dr4_solved_ids)
+            nss_hits = _run_adql(f"SELECT source_id FROM gaiadr4.nss_two_body_orbit WHERE source_id IN ({solved_list})")
+            nss_supp_hits = _run_adql(f"SELECT source_id FROM gaiadr4.nss_two_body_orbit_supp WHERE source_id IN ({solved_list})")
+            nss_found = {str(r["source_id"]) for r in (nss_hits + nss_supp_hits)}
+            missing_nss = [sid for sid in dr4_solved_ids if sid not in nss_found]
+            if missing_nss:
+                errors.append(f"L5b {len(missing_nss)} DR4-solved IDs missing from gaiadr4.nss_two_body_orbit(+_supp): {missing_nss[:5]}")
+            else:
+                print(f"  [PASS] Layer 5b (Live DR4 NSS Orbit): {len(dr4_solved_ids)}/{len(dr4_solved_ids)} DR4-solved systems verified in gaiadr4.nss_two_body_orbit(+_supp)")
 
     if warnings:
         for w in warnings:

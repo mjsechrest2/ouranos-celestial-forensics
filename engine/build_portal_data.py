@@ -18,6 +18,7 @@ import json
 import math
 import os
 import re
+import subprocess
 from datetime import datetime, timezone
 
 try:
@@ -286,12 +287,78 @@ def build_portal_data(csv_path: str, out_dir: str):
     return catalog, stats
 
 
+
+def sync_portal_html(catalog, stats, html_path: str = "docs/index.html"):
+    """Synchronize inline PRIORITY_DATA, FALLBACK_STATS, static KPI fallbacks, and filter chips in docs/index.html."""
+    if not os.path.exists(html_path):
+        print(f"[build_portal_data] Skipping HTML sync ({html_path} not found)")
+        return
+
+    with open(html_path, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    pd_json = json.dumps(catalog, separators=(",", ":"), ensure_ascii=False)
+    fb_json = json.dumps(stats, separators=(",", ":"), ensure_ascii=False)
+    html, n_pd = re.subn(r"const PRIORITY_DATA = \[.*?\];", lambda _m: f"const PRIORITY_DATA = {pd_json};", html, count=1, flags=re.S)
+    html, n_fb = re.subn(r"const FALLBACK_STATS = \{.*?\};", lambda _m: f"const FALLBACK_STATS = {fb_json};", html, count=1, flags=re.S)
+    if n_pd != 1 or n_fb != 1:
+        raise RuntimeError(f"Failed to sync PRIORITY_DATA ({n_pd}) or FALLBACK_STATS ({n_fb}) in {html_path}")
+
+    unsolved = stats.get("unsolved_dr4", stats.get("unsolved_dr3"))
+    dr4_blind = sum(int(v) for k, v in stats.items() if k.startswith("dr4_batch") and isinstance(v, (int, float)))
+    html = re.sub(r'(<div class="t-val" id="kpiActive">)[^<]*(</div>)', rf"\g<1>{stats['active_discoveries']}\g<2>", html, count=1)
+    html = re.sub(r'(<div class="t-meta" id="kpiActiveSub">)[^<]*(</div>)', rf"\g<1>{stats['orbit_solved']} Orbit-Solved (DR4) · {unsolved} Unsolved\g<2>", html, count=1)
+    html = re.sub(r'(<div class="t-val" id="kpiRvs">)[^<]*(</div>)', rf"\g<1>{stats['rvs_confirmed']} / {stats['active_discoveries']}\g<2>", html, count=1)
+    html = re.sub(r'(<div class="t-meta" id="kpiClassSub">)[^<]*(</div>)', rf"\g<1>{stats['exotic_wds']} Exotic WDs · {stats['class_a']} Class A · {stats['class_b']} Class B\g<2>", html, count=1)
+    html = re.sub(r'(<div class="t-val" id="kpiBlind">)[^<]*(</div>)', rf"\g<1>{stats['blind_recoveries']}\g<2>", html, count=1)
+    html = re.sub(r'(<div class="t-val" id="kpiBatches">)[^<]*(</div>)', rf"\g<1>{stats['batches']}\g<2>", html, count=1)
+    html = re.sub(r'(<div class="t-meta" id="kpiAuditSub">)[^<]*(</div>)', rf"\g<1>{stats['audited_rows']} Audited Rows · {stats['self_kills']} Preserved Self-Kills\g<2>", html, count=1)
+    html = re.sub(r'(<span id="resultCount">)[^<]*(</span>)', rf"\g<1>Showing {stats['audited_rows']} of {stats['audited_rows']}\g<2>", html, count=1)
+
+    chip_labels = {
+        "ALL": f"All {stats['audited_rows']}",
+        "ACTIVE": f"Active {stats['active_discoveries']}",
+        "DR4_BLIND": f"DR4 Blind B31–{stats['batches']} ({dr4_blind})",
+        "DR4_PROMOTED": f"DR4 Newly Solved ({stats['dr4_newly_solved']})",
+        "SOLVED": f"Orbit-Solved {stats['orbit_solved']}",
+        "UNSOLVED": f"Unsolved {unsolved}",
+        "EXOTIC": f"Exotic WD {stats['exotic_wds']}",
+        "CLASS_A": f"Class A {stats['class_a']}",
+        "CLASS_B": f"Class B {stats['class_b']}",
+        "RVS": f"RVS-Confirmed {stats['rvs_confirmed']}",
+        "SELF_KILL": f"Self-Kills {stats['self_kills']}",
+    }
+    for fkey, flabel in chip_labels.items():
+        html = re.sub(
+            rf'(<button class="chip[^"]*" data-filter="{re.escape(fkey)}">)[^<]*(</button>)',
+            lambda m, lbl=flabel: m.group(1) + lbl + m.group(2),
+            html,
+            count=1,
+        )
+
+    scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html, flags=re.S)
+    tmp_js = "/tmp/ouranos_build_check.js"
+    with open(tmp_js, "w", encoding="utf-8") as f:
+        f.write("\n".join(s for s in scripts if s.strip()))
+    res = subprocess.run(["node", "--check", tmp_js], capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"JS syntax check failed for {html_path}: {res.stderr.strip()}")
+
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"[build_portal_data] Synced {html_path} (PRIORITY_DATA + FALLBACK_STATS + KPIs + filterChips + node --check OK)")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build decoupled JSON data layer for OURANOS v6.0 Gaia DR4 Portal")
     parser.add_argument("--csv", default="docs/ouranos_v6_9_ranked_index.csv", help="Input ranked CSV path")
     parser.add_argument("--out-dir", default="docs/data", help="Output JSON directory")
+    parser.add_argument("--html", default="docs/index.html", help="Portal HTML file to synchronize")
+    parser.add_argument("--no-html", action="store_true", help="Skip synchronizing docs/index.html")
     args = parser.parse_args()
-    build_portal_data(args.csv, args.out_dir)
+    catalog, stats = build_portal_data(args.csv, args.out_dir)
+    if not args.no_html:
+        sync_portal_html(catalog, stats, args.html)
 
 
 if __name__ == "__main__":

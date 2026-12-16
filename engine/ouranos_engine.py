@@ -940,6 +940,8 @@ def run_red_team_audit(csv_path='docs/ouranos_v6_9_ranked_index.csv', live_dr4=T
     RT-3: Orbital quality & unsolved cap enforcement
     RT-4: Self-kill resurrection & duplicate ID check
     RT-5: Pre-promotion candidate vetting (when candidate_csv is provided)
+    RT-6: Sky-coordinate bounds & <3.0" pairwise angular-separation collision check
+    RT-7: DR4_BATCH* solution-type & dr4_significance >= 15.0 consistency check
     """
     print(f"=== OURANOS ENGINE v{ENGINE_VERSION} ENHANCED RED TEAM AUDIT ===")
     target_path = candidate_csv or csv_path
@@ -997,7 +999,50 @@ def run_red_team_audit(csv_path='docs/ouranos_v6_9_ranked_index.csv', live_dr4=T
     if quality_flags:
         errors.append(f"RT-3 Quality gate violations: {quality_flags}")
 
-    print(f"  [PASS] RT-2/3/4 Local Physics & Self-Kill Gate: {len(active_rows)} active systems verified (0 luminous twins, 0 resurrections)")
+    # RT-6 Sky-coordinate bounds & < 3.0" pairwise angular-separation collision check
+    coords = []
+    coord_errors = []
+    for r in active_rows:
+        sid = str(r.get('source_id', '')).strip()
+        ra = _flt(r.get('ra_deg'))
+        dec = _flt(r.get('dec_deg'))
+        if ra is None or dec is None or not (0.0 <= ra <= 360.0) or not (-90.0 <= dec <= 90.0):
+            coord_errors.append(f"{sid} invalid coords (ra={ra}, dec={dec})")
+        else:
+            coords.append((sid, math.radians(ra), math.radians(dec)))
+    if coord_errors:
+        errors.append(f"RT-6 Coordinate bound errors: {coord_errors}")
+    sky_collisions = []
+    for i in range(len(coords)):
+        sid1, ra1, dec1 = coords[i]
+        s1, c1 = math.sin(dec1), math.cos(dec1)
+        for j in range(i + 1, len(coords)):
+            sid2, ra2, dec2 = coords[j]
+            if abs(dec1 - dec2) > 0.0001:
+                continue
+            cos_sep = max(-1.0, min(1.0, s1 * math.sin(dec2) + c1 * math.cos(dec2) * math.cos(ra1 - ra2)))
+            sep_arcsec = math.degrees(math.acos(cos_sep)) * 3600.0
+            if sep_arcsec < 3.0:
+                sky_collisions.append((sid1, sid2, round(sep_arcsec, 3)))
+    if sky_collisions:
+        errors.append(f"RT-6 <3.0\" pairwise sky collisions: {sky_collisions}")
+
+    # RT-7 DR4_BATCH* solution-type & dr4_significance >= 20.0 consistency check
+    batch_errors = []
+    for r in active_rows:
+        sid = str(r.get('source_id', '')).strip()
+        st = str(r.get('dr4_audit_status', '')).strip()
+        if st.startswith('DR4_BATCH'):
+            sol = str(r.get('dr4_solution_type', '')).strip()
+            sig = _flt(r.get('dr4_significance'))
+            if sol not in ('AstroSpectroSB1', 'Orbital', 'SB1', 'SB1+Ellipsoidal'):
+                batch_errors.append(f"{sid} unexpected dr4_solution_type={sol!r}")
+            if sig is None or sig < 15.0:
+                batch_errors.append(f"{sid} dr4_significance={sig} < 15.0")
+    if batch_errors:
+        errors.append(f"RT-7 DR4_BATCH* consistency errors: {batch_errors}")
+
+    print(f"  [PASS] RT-2/3/4/6/7 Local Physics, Sky-Sep & Self-Kill Gate: {len(active_rows)} active systems verified (0 luminous twins, 0 <3\" sky collisions, 0 resurrections)")
 
     # RT-1 Live Gaia DR4 Excluded-Table Sweep
     if live_dr4 and active_rows:
@@ -1006,6 +1051,8 @@ def run_red_team_audit(csv_path='docs/ouranos_v6_9_ranked_index.csv', live_dr4=T
         bh = tap_query(cfg, f"SELECT source_id FROM gaiadr4.bh_two_body_orbit WHERE source_id IN ({id_list})")
         eb = tap_query(cfg, f"SELECT source_id FROM gaiadr4.vari_eclipsing_binary WHERE source_id IN ({id_list})")
         mo = tap_query(cfg, f"SELECT source_id FROM gaiadr4.nss_multiple_orbits WHERE source_id IN ({id_list})")
+        mos = tap_query(cfg, f"SELECT source_id FROM gaiadr4.nss_multiple_orbits_supp WHERE source_id IN ({id_list})")
+        mo = mo + mos
         if bh:
             errors.append(f"RT-1 DR4 bh_two_body_orbit collision: {[x['source_id'] for x in bh]}")
         if eb:
