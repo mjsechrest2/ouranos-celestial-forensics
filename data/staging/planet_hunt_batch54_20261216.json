@@ -1,0 +1,47 @@
+{
+  "batch": "Batch 54 (Wide DR4 Planet Sweep — Ch J14, 0–500 pc)",
+  "date_utc": "2026-12-16",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "channel": "j14_dr4_exoplanet",
+  "sweeps": {
+    "astro_spectro_sb1_allsky": {
+      "query": "solution_type='AstroSpectroSB1', parallax>1, gof<5, sig>=10, f_m<5e-6",
+      "total": 0,
+      "novel": 0
+    },
+    "orbital_0_200pc": {
+      "query": "solution_type='Orbital', parallax>5, gof<5, sig>=12, eff>=0.1, f_m<3e-6",
+      "total": 172,
+      "excluded_known_gec_or_nmo": 160,
+      "novel_screened": 12,
+      "survivors": ["3232591299792476672"],
+      "sole_survivor_dr3_dr4_pm_shift": {
+        "source_id": "3232591299792476672",
+        "aliases": ["G 82-48", "TYC 88-356-1", "2MASS J04471174+0209396"],
+        "dr3_pm_mas_yr": [-193.228, -6.336],
+        "dr4_pm_mas_yr": [-192.719, -6.033],
+        "delta_pm_mas_yr": [0.509, 0.302],
+        "note": "10-sigma DR3->DR4 proper motion shift consistent with 1754.7d, 0.804 mas reflex orbit"
+      }
+    },
+    "orbital_200_500pc": {
+      "query": "solution_type='Orbital', parallax 2..5, gof<5, sig>=12, eff>=0.1, f_m<3e-6",
+      "total": 40,
+      "excluded_known_gec_or_nmo": 33,
+      "novel_screened": 7,
+      "survivors": [],
+      "red_team_kills": [
+        {"source_id": "2214263654948012672", "reason": "CMD_TWIN_BINARY (M_G=5.49 vs MS 6.24, delta_MG=-0.75 mag)"},
+        {"source_id": "4914017772940872320", "reason": "CMD_OVERLUMINOUS (M_G=5.24 vs MS 5.63, delta_MG=-0.39 mag)"},
+        {"source_id": "2146561677438225280", "reason": "CMD_OVERLUMINOUS_AND_NO_RVS_GOF (M_G=7.05 vs MS 7.67, delta_MG=-0.62 mag, rv_gof=null)"},
+        {"source_id": "2689533019248684800", "reason": "CMD_TWIN_BINARY (M_G=5.40 vs MS 6.20, delta_MG=-0.80 mag)"},
+        {"source_id": "413041064929155456", "reason": "CMD_TWIN_BINARY (M_G=5.08 vs MS 5.92, delta_MG=-0.84 mag)"},
+        {"source_id": "6495146314367614848", "reason": "RVS_VARIABLE_BINARY (rv_renormalised_gof=46.67)"},
+        {"source_id": "6371747024871870592", "reason": "RVS_VARIABLE_BINARY (rv_renormalised_gof=6.01)"}
+      ]
+    }
+  },
+  "promoted": 0
+}
