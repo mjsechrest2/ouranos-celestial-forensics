@@ -1,0 +1,71 @@
+{
+  "batch": "Batch 61 (OURANOS v5.0 Hardened High-Lat & NS-Desert ORBITAL_M1 Sweep \u2014 Excludes gaiadr4.bh_two_body_orbit)",
+  "date_utc": "2026-12-16",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "promoted": 0,
+  "engine": "engine/ouranos_bh_vetter_v5.py",
+  "pass_61a_bh_regime": {
+    "filters": "|b|>=10\u00b0, M1<=2.0, M2_lower>=1.9, gof in [-3,3], tuwe<=1.25, ipd=0, sig>=20, bh_two_body_orbit excluded",
+    "raw_novel_hits": 2,
+    "survivors": 0,
+    "kills": [
+      {
+        "source_id": "4299153377290229248",
+        "reason": "KILL_LUM_SINGLE (M_G0=0.78, v_tan=135.3 km/s, M2_lower=2.18, P=1961.6d)"
+      },
+      {
+        "source_id": "6681932071251023872",
+        "reason": "KILL_LUM_SINGLE (M_G0=0.28, M2_lower=1.93, P=2191.0d)"
+      }
+    ],
+    "interpretation": "Confirms ESA gaiadr4.bh_two_body_orbit is nearly complete for clean, high-latitude ORBITAL_M1 M2_lower >= 1.9 Msun systems."
+  },
+  "pass_61b_ns_desert": {
+    "filters": "|b|>=5\u00b0, M1<=1.6, M2_lower>=1.40, gof in [-3,3], tuwe<=1.25, ipd=0, sig>=20, bh_two_body_orbit excluded (38/40 audited before ESA TAP 503)",
+    "caution_survivor": [
+      {
+        "source_id": "5805568321200905728",
+        "m1_msun": 1.05,
+        "m2_lower_msun": 1.57,
+        "period_d": 1224.0,
+        "ecc": 0.71,
+        "inc_deg": 71.9,
+        "gof": 1.79,
+        "M_G0": 4.22,
+        "A_G": 0.02,
+        "v_tan_kms": 22.9,
+        "k1_pred_kms": 23.5,
+        "k1_rvs_implied_kms": 41.0,
+        "k1_ratio": 1.75,
+        "nb_5arcsec_bright": 0,
+        "verdict": "CAUTION_INNER_PAIR (high-e=0.71 NS candidate vs hierarchical triple; needs epoch RVs)"
+      }
+    ],
+    "key_diagnostic_kills": [
+      {
+        "source_id": "809741149368202752",
+        "m2_lower": 1.65,
+        "M_G0": 5.51,
+        "k1_ratio": 1.89,
+        "reason": "KILL_RV_MISMATCH (possible triple/eccentric)"
+      },
+      {
+        "source_id": "3723361785181985280",
+        "m2_lower": 1.59,
+        "M_G0": 6.11,
+        "k1_ratio": 1.98,
+        "reason": "KILL_RV_MISMATCH (possible triple/eccentric)"
+      },
+      {
+        "source_id": "5256040690352632064",
+        "m2_lower": 1.6,
+        "M_G0": 3.84,
+        "v_tan": 121.2,
+        "k1_ratio": 3.87,
+        "reason": "KILL_RV_MISMATCH (classic inner close binary RV excess)"
+      }
+    ]
+  }
+}
