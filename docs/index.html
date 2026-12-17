@@ -1690,6 +1690,71 @@ html {
   .quick-nav { border-radius: 12px; }
 }
 
+
+/* Astronomer Follow-Up Target Queue */
+.queue-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.queue-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: #0b0e13;
+  border-bottom: 1px solid var(--border);
+}
+.queue-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.q-chip {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--surface-plot);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: all 0.14s ease;
+}
+.q-chip:hover { color: var(--ink); border-color: var(--border-strong); }
+.q-chip.active { color: #090b0f; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.q-hemi {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  background: var(--surface-plot);
+  white-space: nowrap;
+}
+.q-links { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.q-link {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  padding: 3px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  background: var(--surface-elevated);
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+.q-link:hover { color: var(--accent-soft); border-color: var(--accent-border); }
+.q-copy {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--accent-border);
+  color: var(--accent-soft);
+  background: var(--accent-bg);
+}
+.q-copy:hover { background: rgba(201,162,75,0.18); }
+
 </style>
 </head>
 <body>
@@ -1702,6 +1767,7 @@ html {
       <span class="brand-sub">Celestial Forensics · Michael Sechrest</span>
     </div>
     <nav class="topnav" aria-label="Primary navigation">
+      <a href="#followup-queue">Follow-Up Queue</a>
       <a href="#apex-gallery">Apex Gallery</a>
       <a href="#visualizations">Sky &amp; Mass Plane</a>
       <a href="#catalog-section">Catalog (307)</a>
@@ -1854,6 +1920,44 @@ html {
         Validated <strong>10/10 blind recoveries</strong> inside official <code class="mono">gaiadr4.bh_two_body_orbit</code> (126 rows: Gaia BH1, BH4, BH7, BH12, BH18, BH19, BH20, BH21 + 2 unindexed). Staged 5 novel Tier 1A <code class="mono">SB1_M1</code> mass-gap/BH leads (<code class="mono">3355861839052660864</code>, <code class="mono">1830611754174228096</code>, <code class="mono">4512655690528187392</code>, <code class="mono">5592279420652449536</code>, <code class="mono">3315976264481372544</code>) with 0 collisions in <code class="mono">bh_two_body_orbit</code>.
       </div>
       <a class="btn-sm" href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/engine/ouranos_bh_vetter_v5.py" target="_blank" rel="noopener">ouranos_bh_vetter_v5.py ↗</a>
+    </div>
+  </section>
+
+  <!-- Interactive Astronomer Follow-Up Target Queue (DR4 Closure · Staging-Only) -->
+  <section id="followup-queue" class="reveal-on-scroll" aria-label="Astronomer follow-up target queue">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Observing-Proposal Ready · 1-Click Archive Links · Staging-Only (0 Added to v8.0)</div>
+        <h2 class="section-title">Priority Follow-Up Target Queue (10 Targets)</h2>
+        <p class="section-sub">Every Tier 1A <code class="mono">SB1_M1</code> mass-gap/BH candidate (0 hits in <code class="mono">gaiadr4.bh_two_body_orbit</code>), Tier 1B metal-poor halo NS/WD boundary lead, and the priority-frozen <code class="mono">G 82-48</code> exoplanet candidate with exact ICRS coordinates, 2MASS/AllWISE IDs, hemisphere tags, and copyable proposal cards.</p>
+      </div>
+      <a class="btn-sm" href="data/ouranos_followup_targets_dr4_closure.csv" download>Download Queue CSV ↓</a>
+    </div>
+    <div class="queue-card">
+      <div class="queue-bar">
+        <div class="queue-pills" id="queueFilterPills" role="group" aria-label="Follow-up tier filters">
+          <button class="q-chip active" data-qtier="ALL" type="button">All 10 Targets</button>
+          <button class="q-chip" data-qtier="PRIORITY_FREEZE" type="button">Priority Freeze (1)</button>
+          <button class="q-chip" data-qtier="TIER_1A" type="button">Tier 1A · SB1 BH (6)</button>
+          <button class="q-chip" data-qtier="TIER_1B" type="button">Tier 1B · Halo NS/WD (3)</button>
+        </div>
+        <span id="queueCount" style="font-family:var(--mono);font-size:0.72rem;color:var(--ink-muted);">Showing 10 of 10</span>
+      </div>
+      <div class="table-wrap" style="max-height:540px;">
+        <table class="cat-table" id="queueTable">
+          <thead>
+            <tr>
+              <th>Target &amp; Tier</th>
+              <th>ICRS (RA, Dec) &amp; Sky</th>
+              <th>Orbit &amp; Companion</th>
+              <th>Photometry / K<sub>1</sub></th>
+              <th>Cross-IDs</th>
+              <th>Verify &amp; Export</th>
+            </tr>
+          </thead>
+          <tbody id="queueTbody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -2887,5 +2991,73 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
+<script>
+const FOLLOWUP_QUEUE = [
+  { tier: "PRIORITY_FREEZE", tierLabel: "Priority Freeze", badge: "b-exotic", sid: "3232591299792476672", alias: "G 82-48", ra: 71.798903, dec: 2.161031, hemi: "Equat.", g: "10.58", d: "26.2 pc", p: "1754.7 d", e: "0.749", m2: "4.90 M_Jup (F2=0)", k1: "156.6 m/s pred", ids: "2MASS 04471174+0209396", note: "Ch J14 M0.5V-M1V exoplanet lead; flat DR4 RVS; CARMENES/NEID/HARPS + AO imaging." },
+  { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "3355861839052660864", alias: "", ra: 100.13672, dec: 14.14783, hemi: "North", g: "11.55", d: "2594 pc", p: "275.0 d", e: "0.46", m2: "2.79 M_sun min", k1: "39.0 km/s (25/25)", ids: "2MASS 06403280+1408522 · W J064032.81+140852.1", note: "Detached & optically quiet (dG=0.042); sig=102.6; 0 bh_two_body_orbit hits." },
+  { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "1830611754174228096", alias: "", ra: 304.20215, dec: 23.85125, hemi: "North", g: "10.52", d: "1016 pc", p: "344.9 d", e: "0.13", m2: "2.45 M_sun min", k1: "29.3 km/s (27/28)", ids: "2MASS 20164850+2351045 · W J201648.51+235104.5", note: "Brightest Tier 1A (G=10.52); RUWE=2.21 matches a1=0.89 mas; quiet." },
+  { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "4512655690528187392", alias: "", ra: 287.30505, dec: 15.07386, hemi: "North", g: "12.02", d: "1208 pc", p: "184.2 d", e: "0.20", m2: "2.43 M_sun min", k1: "37.6 km/s (36/36)", ids: "2MASS 19091321+1504259 · W J190913.21+150425.9", note: "100% good RVs (36/36); M_G0=1.61; quiet; sig=94.6." },
+  { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "5592279420652449536", alias: "", ra: 113.51529, dec: -32.29971, hemi: "South", g: "12.97", d: "4534 pc", p: "78.5 d", e: "0.03", m2: "4.34 M_sun min", k1: "67.4 km/s (45/50)", ids: "2MASS 07340367-3217590 · W J07340366-321758.8", note: "Highest M2_min (4.34); dG=0.484; check TESS/ASAS-SN Algol vs BH." },
+  { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "3315976264481372544", alias: "", ra: 89.49640, dec: 2.46859, hemi: "Equat.", g: "12.42", d: "1634 pc", p: "21.1 d", e: "0.04", m2: "3.06 M_sun min", k1: "98.7 km/s (35/36)", ids: "2MASS 05575913+0228069 · W J055759.13+022806.9", note: "Extreme q>4.0; dG=0.085; check ellipsoidal vs Algol light curve." },
+  { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "5826524737989544448", alias: "v8.0 #1 SB1", ra: 236.88643, dec: -62.21220, hemi: "South", g: "13.36", d: "3316 pc", p: "47.0 d", e: "0.03", m2: "2.71 M_sun min", k1: "65.3 km/s (48/48)", ids: "2MASS 15473275-6212439 · W J154732.74-621243.9", note: "f(M)=1.355; dG=0.674; A_G=1.11; 0 bh_two_body_orbit hits." },
+  { tier: "TIER_1B", tierLabel: "Tier 1B · Halo", badge: "b-classb", sid: "4598904715448017792", alias: "", ra: 263.44693, dec: 29.77642, hemi: "North", g: "—", d: "1522 pc", p: "1658.2 d", e: "0.23", m2: "1.442 [1.316-1.591] M_sun", k1: "7.53 km/s pred", ids: "2MASS 17334728+2946353 · W J173347.27+294635.2", note: "Cleanest metal-poor halo host ([M/H]=-1.38); v_tan=189 km/s; M_G=5.55." },
+  { tier: "TIER_1B", tierLabel: "Tier 1B · Halo", badge: "b-classb", sid: "6118216376702387328", alias: "", ra: 216.07235, dec: -38.10376, hemi: "South", g: "—", d: "1881 pc", p: "1542.2 d", e: "0.63", m2: "1.478 [1.323-1.657] M_sun", k1: "8.60 km/s pred", ids: "2MASS 14241739-3806132 · W J142417.36-380613.5", note: "Thick-disk/halo ([M/H]=-0.68); v_tan=192 km/s; sig=29.9." },
+  { tier: "TIER_1B", tierLabel: "Tier 1B · Halo", badge: "b-classb", sid: "4028823089088954112", alias: "", ra: 181.68826, dec: 33.94992, hemi: "North", g: "14.52", d: "1436 pc", p: "2337.1 d", e: "0.82", m2: "1.465 [1.317-1.638] M_sun", k1: "15.94 km/s pred", ids: "2MASS 12064522+3356597 · W J120645.19+335659.7", note: "Easiest halo RV target (K1=15.9 km/s); e=0.82; [M/H]=-0.80." }
+];
+
+function copyTargetCard(sid, btn) {
+  const t = FOLLOWUP_QUEUE.find(x => x.sid === sid);
+  if (!t) return;
+  const txt = [
+    "OURANOS Follow-Up Candidate (" + t.tierLabel + ")",
+    "Gaia DR4: " + t.sid + (t.alias ? " (" + t.alias + ")" : ""),
+    "ICRS (RA, Dec): " + t.ra.toFixed(5) + ", " + (t.dec >= 0 ? "+" : "") + t.dec.toFixed(5) + " deg [" + t.hemi + "]",
+    "Photometry/Dist: G=" + t.g + ", d=" + t.d,
+    "Orbit: P=" + t.p + ", e=" + t.e + ", M2=" + t.m2 + ", K1=" + t.k1,
+    "Cross-IDs: " + t.ids,
+    "Notes: " + t.note
+  ].join("\n");
+  navigator.clipboard.writeText(txt).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = prev; }, 1600);
+  }).catch(() => {});
+}
+
+function renderFollowupQueue(tier) {
+  const tbody = document.getElementById("queueTbody");
+  if (!tbody) return;
+  const rows = tier === "ALL" ? FOLLOWUP_QUEUE : FOLLOWUP_QUEUE.filter(x => x.tier === tier);
+  document.getElementById("queueCount").textContent = "Showing " + rows.length + " of " + FOLLOWUP_QUEUE.length;
+  tbody.innerHTML = rows.map(t => {
+    const coordQ = encodeURIComponent(t.ra.toFixed(6) + " " + t.dec.toFixed(6));
+    const decStr = (t.dec >= 0 ? "+" : "") + t.dec.toFixed(4) + "°";
+    const aliasHtml = t.alias ? '<div class="cell-alias">' + t.alias + '</div>' : '';
+    return '<tr style="cursor:default;">'
+      + '<td><div class="cell-id">' + t.sid + '</div>' + aliasHtml + '<span class="badge ' + t.badge + '" style="margin-top:4px;">' + t.tierLabel + '</span></td>'
+      + '<td><div class="mono" style="font-size:0.74rem;">' + t.ra.toFixed(4) + '°, ' + decStr + '</div><div style="margin-top:4px;"><span class="q-hemi">' + t.hemi + '</span></div></td>'
+      + '<td><div><strong>P=' + t.p + '</strong> · e=' + t.e + '</div><div class="cell-sub">' + t.m2 + '</div></td>'
+      + '<td><div class="mono" style="font-size:0.76rem;">' + t.d + (t.g !== "—" ? ' · G=' + t.g : '') + '</div><div class="cell-sub">' + t.k1 + '</div></td>'
+      + '<td><div class="cell-sub" style="color:var(--ink-secondary);line-height:1.45;">' + t.ids + '</div><div class="cell-sub" style="margin-top:3px;font-family:var(--sans);">' + t.note + '</div></td>'
+      + '<td><div class="q-links">'
+      + '<a class="q-link" target="_blank" rel="noopener" href="https://aladin.cds.unistra.fr/AladinLite/?target=' + coordQ + '&fov=0.05&survey=P%2FDSS2%2Fcolor">Aladin</a>'
+      + '<a class="q-link" target="_blank" rel="noopener" href="https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=' + coordQ + '&Radius=10&Radius.unit=arcsec">SIMBAD</a>'
+      + '<a class="q-link" target="_blank" rel="noopener" href="https://vizier.cds.unistra.fr/viz-bin/VizieR-4?-c=' + coordQ + '&-c.rs=5">VizieR</a>'
+      + '<button class="q-copy" type="button" onclick="copyTargetCard(\'' + t.sid + '\', this)">Copy</button>'
+      + '</div></td>'
+      + '</tr>';
+  }).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderFollowupQueue("ALL");
+  document.querySelectorAll("#queueFilterPills .q-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#queueFilterPills .q-chip").forEach(b => b.classList.toggle("active", b === btn));
+      renderFollowupQueue(btn.getAttribute("data-qtier"));
+    });
+  });
+});
+</script>
 </body>
 </html>

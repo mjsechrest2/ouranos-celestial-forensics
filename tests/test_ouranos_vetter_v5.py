@@ -83,5 +83,16 @@ class TestRepositoryIntegrity(unittest.TestCase):
         self.assertEqual(str(obj.get("source_id")), "3232591299792476672")
 
 
+    def test_followup_queue_csv_has_10_unique_targets(self):
+        import csv
+        qpath = REPO_ROOT / "docs" / "data" / "ouranos_followup_targets_dr4_closure.csv"
+        self.assertTrue(qpath.exists(), "Missing follow-up queue CSV")
+        with qpath.open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertEqual(len(rows), 10)
+        ids = [r["source_id"] for r in rows]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(all(sid.isdigit() and 15 <= len(sid) <= 19 for sid in ids))
+
 if __name__ == "__main__":
     unittest.main()
