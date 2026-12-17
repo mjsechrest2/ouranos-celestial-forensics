@@ -1,0 +1,160 @@
+{
+  "batch": "Batch 60 (High-Latitude |b|>=10\u00b0 DR4 Black-Hole Sweep \u2014 8 Official DR4 BH Blind Recoveries + 2 Novel RV-Verified 4.0-4.4 Msun Candidates)",
+  "date_utc": "2026-12-16",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "promoted": 0,
+  "official_dr4_bh_blind_recoveries": [
+    {
+      "source_id": "4373465352415301632",
+      "name": "Gaia BH1"
+    },
+    {
+      "source_id": "6081751760764752640",
+      "name": "Gaia BH4"
+    },
+    {
+      "source_id": "1107730481491145216",
+      "name": "Gaia BH7"
+    },
+    {
+      "source_id": "2898663433685425024",
+      "name": "Gaia BH12"
+    },
+    {
+      "source_id": "4631221011454900864",
+      "name": "Gaia BH18"
+    },
+    {
+      "source_id": "4649839827835173120",
+      "name": "Gaia BH19"
+    },
+    {
+      "source_id": "4794771545020267136",
+      "name": "Gaia BH20"
+    },
+    {
+      "source_id": "4967649197068254080",
+      "name": "Gaia BH21 (WD+BH)"
+    }
+  ],
+  "crown_jewel_novel_candidates": [
+    {
+      "source_id": "5482419311171495808",
+      "priority": "PRIORITY_FREEZE_CANDIDATE_1",
+      "ra_deg": 91.400316,
+      "dec_deg": -59.95647,
+      "l_deg": 268.844,
+      "b_deg": -28.897,
+      "d_pc": 1876.9,
+      "v_tan_kms": 52.1,
+      "G": 14.536,
+      "BP_RP": 0.89,
+      "M_G0": 3.12,
+      "A_G": 0.05,
+      "teff_K": 5573,
+      "logg": 4.078,
+      "mh": -0.436,
+      "method": "ORBITAL_M1",
+      "m1_msun": 1.183,
+      "m2_msun": 4.415,
+      "m2_range_msun": [
+        3.961,
+        4.918
+      ],
+      "fluxratio_upper": 0.0,
+      "nss_flag": "M",
+      "period_d": 86.438,
+      "eccentricity": 0.19,
+      "inclination_deg": 147.58,
+      "a0_mas": 0.319,
+      "a1_dark_pred_mas": 0.285,
+      "sig": 20.12,
+      "gof": 0.475,
+      "tuwe": 0.912,
+      "efficiency": 0.406,
+      "al_good_tot": "615/644",
+      "dr4_rv_kms": 70.67,
+      "dr4_rv_err_kms": 4.09,
+      "dr4_rv_transits": 37,
+      "dr3_rv_kms": 68.14,
+      "dr3_rv_err_kms": 5.39,
+      "dr3_ruwe": 1.373,
+      "dr3_dr4_dpm_mas_yr": 0.189,
+      "dr3_dr4_dplx_sigma": 0.17,
+      "k1_pred_kms": 36.8,
+      "k1_implied_from_rvs_rms_kms": 35.2,
+      "k1_ratio_rvs_to_pred": 0.96,
+      "vari_range_g": 0.017,
+      "vari_std_g": 0.0034,
+      "vari_epochs": 77,
+      "nb_5arcsec": 0,
+      "ipd_frac_multi_peak": 0,
+      "eb_flag": false,
+      "google_lit_hits": 0,
+      "luminous_exclusion": "Single 4.4 Msun B6V MS star (M_G~-0.7) is ~3.8 mag (33x) too bright; equal-mass 2.2+2.2 Msun A0V inner pair (M_G~-0.15) is ~3.3 mag (20x) too bright.",
+      "verdict": "UNPUBLISHED_RV_VERIFIED_BH_CANDIDATE"
+    },
+    {
+      "source_id": "5495274698044307584",
+      "priority": "PRIORITY_FREEZE_CANDIDATE_2",
+      "ra_deg": 95.505838,
+      "dec_deg": -57.581813,
+      "l_deg": 266.488,
+      "b_deg": -26.487,
+      "d_pc": 2101.1,
+      "v_tan_kms": 84.1,
+      "G": 14.367,
+      "BP_RP": 0.897,
+      "M_G0": 2.5,
+      "A_G": 0.26,
+      "teff_K": 5799,
+      "logg": 3.697,
+      "mh": -0.795,
+      "method": "ORBITAL_M1",
+      "m1_msun": 1.131,
+      "m2_lower_msun": 4.002,
+      "m2_upper_msun": 15.042,
+      "fluxratio_upper": 0.51,
+      "nss_flag": "M",
+      "period_d": 84.555,
+      "eccentricity": 0.075,
+      "inclination_deg": 156.87,
+      "a0_mas": 0.286,
+      "a1_dark_pred_mas": 0.241,
+      "sig": 21.54,
+      "gof": -1.15,
+      "tuwe": 0.959,
+      "efficiency": 0.353,
+      "al_good_tot": "621/679",
+      "dr4_rv_kms": 98.4,
+      "dr4_rv_err_kms": 2.79,
+      "dr4_rv_transits": 38,
+      "dr3_rv_kms": 101.37,
+      "dr3_rv_err_kms": 6.72,
+      "dr3_ruwe": 1.518,
+      "dr3_dr4_dpm_mas_yr": 0.112,
+      "dr3_dr4_dplx_sigma": -0.78,
+      "k1_pred_kms": 25.7,
+      "k1_implied_from_rvs_rms_kms": 24.3,
+      "k1_ratio_rvs_to_pred": 0.95,
+      "nb_5arcsec": 0,
+      "ipd_frac_multi_peak": 0,
+      "eb_flag": false,
+      "google_lit_hits": 0,
+      "luminous_exclusion": "Single 4.0 Msun MS star is ~3.2 mag (19x) too bright; equal-mass 2.0+2.0 Msun inner pair is ~2.4 mag (9x) too bright.",
+      "verdict": "UNPUBLISHED_RV_VERIFIED_BH_CANDIDATE"
+    }
+  ],
+  "red_team_kills": [
+    {
+      "source_id": "2293405887733040640",
+      "reason": "BAD_ORBIT_FIT (gof=+20.50, astrometric_jitter=0.14 mas)"
+    },
+    {
+      "source_id": "2641405849113242496",
+      "reason": "HIERARCHICAL_TRIPLE (SB1 P=11.62d M2_lower=0.49 + ORBITAL P=123.99d gof=8.31; DR3->DR4 \u0394plx=-1.406 mas, -16.1\u03c3)"
+    }
+  ]
+}
