@@ -1931,7 +1931,10 @@ html {
         <h2 class="section-title">Priority Follow-Up Target Queue (10 Targets)</h2>
         <p class="section-sub">Every Tier 1A <code class="mono">SB1_M1</code> mass-gap/BH candidate (0 hits in <code class="mono">gaiadr4.bh_two_body_orbit</code>), Tier 1B metal-poor halo NS/WD boundary lead, and the priority-frozen <code class="mono">G 82-48</code> exoplanet candidate with exact ICRS coordinates, 2MASS/AllWISE IDs, hemisphere tags, and copyable proposal cards.</p>
       </div>
-      <a class="btn-sm" href="data/ouranos_followup_targets_dr4_closure.csv" download>Download Queue CSV ↓</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <a class="btn-sm" href="data/ouranos_followup_targets_dr4_closure.csv" download>Download Queue CSV ↓</a>
+        <a class="btn-sm" href="data/ouranos_followup_targets_v1.json" download>Download Schema v1 JSON ↓</a>
+      </div>
     </div>
     <div class="queue-card">
       <div class="queue-bar">
@@ -2169,6 +2172,15 @@ html {
               <li><strong>Automated Unit &amp; Hardening Tests (<code class="mono">tests/test_ouranos_vetter_v5.py</code>):</strong> Verifies <code class="mono">K1_pred</code>, <code class="mono">ORBITAL_M1</code> <code class="mono">K1_RVS</code> gating, <code class="mono">M<sub>G,0</sub></code> single + inner-pair exclusion, SQL <code class="mono">LEFT JOIN bh_two_body_orbit</code> invariants, and catalog JSON uniqueness on every push.</li>
             </ul>
           </div>
+          <div class="hub-box">
+            <h4>Hardened Vetter v6.0 &amp; Candidate Schema v1 (<a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/VERSION.json" target="_blank" rel="noopener">VERSION.json</a>)</h4>
+            <ul>
+              <li><strong>P0 Hardened Vetter (<code class="mono">engine/ouranos_bh_vetter_v6.py</code>):</strong> Separates <code class="mono">RvAmplitudeSource</code> (<code class="mono">EPOCH_FIT</code> / <code class="mono">PROXY_ONLY</code> / <code class="mono">UNAVAILABLE</code>), preserves missing <code class="mono">A_G</code> as <code class="mono">None</code>, preserves face-on <code class="mono">inc=0.0&deg;</code>, enforces DR3&rarr;DR4 <code class="mono">dplx_sigma</code>/<code class="mono">dpm_sigma</code> consistency and parallax <code class="mono">SNR &ge; 5.0</code> gating, uses uncertainty-widened <code class="mono">predict_ms_g_interval()</code>, and replaces <code class="mono">GOLD_RV_VERIFIED_BH</code> with <code class="mono">SURVIVE_HIGH_MASS_NEEDS_FOLLOWUP</code>.</li>
+              <li><strong>Migration Report (<a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/docs/migration_report_v5_to_v6.md" target="_blank" rel="noopener">v5 &rarr; v6</a>):</strong> Documents side-by-side methodology changes and impact on Batches 57–62 and <code class="mono">G 82-48</code> without rewriting the frozen <code class="mono">v8.0</code> catalog or legacy <code class="mono">v5.0</code> engine.</li>
+              <li><strong>Draft 2020-12 Schema &amp; CI Validator:</strong> <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/schemas/ouranos_candidate_v1.schema.json" target="_blank" rel="noopener">ouranos_candidate_v1.schema.json</a> separates <code class="mono">observed</code>, <code class="mono">derived</code>, and <code class="mono">hypothesized</code> fields with explicit nulls and string <code class="mono">source_id</code>; validated on every push by <code class="mono">engine/validate_candidate_schema.py</code>.</li>
+              <li><strong>Non-Probabilistic Scores:</strong> All OURANOS ranking scores are heuristic triage indices (<code class="mono">score_calibrated_probability: false</code>), not calibrated astrophysical posterior probabilities.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -2193,8 +2205,8 @@ html {
 
 <footer>
   <div class="footer-inner">
-    <div><strong>OURANOS v8.0 Gaia DR4 Portal &amp; Vetter v5.0</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
-    <div style="font-family:var(--mono);">Catalog v8.0 (Gaia DR4) · 301 Active + 6 Preserved Self-Kills · 98 Blind Recoveries · Dec 2026</div>
+    <div><strong>OURANOS v8.0 Gaia DR4 Portal · Vetter v6.0 (legacy v5.0 preserved)</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
+    <div style="font-family:var(--mono);">Catalog v8.0 (Gaia DR4) · 301 Active + 6 Self-Kills · 98 Blind Recoveries · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/VERSION.json" target="_blank" rel="noopener">VERSION.json</a> · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/schemas/ouranos_candidate_v1.schema.json" target="_blank" rel="noopener">ouranos_candidate_v1</a> · score_calibrated_probability: false · Dec 2026</div>
   </div>
 </footer>
 
