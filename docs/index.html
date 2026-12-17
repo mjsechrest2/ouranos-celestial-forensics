@@ -225,7 +225,7 @@ button {
   letter-spacing: -0.015em;
   color: var(--ink);
   margin-bottom: 20px;
-  max-width: 17ch;
+  max-width: 22ch;
 }
 
 .hero h1 span {
@@ -508,7 +508,7 @@ button {
   display: inline-block;
   align-self: flex-start;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -644,7 +644,7 @@ button {
 
 .cutout-badge-tl { top: 10px; left: 10px; color: var(--ink); }
 .cutout-badge-tr { top: 10px; right: 10px; color: var(--accent-soft); border-color: var(--accent-border); }
-.cutout-fov { bottom: 8px; right: 10px; color: var(--ink-secondary); font-size: 0.62rem; }
+.cutout-fov { bottom: 8px; right: 10px; color: var(--ink-secondary); font-size: 0.68rem; }
 
 .apex-body {
   padding: 16px 18px 18px;
@@ -692,7 +692,7 @@ button {
 
 .am-k {
   font-family: var(--mono);
-  font-size: 0.63rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -1315,7 +1315,7 @@ table.cat-table tbody tr:hover {
   justify-content: space-between;
   gap: 8px;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
   margin-bottom: 10px;
@@ -1341,7 +1341,7 @@ table.cat-table tbody tr:hover {
 .diag-k,
 .tele-k {
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -1646,7 +1646,7 @@ html {
   bottom: 8px;
   z-index: 2;
   font-family: var(--mono);
-  font-size: 0.63rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(237, 240, 244, 0.86);
@@ -1724,7 +1724,7 @@ html {
 .q-chip.active { color: #090b0f; background: var(--accent); border-color: var(--accent); font-weight: 600; }
 .q-hemi {
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   padding: 2px 6px;
   border-radius: 3px;
   border: 1px solid var(--border-strong);
@@ -1735,7 +1735,7 @@ html {
 .q-links { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .q-link {
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   padding: 3px 7px;
   border-radius: 3px;
   border: 1px solid var(--border-strong);
@@ -1746,7 +1746,7 @@ html {
 .q-link:hover { color: var(--accent-soft); border-color: var(--accent-border); }
 .q-copy {
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   padding: 3px 8px;
   border-radius: 3px;
   border: 1px solid var(--accent-border);
@@ -1790,8 +1790,8 @@ html {
       </p>
       <div class="hero-actions hero-anim hero-anim-d4">
         <a href="#catalog-section" class="btn btn-primary">Explore Catalog</a>
-        <a href="reports/OURANOS_v5_0_AllSky_Master_Report.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Master Report PDF (v5.0)</a>
-        <a href="reports/OURANOS_v5_0_Simplified_Findings_Summary.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Simplified Summary PDF (v5.0)</a>
+        <a href="reports/OURANOS_v5_0_AllSky_Master_Report.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Archive Report PDF (v5.0)</a>
+        <a href="reports/OURANOS_v5_0_Simplified_Findings_Summary.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Archive Summary PDF (v5.0)</a>
         <a href="https://docs.google.com/spreadsheets/d/1s8UIZTEu4Jg82KFmqdhAdHx-UKA6aaNFycYrBpU6SMQ/edit?usp=drivesdk&amp;ouid=112878400479637602625" target="_blank" rel="noopener" class="btn btn-gold">v5.2 Archive Sheet</a>
       </div>
       <div class="hero-downloads hero-anim hero-anim-d5">
@@ -2002,7 +2002,7 @@ html {
         <div class="viz-head">
           <div>
             <h3 class="viz-title">Period vs. Companion Mass (M<sub>2</sub>) Discovery Plane</h3>
-            <p class="viz-sub">283 orbit-solved active systems with Neutron Star &amp; Lower Mass Gap bands</p>
+            <p class="viz-sub" id="massPlaneSub">283 orbit-solved active systems (272 plotted; 11 omitted: M<sub>2</sub> unavailable)</p>
           </div>
           <div class="viz-legend">
             <span><i class="leg-dot" style="background:rgba(123,161,199,.38);border:1px solid #7ba1c7"></i>NS (1.4–2.2 M<sub>&odot;</sub>)</span>
@@ -2193,7 +2193,7 @@ html {
 
 <footer>
   <div class="footer-inner">
-    <div><strong>OURANOS v8.0 Gaia DR4 Portal &amp; Engine v4.0</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
+    <div><strong>OURANOS v8.0 Gaia DR4 Portal &amp; Vetter v5.0</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
     <div style="font-family:var(--mono);">Catalog v8.0 (Gaia DR4) · 301 Active + 6 Preserved Self-Kills · 98 Blind Recoveries · Dec 2026</div>
   </div>
 </footer>
@@ -2529,21 +2529,28 @@ function renderMassPlane() {
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   const solved = CATALOG_DATA.filter(r => r.orbit_solved && r.period_d > 0 && r.m2_evol_msun > 0);
 
-  const minLogP = Math.log10(20), maxLogP = Math.log10(3800);
-  const minM = 0.5, maxM = 5.2;
-  const xOf = p => m.l + ((Math.log10(Math.max(20, Math.min(2000, p))) - minLogP) / (maxLogP - minLogP)) * pw;
+  const totalSolved = CATALOG_DATA.filter(r => r.orbit_solved).length;
+  const omittedM2 = totalSolved - solved.length;
+  const mpSubEl = document.getElementById("massPlaneSub");
+  if (mpSubEl) {
+    mpSubEl.textContent = solved.length + " of " + totalSolved + " orbit-solved systems plotted (" + omittedM2 + " omitted: M2 unavailable) · full range";
+  }
+
+  const minLogP = Math.log10(0.3), maxLogP = Math.log10(6500);
+  const minM = 0.3, maxM = 6.8;
+  const xOf = p => m.l + ((Math.log10(Math.max(0.3, Math.min(6500, p))) - minLogP) / (maxLogP - minLogP)) * pw;
   const yOf = mass => m.t + (1 - (Math.max(minM, Math.min(maxM, mass)) - minM) / (maxM - minM)) * ph;
 
   const yNsTop = yOf(2.2), yNsBot = yOf(1.4);
   const yGapTop = yOf(5.0), yGapBot = yOf(2.2);
 
   let grid = "";
-  for (const pTick of [30, 100, 300, 1000]) {
+  for (const pTick of [1, 10, 100, 1000, 5000]) {
     const x = xOf(pTick);
     grid += '<line x1="' + x.toFixed(1) + '" y1="' + m.t + '" x2="' + x.toFixed(1) + '" y2="' + (m.t + ph) + '" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>';
     grid += '<text x="' + x.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="9.5">' + pTick + ' d</text>';
   }
-  for (const mTick of [1, 2, 3, 4, 5]) {
+  for (const mTick of [1, 2, 3, 4, 5, 6]) {
     const y = yOf(mTick);
     grid += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (m.l + pw) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>';
     grid += '<text x="' + (m.l - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="9.5">' + mTick + '.0</text>';
@@ -2612,14 +2619,15 @@ function renderCatalogTable() {
           ? '<div style="color:var(--crimson-soft);font-weight:600;">Self-Kill (Disqualified)</div><div class="cell-sub">P=' + fmtNum(r.period_d, 1, " d") + ' · Preserved audit control</div>'
           : '<div><strong>' + (r.rvs_dv_obs_kms ? 'RVS Δv=' + fmtNum(r.rvs_dv_obs_kms, 1, " km/s") : 'High-RUWE Astrometric') + '</strong></div>'
             + '<div class="cell-sub">Unsolved DR4' + (r.rv_nb_transits ? ' · ' + r.rv_nb_transits + ' tr' : '') + ' · Epoch priority</div>');
-    const uvShort = (r.mast_galex_uv || "—").slice(0, 34);
+    const uvFull = r.mast_galex_uv || "—";
+    const uvShort = uvFull.length > 36 ? uvFull.slice(0, 35) + "…" : uvFull;
     const sc = r.ouranos_heuristic_score || 0;
     return '<tr data-id="' + escHtml(r.source_id) + '">'
       + '<td><div class="cell-id">' + escHtml(r.source_id) + '</div>' + aliasLine + '<div class="cell-sub">' + escHtml(r.batch) + '</div></td>'
       + '<td><span class="badge ' + bucketBadgeClass(r.class_bucket) + '">' + escHtml(r.class_bucket) + '</span><div class="cell-sub" style="margin-top:4px;">' + escHtml(r.ouranos_grade.replace(/_/g, " ")) + '</div></td>'
       + '<td><div class="mono" style="font-weight:500;">' + fmtNum(r.dist_nss_pc, 1, " pc") + '</div><div class="cell-sub">G = ' + fmtNum(r.phot_g_mean_mag, 2) + ' · b = ' + fmtNum(r.gal_b_deg, 1, "°") + '</div></td>'
       + '<td>' + signalHtml + '</td>'
-      + '<td><div style="font-size:0.78rem;color:var(--ink-secondary);">' + escHtml(uvShort) + '</div><div class="cell-sub">0 nbrs &lt;5&Prime; vetted</div></td>'
+      + '<td><div title="' + escHtml(uvFull) + '" style="font-size:0.78rem;color:var(--ink-secondary);">' + escHtml(uvShort) + '</div><div class="cell-sub">0 nbrs &lt;5&Prime; vetted</div></td>'
       + '<td><div class="score-pill"><span style="color:' + scoreColor(sc) + '">' + fmtNum(sc, 1) + '</span>'
       + '<span class="score-bar-track"><span class="score-bar-fill" style="width:' + Math.min(100, sc) + '%;background:' + scoreColor(sc) + '"></span></span></div></td>'
       + '</tr>';
@@ -2634,7 +2642,9 @@ function renderCatalogTable() {
 function buildOrbitOrDiagnosticPanel(r) {
   if (r.period_d && r.period_d > 0) {
     const e = Math.max(0, Math.min(0.92, Number(r.eccentricity || 0.25)));
-    const inc = r.inc_campbell_deg != null ? Number(r.inc_campbell_deg) : 60;
+    const incKnown = r.inc_campbell_deg != null;
+    const inc = incKnown ? Number(r.inc_campbell_deg) : 60;
+    const incLabel = incKnown ? fmtNum(inc, 1, "°") : "60° (assumed)";
     const incRad = (inc * Math.PI) / 180;
     const a = 115;
     const bTrue = a * Math.sqrt(1 - e * e);
@@ -2647,7 +2657,7 @@ function buildOrbitOrDiagnosticPanel(r) {
     const compY = cy + (cy - starY) * 0.52;
 
     return '<div class="orbit-panel">'
-      + '<div class="orbit-panel-head"><span>KEPLERIAN ORBIT VISUALIZER</span><span>P=' + fmtNum(r.period_d, 1, "d") + ' · e=' + fmtNum(e, 3) + ' · i=' + fmtNum(inc, 1, "°") + '</span></div>'
+      + '<div class="orbit-panel-head"><span>KEPLERIAN ORBIT VISUALIZER</span><span>P=' + fmtNum(r.period_d, 1, "d") + ' · e=' + fmtNum(e, 3) + ' · i=' + incLabel + '</span></div>'
       + '<svg viewBox="0 0 380 164" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">'
       + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + a + '" ry="' + bProj.toFixed(1) + '" fill="none" stroke="#c9a24b" stroke-width="1.4" stroke-opacity="0.82"/>'
       + '<ellipse cx="' + (baryX - 8).toFixed(1) + '" cy="' + cy + '" rx="' + (a * 0.42).toFixed(1) + '" ry="' + (bProj * 0.42).toFixed(1) + '" fill="none" stroke="#7ba1c7" stroke-width="1.1" stroke-dasharray="4 3"/>'
@@ -2657,7 +2667,7 @@ function buildOrbitOrDiagnosticPanel(r) {
       + '<circle cx="' + compX.toFixed(1) + '" cy="' + compY.toFixed(1) + '" r="6" fill="#080a0d" stroke="#7ba1c7" stroke-width="1.5"/>'
       + '<text x="' + (starX + 10).toFixed(1) + '" y="' + (starY + 3).toFixed(1) + '" fill="#edf0f4" font-family="IBM Plex Mono, monospace" font-size="9">Primary</text>'
       + '<text x="' + (compX - 72).toFixed(1) + '" y="' + (compY + 4).toFixed(1) + '" fill="#9bb8d4" font-family="IBM Plex Mono, monospace" font-size="9">Dark M2=' + fmtNum(r.m2_evol_msun, 2) + '</text>'
-      + '<text x="12" y="156" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="8.5">f(M)=' + fmtNum(r.f_m_msun, 3, " M☉") + ' · + Barycenter · Foreshortened by Campbell i</text>'
+      + '<text x="12" y="156" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="8.5">' + (r.f_m_msun != null ? ('f(M)=' + fmtNum(r.f_m_msun, 3, " M☉") + ' · ') : '') + '+ Barycenter · ' + (incKnown ? 'Foreshortened by Campbell i' : 'Assumed i=60° (SB1)') + '</text>'
       + '</svg></div>';
   }
 
@@ -3000,8 +3010,8 @@ const FOLLOWUP_QUEUE = [
   { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "5592279420652449536", alias: "", ra: 113.51529, dec: -32.29971, hemi: "South", g: "12.97", d: "4534 pc", p: "78.5 d", e: "0.03", m2: "4.34 M_sun min", k1: "67.4 km/s (45/50)", ids: "2MASS 07340367-3217590 · W J07340366-321758.8", note: "Highest M2_min (4.34); dG=0.484; check TESS/ASAS-SN Algol vs BH." },
   { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "3315976264481372544", alias: "", ra: 89.49640, dec: 2.46859, hemi: "Equat.", g: "12.42", d: "1634 pc", p: "21.1 d", e: "0.04", m2: "3.06 M_sun min", k1: "98.7 km/s (35/36)", ids: "2MASS 05575913+0228069 · W J055759.13+022806.9", note: "Extreme q>4.0; dG=0.085; check ellipsoidal vs Algol light curve." },
   { tier: "TIER_1A", tierLabel: "Tier 1A · SB1 BH", badge: "b-classa", sid: "5826524737989544448", alias: "v8.0 #1 SB1", ra: 236.88643, dec: -62.21220, hemi: "South", g: "13.36", d: "3316 pc", p: "47.0 d", e: "0.03", m2: "2.71 M_sun min", k1: "65.3 km/s (48/48)", ids: "2MASS 15473275-6212439 · W J154732.74-621243.9", note: "f(M)=1.355; dG=0.674; A_G=1.11; 0 bh_two_body_orbit hits." },
-  { tier: "TIER_1B", tierLabel: "Tier 1B · Halo", badge: "b-classb", sid: "4598904715448017792", alias: "", ra: 263.44693, dec: 29.77642, hemi: "North", g: "—", d: "1522 pc", p: "1658.2 d", e: "0.23", m2: "1.442 [1.316-1.591] M_sun", k1: "7.53 km/s pred", ids: "2MASS 17334728+2946353 · W J173347.27+294635.2", note: "Cleanest metal-poor halo host ([M/H]=-1.38); v_tan=189 km/s; M_G=5.55." },
-  { tier: "TIER_1B", tierLabel: "Tier 1B · Halo", badge: "b-classb", sid: "6118216376702387328", alias: "", ra: 216.07235, dec: -38.10376, hemi: "South", g: "—", d: "1881 pc", p: "1542.2 d", e: "0.63", m2: "1.478 [1.323-1.657] M_sun", k1: "8.60 km/s pred", ids: "2MASS 14241739-3806132 · W J142417.36-380613.5", note: "Thick-disk/halo ([M/H]=-0.68); v_tan=192 km/s; sig=29.9." },
+  { tier: "TIER_1B", tierLabel: "Tier 1B · Halo", badge: "b-classb", sid: "4598904715448017792", alias: "", ra: 263.44693, dec: 29.77642, hemi: "North", g: "16.46", d: "1522 pc", p: "1658.2 d", e: "0.23", m2: "1.442 [1.316-1.591] M_sun", k1: "7.53 km/s pred", ids: "2MASS 17334728+2946353 · W J173347.27+294635.2", note: "Cleanest metal-poor halo host ([M/H]=-1.38); v_tan=189 km/s; M_G=5.55." },
+  { tier: "TIER_1B", tierLabel: "Tier 1B · Halo", badge: "b-classb", sid: "6118216376702387328", alias: "", ra: 216.07235, dec: -38.10376, hemi: "South", g: "15.58", d: "1881 pc", p: "1542.2 d", e: "0.63", m2: "1.478 [1.323-1.657] M_sun", k1: "8.60 km/s pred", ids: "2MASS 14241739-3806132 · W J142417.36-380613.5", note: "Thick-disk/halo ([M/H]=-0.68); v_tan=192 km/s; sig=29.9." },
   { tier: "TIER_1B", tierLabel: "Tier 1B · Halo", badge: "b-classb", sid: "4028823089088954112", alias: "", ra: 181.68826, dec: 33.94992, hemi: "North", g: "14.52", d: "1436 pc", p: "2337.1 d", e: "0.82", m2: "1.465 [1.317-1.638] M_sun", k1: "15.94 km/s pred", ids: "2MASS 12064522+3356597 · W J120645.19+335659.7", note: "Easiest halo RV target (K1=15.9 km/s); e=0.82; [M/H]=-0.80." }
 ];
 
