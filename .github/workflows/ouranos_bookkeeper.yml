@@ -30,7 +30,7 @@ jobs:
       - name: Install pandas
         run: pip install pandas
 
-      - name: Run Unit Tests, Bookkeeper & Multi-Layer Auditor
+      - name: Run Unit Tests, Bookkeeper, Auditor & Schema Validators
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.auto_sync }}" = "true" ]; then
             python3 engine/ouranos_bookkeeper.py --sync
@@ -39,6 +39,7 @@ jobs:
           python3 engine/ouranos_bookkeeper.py --check
           python3 engine/ouranos_auditor.py
           python3 engine/audit_staging_closure.py
+          python3 engine/validate_candidate_schema.py
 
       - name: Commit Bookkeeper Sync (workflow_dispatch auto_sync only)
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.auto_sync == 'true'
