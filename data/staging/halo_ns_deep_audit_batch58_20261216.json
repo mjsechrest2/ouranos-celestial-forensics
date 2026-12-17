@@ -1,0 +1,135 @@
+{
+  "batch": "Batch 58 (Deep Red-Team Audit: Batch 57 Halo NS/Massive-WD Candidates)",
+  "date_utc": "2026-12-16",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "promoted": 0,
+  "summary": "All 3 Batch 57 staged halo candidates survive live DR3->DR4 PM shift, 5-arcsec blending/isolation, 2MASS/AllWISE astrometric match, absolute-magnitude single-MS-companion exclusion, and zero-literature checks. Single luminous 1.44-1.48 Msun MS companions are ruled out for all 3; 4598904715448017792 is the cleanest (subdwarf G locus M_G=5.55), while 4028823089088954112 (M_G=3.73) and 6118216376702387328 (M_G=4.21) require ground-based high-res spectra/SED to rule out inner pairs of K dwarfs (0.73+0.73 Msun).",
+  "external_checks_unavailable": [
+    "CDS SIMBAD TAP returned HTTP 404/timeout during this run",
+    "VizieR TAP (2MASS/AllWISE/GALEX photometry) timed out / returned HTTP 503 during this run (Gaia DR3 best_neighbour crossmatch IDs were retrieved cleanly)"
+  ],
+  "candidates": [
+    {
+      "source_id": "4598904715448017792",
+      "priority_rank": 1,
+      "verdict": "SURVIVE_STAGE_PRIORITY",
+      "dr3_to_dr4": {
+        "dr3_plx_mas": 0.695,
+        "dr3_plx_err_mas": 0.049,
+        "dr4_plx_mas": 0.657,
+        "dr4_plx_err_mas": 0.031,
+        "delta_plx_mas": -0.038,
+        "delta_plx_sigma": -0.64,
+        "dr3_ruwe": 1.314,
+        "dr3_nss": null,
+        "delta_pm_mas_yr": 1.261,
+        "orbital_pm_scale_mas_yr": 2.34,
+        "pm_shift_ratio": 0.54
+      },
+      "kinematics": {
+        "M_G": 5.55,
+        "BP_RP": 0.78,
+        "m1_msun": 0.703,
+        "m2_msun": 1.442,
+        "m2_range_msun": [
+          1.316,
+          1.591
+        ],
+        "predicted_K1_kms": 7.53,
+        "rvs_status": "UNMEASURED (G=16.46)"
+      },
+      "isolation_and_crossmatch": {
+        "dr4_neighbors_5arcsec": 0,
+        "ipd_frac_multi_peak": 0,
+        "tmass_id": "17334728+2946353",
+        "tmass_sep_arcsec": 0.137,
+        "allwise_id": "J173347.27+294635.2",
+        "allwise_sep_arcsec": 0.047,
+        "google_lit_hits": 0
+      },
+      "red_team_notes": "Cleanest halo/NS-WD boundary candidate. M_G=5.55 subdwarf rules out a single 1.44 Msun MS star by >2.7 mag (factor ~12.6x too bright). DR3 RUWE=1.314 and \u0394pm=1.26 mas/yr match orbital reflex."
+    },
+    {
+      "source_id": "6118216376702387328",
+      "priority_rank": 2,
+      "verdict": "SURVIVE_STAGE",
+      "dr3_to_dr4": {
+        "dr3_plx_mas": 0.676,
+        "dr3_plx_err_mas": 0.047,
+        "dr4_plx_mas": 0.532,
+        "dr4_plx_err_mas": 0.03,
+        "delta_plx_mas": -0.144,
+        "delta_plx_sigma": -2.61,
+        "dr3_ruwe": 1.174,
+        "dr3_nss": null,
+        "delta_pm_mas_yr": 0.873,
+        "orbital_pm_scale_mas_yr": 1.878,
+        "pm_shift_ratio": 0.46
+      },
+      "kinematics": {
+        "M_G": 4.21,
+        "BP_RP": 0.855,
+        "m1_msun": 0.929,
+        "m2_msun": 1.478,
+        "m2_range_msun": [
+          1.323,
+          1.657
+        ],
+        "predicted_K1_kms": 8.6,
+        "rvs_status": "UNMEASURED (G=15.58)"
+      },
+      "isolation_and_crossmatch": {
+        "dr4_neighbors_5arcsec": 0,
+        "ipd_frac_multi_peak": 0,
+        "tmass_id": "14241739-3806132",
+        "tmass_sep_arcsec": 0.065,
+        "allwise_id": "J142417.36-380613.5",
+        "allwise_sep_arcsec": 0.078,
+        "google_lit_hits": 0
+      },
+      "red_team_notes": "DR3->DR4 \u0394plx=-0.144 mas (-2.61\u03c3) and \u0394pm=0.87 mas/yr reflect DR3 single-star bias over a 1542 d eccentric orbit (e=0.635). Single 1.48 Msun MS companion ruled out (~4x too bright); inner K+K dwarf binary remains to be ruled out by high-res spectra/SED."
+    },
+    {
+      "source_id": "4028823089088954112",
+      "priority_rank": 3,
+      "verdict": "SURVIVE_STAGE",
+      "dr3_to_dr4": {
+        "dr3_plx_mas": 0.696,
+        "dr3_plx_err_mas": 0.028,
+        "dr4_plx_mas": 0.696,
+        "dr4_plx_err_mas": 0.018,
+        "delta_plx_mas": 0.0,
+        "delta_plx_sigma": 0.0,
+        "dr3_ruwe": 1.196,
+        "dr3_nss": null,
+        "delta_pm_mas_yr": 0.639,
+        "orbital_pm_scale_mas_yr": 2.089,
+        "pm_shift_ratio": 0.31
+      },
+      "kinematics": {
+        "M_G": 3.73,
+        "BP_RP": 0.76,
+        "m1_msun": 0.929,
+        "m2_msun": 1.466,
+        "m2_range_msun": [
+          1.317,
+          1.638
+        ],
+        "predicted_K1_kms": 15.94,
+        "rvs_status": "DR4 RV=32.75+/-3.44 km/s (36 transits); DR3 RV=32.86+/-5.41 km/s"
+      },
+      "isolation_and_crossmatch": {
+        "dr4_neighbors_5arcsec": 0,
+        "ipd_frac_multi_peak": 0,
+        "tmass_id": "12064522+3356597",
+        "tmass_sep_arcsec": 0.189,
+        "allwise_id": "J120645.19+335659.7",
+        "allwise_sep_arcsec": 0.013,
+        "google_lit_hits": 0
+      },
+      "red_team_notes": "Highest predicted K1 (15.94 km/s) and brightest target (G=14.52), making it the easiest for ground-based RV confirmation. Modest DR4 RVS error (3.44 km/s across 36 transits) is plausible for e=0.817 if most transits missed periastron. Evolved subgiant host (M_G=3.73) leaves inner K+K dwarf binary open until high-res spectra/IR SED."
+    }
+  ]
+}
