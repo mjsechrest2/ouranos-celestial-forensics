@@ -1,0 +1,95 @@
+{
+  "batch": "Batch 57 (DR4 SB1 High-f(M) + Halo Orbital NS/Compact-Object Sweep)",
+  "date_utc": "2026-12-16",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "blind_recoveries_in_batch": [
+    {
+      "source_id": "6328149636482597888",
+      "known_name": "Gaia NS1",
+      "reference": "El-Badry et al. 2024 (arXiv:2402.06722)",
+      "v_tan_kms": 347.7,
+      "dr4_m1_msun": 0.845,
+      "dr4_m2_msun": 1.964,
+      "dr4_m2_range_msun": [1.623, 2.307],
+      "sig": 152.8
+    }
+  ],
+  "red_team_kills": [
+    {
+      "source_id": "6649242903366012032",
+      "sweep": "57A_SB1",
+      "reason": "SPURIOUS_SB1_SOLUTION (claims K1=104.1 km/s, m2_lower=27.1 Msun for 105 pc M dwarf, but DR4 gaia_source radial_velocity_error=1.83 km/s across 35 transits — flat RV contradicts SB1 orbit)"
+    }
+  ],
+  "staged_survivors": [
+    {
+      "source_id": "4598904715448017792",
+      "staged_class": "Halo Dark-Companion Candidate (NS/Massive-WD Boundary)",
+      "coordinates_icrs_j2016": {"ra_deg": 263.446932, "dec_deg": 29.776424},
+      "host_class": "Metal-poor G Dwarf (G=16.46, BP-RP=0.780, d=1521.6 pc, Teff_gspphot=5755 K, [M/H]=-1.38, v_tan=189.3 km/s)",
+      "m1_msun": 0.703,
+      "m1_range_msun": [0.694, 0.745],
+      "m2_msun": 1.442,
+      "m2_range_msun": [1.316, 1.591],
+      "mass_method": "gaiadr4.nss_masses (ORBITAL_M1, IsocLum_A0map_MHphot)",
+      "period_d": 1658.24,
+      "eccentricity": 0.228,
+      "semi_major_axis_mas": 1.691,
+      "inclination_deg": 151.97,
+      "gof": 0.735,
+      "significance": 51.34,
+      "tuwe": 0.898,
+      "rvs_status": "UNMEASURED (G=16.46, no DR4 RVS)",
+      "checks_passed": ["v8.0 active=0", "vari_eclipsing_binary=0", "nss_multiple_orbits=0", "k1_a0=0", "ipd_frac_multi_peak=0", "Google web search=0"],
+      "caveats": ["Lower mass bound (1.316 Msun) overlaps Chandrasekhar limit", "Needs ground-based RV and SED/UV check to rule out luminous MS/binary companion"],
+      "verdict": "stage"
+    },
+    {
+      "source_id": "4028823089088954112",
+      "staged_class": "Halo/Thick-Disk Dark-Companion Candidate (NS/Massive-WD Boundary)",
+      "coordinates_icrs_j2016": {"ra_deg": 181.688263, "dec_deg": 33.949922},
+      "host_class": "Metal-poor G Dwarf/Subgiant (G=14.52, BP-RP=0.760, d=1436.1 pc, Teff_gspphot=5818 K, [M/H]=-0.80, v_tan=181.3 km/s)",
+      "m1_msun": 0.929,
+      "m1_range_msun": [0.860, 1.001],
+      "m2_msun": 1.465,
+      "m2_range_msun": [1.317, 1.638],
+      "mass_method": "gaiadr4.nss_masses (ORBITAL_M1, IsocLum_A0map_MHphot)",
+      "period_d": 2337.06,
+      "eccentricity": 0.817,
+      "semi_major_axis_mas": 2.127,
+      "inclination_deg": 44.37,
+      "gof": 0.893,
+      "significance": 21.68,
+      "tuwe": 0.934,
+      "rvs_status": "DR4 RV=32.75+/-3.44 km/s (36 transits, rv_renormalised_gof=null, sb2=false)",
+      "checks_passed": ["v8.0 active=0", "vari_eclipsing_binary=0", "nss_multiple_orbits=0", "k1_a0=0", "ipd_frac_multi_peak=0", "Google web search=0"],
+      "caveats": ["High eccentricity (0.817) requires RV epoch confirmation", "Lower mass bound (1.317 Msun) overlaps Chandrasekhar limit"],
+      "verdict": "stage"
+    },
+    {
+      "source_id": "6118216376702387328",
+      "staged_class": "Halo/Thick-Disk Dark-Companion Candidate (NS/Massive-WD Boundary)",
+      "coordinates_icrs_j2016": {"ra_deg": 216.072347, "dec_deg": -38.103764},
+      "host_class": "Metal-poor G Dwarf (G=15.58, BP-RP=0.855, d=1881.0 pc, Teff_gspphot=5599 K, [M/H]=-0.68, v_tan=191.5 km/s)",
+      "m1_msun": 0.929,
+      "m1_range_msun": [0.859, 1.010],
+      "m2_msun": 1.478,
+      "m2_range_msun": [1.323, 1.657],
+      "mass_method": "gaiadr4.nss_masses (ORBITAL_M1, IsocLum_A0map_MHphot)",
+      "period_d": 1542.23,
+      "eccentricity": 0.635,
+      "semi_major_axis_mas": 1.262,
+      "inclination_deg": 153.99,
+      "gof": -0.345,
+      "significance": 29.91,
+      "tuwe": 0.888,
+      "rvs_status": "UNMEASURED (G=15.58, no DR4 RVS)",
+      "checks_passed": ["v8.0 active=0", "vari_eclipsing_binary=0", "nss_multiple_orbits=0", "k1_a0=0", "ipd_frac_multi_peak=0", "Google web search=0"],
+      "caveats": ["Lower mass bound (1.323 Msun) overlaps Chandrasekhar limit", "Needs ground-based RV and SED/UV check to rule out luminous binary"],
+      "verdict": "stage"
+    }
+  ],
+  "promoted": 0
+}
