@@ -1,0 +1,63 @@
+{
+  "batch": "Batch 63 (Tier 1A Variable SB1_M1 Photometric Morphology Triage — Gaia DR4 vari_summary)",
+  "date_utc": "2026-12-17",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "promoted": 0,
+  "source_table": "gaiadr4.vari_summary + gaiadr3.vari_classifier_result",
+  "external_catalog_status": {
+    "tapvizier_vsx": "unavailable (HTTP 503 / timeout during 2026-12-17 check)",
+    "tapvizier_asassn": "unavailable (HTTP 503 / timeout during 2026-12-17 check)"
+  },
+  "targets": [
+    {
+      "source_id": "3315976264481372544",
+      "period_d": 21.08,
+      "m2_min_msun": 3.06,
+      "num_selected_g_fov": 77,
+      "min_mag_g_fov": 12.3756,
+      "max_mag_g_fov": 12.4602,
+      "range_mag_g_fov": 0.0845,
+      "std_dev_mag_g_fov": 0.0301,
+      "skewness_mag_g_fov": 0.0157,
+      "kurtosis_mag_g_fov": -1.66,
+      "dr3_vari_class": "RS",
+      "dr3_vari_score": 0.1592,
+      "triage_verdict": "PROMOTE_PRIORITY_ELLIPSOIDAL_CHECK",
+      "interpretation": "Symmetric, strongly platykurtic (skew=+0.016, kurt=-1.660; pure sine wave=-1.5). Consistent with smooth tidal ellipsoidal modulation or rotational spots rather than sharp Algol eclipses."
+    },
+    {
+      "source_id": "5826524737989544448",
+      "period_d": 46.99,
+      "m2_min_msun": 2.71,
+      "num_selected_g_fov": 111,
+      "min_mag_g_fov": 13.1133,
+      "max_mag_g_fov": 13.7869,
+      "range_mag_g_fov": 0.6736,
+      "std_dev_mag_g_fov": 0.1822,
+      "skewness_mag_g_fov": 0.3398,
+      "kurtosis_mag_g_fov": -1.1896,
+      "dr3_vari_class": null,
+      "dr3_vari_score": null,
+      "triage_verdict": "KEEP_WATCH_LARGE_AMP_SINUSOIDAL",
+      "interpretation": "Large-amplitude (0.674 mag) broad quasi-sinusoidal variation (skew=+0.340, kurt=-1.190), not narrow detached eclipses. Requires TESS/ASAS-SN phase-folded check for extreme ellipsoidal vs. contact/mass-transferring binary."
+    },
+    {
+      "source_id": "5592279420652449536",
+      "period_d": 78.47,
+      "m2_min_msun": 4.34,
+      "num_selected_g_fov": 106,
+      "min_mag_g_fov": 12.8243,
+      "max_mag_g_fov": 13.3081,
+      "range_mag_g_fov": 0.4837,
+      "std_dev_mag_g_fov": 0.1405,
+      "skewness_mag_g_fov": 1.4043,
+      "kurtosis_mag_g_fov": 0.7621,
+      "dr3_vari_class": null,
+      "dr3_vari_score": null,
+      "triage_verdict": "CAUTION_DIP_ASYMMETRY_LIKELY_EB_OR_ALGOL",
+      "interpretation": "Strongly positive skewness (+1.404) and positive kurtosis (+0.762): star spends most epochs near G~12.82 with intermittent deep fadings to G~13.31. Classic statistical signature of eclipses, Algol mass transfer, or disk occultations; deprioritize for spectroscopy until phase-folded light curve is inspected."
+    }
+  ]
+}
