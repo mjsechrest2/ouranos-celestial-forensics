@@ -73,7 +73,14 @@
         "vcc_mod_min_mass_ratio": 27.862993,
         "vcc_mod_min_mass_ratio_one_sigma": 12.293172,
         "vcc_mod_min_mass_ratio_three_sigma": 3.6126132,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 15.727486,
+          "std_dev_mag_g_fov": 0.107855484,
+          "range_mag_g_fov": 0.361441,
+          "skewness_mag_g_fov": 0.055275887,
+          "kurtosis_mag_g_fov": -0.92776763
+        }
       },
       "derived": {
         "parallax_snr": 6.11,
@@ -97,7 +104,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "0 Google web hits (2026-12-17)",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "CLEAN_QUASI_SINUSOIDAL_ELLIPSOIDAL"
       }
     },
     {
@@ -121,7 +128,14 @@
         "vcc_mod_min_mass_ratio": 47.119446,
         "vcc_mod_min_mass_ratio_one_sigma": 14.110359,
         "vcc_mod_min_mass_ratio_three_sigma": 2.844711,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 16.109823,
+          "std_dev_mag_g_fov": 0.0969161,
+          "range_mag_g_fov": 0.40725604,
+          "skewness_mag_g_fov": -0.6915513,
+          "kurtosis_mag_g_fov": 0.81500214
+        }
       },
       "derived": {
         "parallax_snr": 9.91,
@@ -145,7 +159,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "0 Google web hits (2026-12-17)",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "CAUTION_DIPPY_OR_ASYMMETRIC_FADE"
       }
     },
     {
@@ -169,7 +183,14 @@
         "vcc_mod_min_mass_ratio": 13.340259,
         "vcc_mod_min_mass_ratio_one_sigma": 7.0299726,
         "vcc_mod_min_mass_ratio_three_sigma": 2.449282,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 16.116459,
+          "std_dev_mag_g_fov": 0.104179636,
+          "range_mag_g_fov": 0.34798643,
+          "skewness_mag_g_fov": 0.33063993,
+          "kurtosis_mag_g_fov": -1.2216672
+        }
       },
       "derived": {
         "parallax_snr": 7.48,
@@ -193,7 +214,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "Not yet queried",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "CLEAN_QUASI_SINUSOIDAL_ELLIPSOIDAL"
       }
     },
     {
@@ -217,7 +238,14 @@
         "vcc_mod_min_mass_ratio": 46.97577,
         "vcc_mod_min_mass_ratio_one_sigma": 13.071987,
         "vcc_mod_min_mass_ratio_three_sigma": 2.43442,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 16.730698,
+          "std_dev_mag_g_fov": 0.12900954,
+          "range_mag_g_fov": 0.43748173,
+          "skewness_mag_g_fov": -0.98293364,
+          "kurtosis_mag_g_fov": -0.6430528
+        }
       },
       "derived": {
         "parallax_snr": 9.63,
@@ -241,7 +269,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "Not yet queried",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "CAUTION_DIPPY_OR_ASYMMETRIC_FADE"
       }
     },
     {
@@ -265,7 +293,14 @@
         "vcc_mod_min_mass_ratio": 11.58682,
         "vcc_mod_min_mass_ratio_one_sigma": 6.285309,
         "vcc_mod_min_mass_ratio_three_sigma": 2.2580225,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 15.551818,
+          "std_dev_mag_g_fov": 0.10218247,
+          "range_mag_g_fov": 0.32881585,
+          "skewness_mag_g_fov": 0.37705132,
+          "kurtosis_mag_g_fov": -1.0419081
+        }
       },
       "derived": {
         "parallax_snr": 6.61,
@@ -289,7 +324,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "Not yet queried",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "CLEAN_QUASI_SINUSOIDAL_ELLIPSOIDAL"
       }
     },
     {
@@ -313,7 +348,14 @@
         "vcc_mod_min_mass_ratio": 9.58084,
         "vcc_mod_min_mass_ratio_one_sigma": 5.481212,
         "vcc_mod_min_mass_ratio_three_sigma": 2.1038096,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 16.3061,
+          "std_dev_mag_g_fov": 0.09079459,
+          "range_mag_g_fov": 0.2757763,
+          "skewness_mag_g_fov": 0.24049798,
+          "kurtosis_mag_g_fov": -1.4856731
+        }
       },
       "derived": {
         "parallax_snr": 6.81,
@@ -337,7 +379,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "Not yet queried",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "CLEAN_QUASI_SINUSOIDAL_ELLIPSOIDAL"
       }
     },
     {
@@ -361,7 +403,14 @@
         "vcc_mod_min_mass_ratio": 7.697441,
         "vcc_mod_min_mass_ratio_one_sigma": 4.5901175,
         "vcc_mod_min_mass_ratio_three_sigma": 1.8513482,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 15.22369,
+          "std_dev_mag_g_fov": 0.0947266,
+          "range_mag_g_fov": 0.33617792,
+          "skewness_mag_g_fov": 0.97926354,
+          "kurtosis_mag_g_fov": 0.06971778
+        }
       },
       "derived": {
         "parallax_snr": 10.07,
@@ -385,7 +434,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "0 Google web hits (2026-12-17)",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "CAUTION_ASYMMETRIC_BRIGHTENING"
       }
     },
     {
@@ -409,7 +458,14 @@
         "vcc_mod_min_mass_ratio": 9.913765,
         "vcc_mod_min_mass_ratio_one_sigma": 5.06104,
         "vcc_mod_min_mass_ratio_three_sigma": 1.6306076,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 16.806427,
+          "std_dev_mag_g_fov": 0.0930302,
+          "range_mag_g_fov": 0.35680485,
+          "skewness_mag_g_fov": 0.43622565,
+          "kurtosis_mag_g_fov": -0.8462898
+        }
       },
       "derived": {
         "parallax_snr": 7.87,
@@ -433,7 +489,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "Not yet queried",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "MODERATE_ASYMMETRY"
       }
     },
     {
@@ -457,7 +513,14 @@
         "vcc_mod_min_mass_ratio": 10.635545,
         "vcc_mod_min_mass_ratio_one_sigma": 5.147038,
         "vcc_mod_min_mass_ratio_three_sigma": 1.5393813,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 17.271254,
+          "std_dev_mag_g_fov": 0.09005935,
+          "range_mag_g_fov": 0.335228,
+          "skewness_mag_g_fov": -0.40323398,
+          "kurtosis_mag_g_fov": -0.7747714
+        }
       },
       "derived": {
         "parallax_snr": 7.05,
@@ -481,7 +544,7 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "Not yet queried",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "MODERATE_ASYMMETRY"
       }
     },
     {
@@ -505,7 +568,14 @@
         "vcc_mod_min_mass_ratio": 5.4780526,
         "vcc_mod_min_mass_ratio_one_sigma": 3.4762878,
         "vcc_mod_min_mass_ratio_three_sigma": 1.5201185,
-        "ag_gspphot": null
+        "ag_gspphot": null,
+        "vari_summary": {
+          "mean_mag_g_fov": 14.839885,
+          "std_dev_mag_g_fov": 0.07982983,
+          "range_mag_g_fov": 0.28057343,
+          "skewness_mag_g_fov": 0.6538572,
+          "kurtosis_mag_g_fov": -0.56205094
+        }
       },
       "derived": {
         "parallax_snr": 14.34,
@@ -529,8 +599,9 @@
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "Not yet queried",
         "simbad_tap": "UNCHECKED_HTTP_404",
-        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+        "vari_summary_morphology": "CAUTION_ASYMMETRIC_BRIGHTENING"
       }
     }
-  ]
+  ],
+  "vari_summary_updated_utc": "2026-12-17"
 }
