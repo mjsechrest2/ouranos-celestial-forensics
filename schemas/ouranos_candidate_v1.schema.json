@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mjsechrest2/ouranos-celestial-forensics/schemas/ouranos_candidate_v1.schema.json",
+  "title": "OURANOS Candidate Record (v1)",
+  "description": "Separates observed survey measurements, derived pipeline quantities, and hypothesized interpretations with explicit nulls and string Gaia source_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "vetter_version",
+    "observed",
+    "derived",
+    "hypothesized"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ouranos_candidate_v1"
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vetter_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed": {
+      "type": "object",
+      "description": "Direct measurements retrieved from external astronomical catalogs (e.g., Gaia DR3/DR4).",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "ra_deg",
+        "dec_deg"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[0-9]{15,19}$",
+          "description": "Gaia 64-bit integer source_id stored as a string to prevent IEEE-754 precision loss."
+        },
+        "survey_release": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ra_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "dec_deg": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "parallax_mas": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "parallax_error_mas": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pmra_mas_yr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pmdec_mas_yr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "phot_g_mean_mag": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bp_rp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "radial_velocity_kms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "radial_velocity_error_kms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "rv_nb_transits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ag_gspphot": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "period_d": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "eccentricity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "inclination_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 180
+        },
+        "combination_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "description": "Quantities computed deterministically by the OURANOS vetter engine.",
+      "additionalProperties": false,
+      "required": [
+        "extinction_status",
+        "rv_amplitude_source",
+        "astrometric_consistency"
+      ],
+      "properties": {
+        "parallax_snr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "distance_pc": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "m_g0": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extinction_status": {
+          "type": "string",
+          "enum": [
+            "CONSTRAINED",
+            "UNCERTAIN",
+            "EXTINCTION_UNAVAILABLE"
+          ]
+        },
+        "k1_pred_kms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "k1_value_kms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "rv_amplitude_source": {
+          "type": "string",
+          "enum": [
+            "EPOCH_FIT",
+            "PROXY_ONLY",
+            "UNAVAILABLE"
+          ]
+        },
+        "dr3_dr4_dplx_sigma": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dr3_dr4_dpm_mas_yr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "dr3_dr4_dpm_sigma": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "astrometric_consistency": {
+          "type": "string",
+          "enum": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNAVAILABLE"
+          ]
+        },
+        "single_ms_g_interval": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "pair_ms_g_interval": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "hypothesized": {
+      "type": "object",
+      "description": "Unconfirmed astrophysical classifications, heuristic triage scores, and follow-up status.",
+      "additionalProperties": false,
+      "required": [
+        "verdict",
+        "score_calibrated_probability"
+      ],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposed_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heuristic_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "score_calibrated_probability": {
+          "const": false
+        },
+        "m2_lower_msun": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "followup_priority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

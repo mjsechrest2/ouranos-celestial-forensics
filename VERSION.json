@@ -1,0 +1,21 @@
+{
+  "catalog_version": "v8.0",
+  "hardened_vetter_version": "v6.0",
+  "legacy_vetter_version": "v5.0",
+  "schema_version": "ouranos_candidate_v1",
+  "score_calibrated_probability": false,
+  "score_note": "OURANOS ranking scores are heuristic triage indices, not calibrated posterior probabilities.",
+  "frozen_baseline": {
+    "active_discoveries": 301,
+    "wd_count": 7,
+    "grade_a_count": 108,
+    "grade_b_count": 186,
+    "orbit_solved": 283,
+    "unsolved": 18,
+    "rvs_verified": 219,
+    "self_kills": 6,
+    "audited_rows": 307,
+    "blind_recoveries": 98
+  },
+  "updated_utc": "2026-12-17"
+}

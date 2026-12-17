@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "OURANOS: All-Sky Dark-Companion & Compact-Remnant Forensics (Gaia DR4 Epoch)"
-message: "If you use this catalog, vetter engine, or follow-up target briefs in astronomical research, please cite this repository."
+message: "If you use this software, vetter engine, or follow-up target briefs in astronomical research, please cite this repository alongside the underlying ESA Gaia DR3/DR4 survey publications. OURANOS ranking scores are heuristic triage indices, not calibrated posterior probabilities."
 type: software
 authors:
   - given-names: Michael
@@ -8,10 +8,12 @@ authors:
 repository-code: "https://github.com/mjsechrest2/ouranos-celestial-forensics"
 url: "https://mjsechrest2.github.io/ouranos-celestial-forensics/"
 license: MIT
-version: "v8.0-dr4-closure"
+version: "v8.0-catalog-v6.0-vetter"
 date-released: "2026-12-17"
+abstract: "Software and reproducible triage pipeline for Gaia DR3/DR4 dark-companion and compact-remnant forensics. Ranking scores are heuristic triage indices rather than calibrated probabilities. Original source code and documentation are released under the MIT License; external survey data (ESA Gaia DR3/DR4, 2MASS, AllWISE, ASAS-SN, VSX) remain subject to their respective data providers' terms and attribution requirements."
 keywords:
   - astronomy
+  - gaia-dr3
   - gaia-dr4
   - compact-objects
   - black-holes
@@ -19,3 +21,8 @@ keywords:
   - white-dwarfs
   - astrometry
   - exoplanets
+references:
+  - type: generic
+    title: "Gaia Data Release 3 (Gaia Collaboration, Vallenari et al. 2023) and Gaia Data Release 4 (ESA Gaia Archive)"
+    url: "https://gea.esac.esa.int/archive/"
+    notes: "This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). External survey catalogs retain their respective licenses and are not redistributed under the MIT code license."
