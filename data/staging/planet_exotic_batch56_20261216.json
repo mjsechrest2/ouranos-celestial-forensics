@@ -1,0 +1,31 @@
+{
+  "batch": "Batch 56 (Relaxed Orbital Planets + k1_a0 High-p_dark Planets & T1/T2 Compact Objects)",
+  "date_utc": "2026-12-16",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "baseline_active": 301,
+  "outcome": "HONEST_NULL",
+  "sweeps": {
+    "56A_relaxed_orbital_planets_d_lt_100pc": {
+      "query": "solution_type='Orbital', parallax>10, sig>=12, (gof>=5 OR eff<0.1), gof<12, f_m<3e-6",
+      "total": 30,
+      "novel_screened": 9,
+      "survivors": 0,
+      "note": "7/9 missing rv_renormalised_gof; 2/9 with flat RVS (6101113885650403968, 2175799066014902912) are exact -0.75 mag CMD twin binaries"
+    },
+    "56B_k1_a0_planets": {
+      "query": "m2_dark BETWEEN 0 AND 0.0124, p_dark>=0.85, c_bright<=0.05, strict_sample=true",
+      "total": 0,
+      "novel": 0,
+      "survivors": 0
+    },
+    "56C_k1_a0_wd_compact_gold_or_t1_t2": {
+      "query": "white_dwarf_candidate=true, p_dark>=0.90, c_bright<=0.05, m2_dark BETWEEN 1.2 AND 20.0, (gold_sample=true OR tier IN T1,T2)",
+      "total": 0,
+      "novel": 0,
+      "survivors": 0,
+      "note": "15 unflagged T4 hits had unphysical m2_dark (up to 4499 Msun); 0 gold or T1/T2 survivors"
+    }
+  },
+  "promoted": 0
+}
