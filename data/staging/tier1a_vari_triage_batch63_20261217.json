@@ -1,18 +1,22 @@
 {
-  "batch": "Batch 63 (Tier 1A Variable SB1_M1 Photometric Morphology Triage — Gaia DR4 vari_summary)",
+  "batch": "Batch 63 (Tier 1A Variable SB1_M1 Photometric Morphology Triage — Gaia DR4 vari_summary + Public Web Vet)",
   "date_utc": "2026-12-17",
   "mode": "staging_only",
   "baseline_version": "v8.0",
   "baseline_active": 301,
   "promoted": 0,
-  "source_table": "gaiadr4.vari_summary + gaiadr3.vari_classifier_result",
+  "source_table": "gaiadr4.vari_summary + gaiadr3.vari_classifier_result + google_web_vet",
   "external_catalog_status": {
+    "simbad_tap": "unavailable (HTTP 404 endpoint during 2026-12-17 check)",
+    "mast_tess_caom": "unavailable (timeout during 2026-12-17 check)",
     "tapvizier_vsx": "unavailable (HTTP 503 / timeout during 2026-12-17 check)",
-    "tapvizier_asassn": "unavailable (HTTP 503 / timeout during 2026-12-17 check)"
+    "tapvizier_asassn": "unavailable (HTTP 503 / timeout during 2026-12-17 check)",
+    "google_web_vet": "completed 2026-12-17 (0 paper/ASAS-SN/VSX hits across all 3 Gaia IDs and 2MASS IDs; 1 raw bulk DR3 RVS PNG index hit for 5592279420652449536)"
   },
   "targets": [
     {
       "source_id": "3315976264481372544",
+      "twomass_id": "05575913+0228069",
       "period_d": 21.08,
       "m2_min_msun": 3.06,
       "num_selected_g_fov": 77,
@@ -24,11 +28,13 @@
       "kurtosis_mag_g_fov": -1.66,
       "dr3_vari_class": "RS",
       "dr3_vari_score": 0.1592,
+      "web_vet_hits": 0,
       "triage_verdict": "PROMOTE_PRIORITY_ELLIPSOIDAL_CHECK",
-      "interpretation": "Symmetric, strongly platykurtic (skew=+0.016, kurt=-1.660; pure sine wave=-1.5). Consistent with smooth tidal ellipsoidal modulation or rotational spots rather than sharp Algol eclipses."
+      "interpretation": "Symmetric, strongly platykurtic (skew=+0.016, kurt=-1.660; pure sine wave=-1.5). Zero public web/ASAS-SN/VSX hits. Consistent with smooth tidal ellipsoidal modulation or rotational spots rather than sharp Algol eclipses."
     },
     {
       "source_id": "5826524737989544448",
+      "twomass_id": "15473275-6212439",
       "period_d": 46.99,
       "m2_min_msun": 2.71,
       "num_selected_g_fov": 111,
@@ -40,11 +46,13 @@
       "kurtosis_mag_g_fov": -1.1896,
       "dr3_vari_class": null,
       "dr3_vari_score": null,
+      "web_vet_hits": 0,
       "triage_verdict": "KEEP_WATCH_LARGE_AMP_SINUSOIDAL",
-      "interpretation": "Large-amplitude (0.674 mag) broad quasi-sinusoidal variation (skew=+0.340, kurt=-1.190), not narrow detached eclipses. Requires TESS/ASAS-SN phase-folded check for extreme ellipsoidal vs. contact/mass-transferring binary."
+      "interpretation": "Large-amplitude (0.674 mag) broad quasi-sinusoidal variation (skew=+0.340, kurt=-1.190), not narrow detached eclipses. Zero public web/ASAS-SN/VSX hits. Requires TESS/ASAS-SN phase-folded check for extreme ellipsoidal vs. contact/mass-transferring binary."
     },
     {
       "source_id": "5592279420652449536",
+      "twomass_id": "07340367-3217590",
       "period_d": 78.47,
       "m2_min_msun": 4.34,
       "num_selected_g_fov": 106,
@@ -56,6 +64,8 @@
       "kurtosis_mag_g_fov": 0.7621,
       "dr3_vari_class": null,
       "dr3_vari_score": null,
+      "web_vet_hits": 0,
+      "web_vet_note": "1 raw bulk Gaia DR3 RVS PNG directory index hit (casdc.china-vo.org), 0 literature/ASAS-SN/VSX hits.",
       "triage_verdict": "CAUTION_DIP_ASYMMETRY_LIKELY_EB_OR_ALGOL",
       "interpretation": "Strongly positive skewness (+1.404) and positive kurtosis (+0.762): star spends most epochs near G~12.82 with intermittent deep fadings to G~13.31. Classic statistical signature of eclipses, Algol mass transfer, or disk occultations; deprioritize for spectroscopy until phase-folded light curve is inspected."
     }
