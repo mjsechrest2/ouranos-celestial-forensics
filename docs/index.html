@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>OURANOS v8.0 — Gaia DR4 Epoch All-Sky Dark-Companion &amp; Compact-Remnant Forensics</title>
-<meta name="description" content="OURANOS v7.4 Gaia DR4 Epoch Portal &amp; Engine v4.0: 241 active unpublished dark-companion, double-compact white dwarf, and mass-gap discoveries across 45 batches (223 orbit-solved in Gaia DR4)." />
+<meta name="description" content="OURANOS v8.0 Gaia DR4 Epoch Portal &amp; Engine v4.0: 301 active dark-companion, double-compact white dwarf, and mass-gap leads across 51 batches (283 orbit-solved in Gaia DR4) plus staging-only exoplanet and halo NS hunts." />
 <style>
 :root {
   --bg: #f6f8fb;
@@ -968,6 +968,240 @@ footer {
   .apex-grid { grid-template-columns: 1fr; }
   .ext-links { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* === OURANOS DEEP-SPACE OBSERVATORY THEME (TERRA-INSPIRED POLISH) === */
+:root {
+  --bg: #04070f;
+  --surface: rgba(11, 18, 34, 0.86);
+  --surface-soft: rgba(19, 30, 54, 0.78);
+  --obsidian: #03060d;
+  --obsidian-card: #0a1222;
+  --ink: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --ink-subtle: #64748b;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.16);
+  --teal-bg: rgba(45, 212, 191, 0.08);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.16);
+  --amber-bg: rgba(251, 191, 36, 0.08);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.16);
+  --violet-bg: rgba(167, 139, 250, 0.08);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.16);
+  --rose-bg: rgba(251, 113, 133, 0.08);
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.28);
+  --shadow-md: 0 12px 32px -10px rgba(0,0,0,0.58), 0 0 0 1px rgba(148,163,184,0.06);
+  --shadow-lg: 0 24px 64px -16px rgba(0,0,0,0.78);
+}
+body {
+  background:
+    radial-gradient(ellipse 70% 45% at 15% 18%, rgba(14, 165, 233, 0.11), transparent 60%),
+    radial-gradient(ellipse 65% 40% at 88% 32%, rgba(139, 92, 246, 0.10), transparent 60%),
+    radial-gradient(ellipse 55% 35% at 50% 90%, rgba(45, 212, 191, 0.07), transparent 65%),
+    #04070f;
+  background-attachment: fixed;
+  color: var(--ink);
+}
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
+  50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0); }
+}
+.pill-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  display: inline-block;
+  animation: livePulse 2.4s ease-in-out infinite;
+}
+.topbar {
+  background: rgba(4, 7, 15, 0.88);
+  backdrop-filter: blur(14px);
+}
+.hero {
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: inset 0 -40px 80px -30px rgba(4, 7, 15, 0.9);
+}
+.t-card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(7, 12, 24, 0.94));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.t-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 40px -12px rgba(14, 165, 233, 0.22);
+}
+.t-val {
+  font-family: var(--mono);
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.t-accent-teal { border-top: 3px solid #2dd4bf; }
+.t-accent-violet { border-top: 3px solid #a78bfa; }
+.t-accent-amber { border-top: 3px solid #fbbf24; }
+.t-accent-slate { border-top: 3px solid #38bdf8; }
+
+.spotlight-band {
+  background: linear-gradient(135deg, rgba(12, 22, 42, 0.94) 0%, rgba(16, 14, 38, 0.92) 100%);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 16px 40px -16px rgba(234, 179, 8, 0.16);
+}
+.spotlight-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.spot-card {
+  background: rgba(6, 11, 22, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform .16s ease, border-color .16s ease;
+}
+.spot-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(250, 204, 21, 0.45);
+}
+.spot-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.spot-tag-gold { background: rgba(250, 204, 21, 0.14); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); }
+.spot-tag-cyan { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+.spot-tag-violet { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
+.spot-title { font-weight: 800; font-size: 0.92rem; color: #f8fafc; font-family: var(--mono); }
+.spot-meta { font-size: 0.78rem; color: #94a3b8; line-height: 1.45; }
+.spot-foot { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 0.7rem; color: #38bdf8; }
+
+.apex-card {
+  background: linear-gradient(180deg, rgba(14, 22, 40, 0.92), rgba(8, 13, 25, 0.96));
+  border-color: rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(10px);
+}
+.apex-card:hover {
+  border-color: rgba(45, 212, 191, 0.55);
+  box-shadow: 0 20px 44px -14px rgba(45, 212, 191, 0.18);
+}
+.viz-card, .table-shell, .hub-shell {
+  background: rgba(9, 15, 28, 0.88);
+  border-color: rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(12px);
+}
+.viz-point {
+  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.45));
+  transition: r .12s ease, opacity .12s ease;
+}
+.viz-point:hover {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
+}
+.toolbar, .hub-tabs {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+.search-box input {
+  background: rgba(4, 7, 15, 0.82);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+.search-box input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+.chip {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+}
+.chip:hover { border-color: rgba(56, 189, 248, 0.5); color: #f8fafc; }
+.chip.active {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.9), rgba(2, 132, 199, 0.9));
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #ffffff;
+  box-shadow: 0 0 16px -4px rgba(56, 189, 248, 0.6);
+}
+thead th {
+  background: rgba(7, 12, 24, 0.96);
+  color: #94a3b8;
+  border-bottom-color: rgba(148, 163, 184, 0.2);
+}
+tbody tr { border-bottom-color: rgba(148, 163, 184, 0.08); }
+tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
+.drawer {
+  background: #070d1b;
+  color: #f1f5f9;
+  border-left: 1px solid rgba(56, 189, 248, 0.22);
+}
+.drawer-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.drawer-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  transition: background .14s ease, border-color .14s ease;
+}
+.drawer-action-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.65); }
+.drawer-action-x {
+  border-color: rgba(250, 204, 21, 0.38);
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde047;
+}
+.drawer-action-x:hover { background: rgba(250, 204, 21, 0.22); }
+.hub-tab { color: #94a3b8; }
+.hub-tab.active { color: #38bdf8; border-bottom-color: #38bdf8; }
+.btn-sm {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+}
+.btn-sm:hover { border-color: #38bdf8; color: #ffffff; }
+@media (max-width: 980px) {
+  .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .spotlight-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -1087,6 +1321,43 @@ footer {
   </section>
 
   <!-- Featured Apex Discovery Gallery -->
+  <!-- Priority Freeze & Active Hunt Spotlight (Staging-Only — does not alter 301 active count) -->
+  <section class="spotlight-band" aria-label="Staging and priority freeze spotlight">
+    <div class="spotlight-head">
+      <div>
+        <div class="section-kicker" style="color:#fde047;">Batches 53–57 · Staging Only · 0 Promoted to Active v8.0</div>
+        <h2 class="section-title" style="font-size:1.18rem;">Priority Freeze &amp; Active Hunt Spotlight</h2>
+      </div>
+      <a class="btn-sm" style="padding:5px 10px;border-radius:8px;font-family:var(--mono);font-size:0.72rem;" href="researcher_brief_ch_j14_20261216.md">Researcher Brief ↗</a>
+    </div>
+    <div class="spotlight-grid">
+      <div class="spot-card">
+        <span class="spot-tag spot-tag-gold">Priority Freeze · Ch J14</span>
+        <div class="spot-title">G 82-48</div>
+        <div class="spot-meta">Gaia DR4 <span class="mono">3232591299792476672</span> · M0.5V–M1V at 26.2 pc · M<sub>2</sub> ≈ 4.90 M<sub>Jup</sub> (F<sub>2</sub>=0) · P=1755 d, e=0.75 · flat RVS · ΔM<sub>G</sub>=−0.099 mag.</div>
+        <div class="spot-foot">SHA-256: f4bd50fb…a540 · K<sub>1</sub> ≈ 157 m/s</div>
+      </div>
+      <div class="spot-card">
+        <span class="spot-tag spot-tag-cyan">Batch 57 · Halo NS/WD</span>
+        <div class="spot-title">4598904715448017792</div>
+        <div class="spot-meta">Metal-poor G dwarf (1522 pc, [M/H]=−1.38, v<sub>tan</sub>=189 km/s) · M<sub>2</sub> = 1.442 [1.316–1.591] M<sub>☉</sub> · P=1658 d, sig=51.3.</div>
+        <div class="spot-foot">Staged candidate · RV/UV pending</div>
+      </div>
+      <div class="spot-card">
+        <span class="spot-tag spot-tag-cyan">Batch 57 · Halo NS/WD</span>
+        <div class="spot-title">4028823089088954112</div>
+        <div class="spot-meta">Thick-disk/halo G star (1436 pc, [M/H]=−0.80, v<sub>tan</sub>=181 km/s) · M<sub>2</sub> = 1.465 [1.317–1.638] M<sub>☉</sub> · P=2337 d, e=0.82.</div>
+        <div class="spot-foot">36 DR4 RVS transits · RV pending</div>
+      </div>
+      <div class="spot-card">
+        <span class="spot-tag spot-tag-violet">Batch 57 · Halo NS/WD</span>
+        <div class="spot-title">6118216376702387328</div>
+        <div class="spot-meta">Thick-disk/halo G dwarf (1881 pc, [M/H]=−0.68, v<sub>tan</sub>=192 km/s) · M<sub>2</sub> = 1.478 [1.323–1.657] M<sub>☉</sub> · P=1542 d, sig=29.9.</div>
+        <div class="spot-foot">Blind-recovered Gaia NS1 in same sweep</div>
+      </div>
+    </div>
+  </section>
+
   <section id="apex-gallery">
     <div class="section-head">
       <div>
@@ -1617,7 +1888,7 @@ function renderSkyMap() {
       pts.push(p.x.toFixed(1) + "," + p.y.toFixed(1));
     }
     const isPlane = b === 0;
-    paths += '<polyline fill="none" stroke="' + (isPlane ? "#94a3b8" : "#cbd5e1") + '" stroke-width="' + (isPlane ? "1.3" : "0.75") + '"'
+    paths += '<polyline fill="none" stroke="' + (isPlane ? "rgba(56,189,248,0.45)" : "rgba(148,163,184,0.16)") + '" stroke-width="' + (isPlane ? "1.3" : "0.75") + '"'
       + (isPlane ? ' stroke-dasharray="4 3"' : '') + ' points="' + pts.join(" ") + '"/>';
   }
   // Graticule longitudes
@@ -1627,7 +1898,7 @@ function renderSkyMap() {
       const p = mollweide(lon < 0 ? lon + 360 : lon, b, cx, cy, rx, ry);
       pts.push(p.x.toFixed(1) + "," + p.y.toFixed(1));
     }
-    paths += '<polyline fill="none" stroke="#e2e8f0" stroke-width="0.75" points="' + pts.join(" ") + '"/>';
+    paths += '<polyline fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.75" points="' + pts.join(" ") + '"/>';
   }
 
   const circles = CATALOG_DATA.map(r => {
@@ -1636,12 +1907,12 @@ function renderSkyMap() {
     const p = mollweide(g.l, g.b, cx, cy, rx, ry);
     const col = BUCKET_COLORS[r.class_bucket] || "#0f766e";
     const rad = r.class_bucket === "Exotic WD" ? 5.2 : (r.class_bucket === "Self-Kill" ? 5.0 : 4.2);
-    return '<circle class="viz-point" data-id="' + escHtml(r.source_id) + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rad + '" fill="' + col + '" fill-opacity="0.86" stroke="#ffffff" stroke-width="1"/>';
+    return '<circle class="viz-point" data-id="' + escHtml(r.source_id) + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rad + '" fill="' + col + '" fill-opacity="0.86" stroke="#04070f" stroke-width="0.9"/>';
   }).join("");
 
   const wrap = document.getElementById("skyMapWrap");
   wrap.innerHTML = '<svg class="viz-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">'
-    + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>'
+    + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#060d1c" stroke="rgba(56,189,248,0.38)" stroke-width="1.5"/>'
     + paths + circles
     + '<text x="' + cx + '" y="14" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">b = +90° (NGP)</text>'
     + '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">b = -90° (SGP)</text>'
@@ -1669,12 +1940,12 @@ function renderMassPlane() {
   let grid = "";
   for (const pTick of [30, 100, 300, 1000]) {
     const x = xOf(pTick);
-    grid += '<line x1="' + x.toFixed(1) + '" y1="' + m.t + '" x2="' + x.toFixed(1) + '" y2="' + (m.t + ph) + '" stroke="#e2e8f0" stroke-width="1"/>';
+    grid += '<line x1="' + x.toFixed(1) + '" y1="' + m.t + '" x2="' + x.toFixed(1) + '" y2="' + (m.t + ph) + '" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>';
     grid += '<text x="' + x.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">' + pTick + ' d</text>';
   }
   for (const mTick of [1, 2, 3, 4, 5]) {
     const y = yOf(mTick);
-    grid += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (m.l + pw) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/>';
+    grid += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (m.l + pw) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>';
     grid += '<text x="' + (m.l - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">' + mTick + '.0</text>';
   }
 
@@ -1682,17 +1953,17 @@ function renderMassPlane() {
     const x = xOf(r.period_d), y = yOf(r.m2_evol_msun);
     const col = BUCKET_COLORS[r.class_bucket] || "#0f766e";
     const rad = r.class_bucket === "Exotic WD" ? 5.6 : 4.5;
-    return '<circle class="viz-point" data-id="' + escHtml(r.source_id) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad + '" fill="' + col + '" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.1"/>';
+    return '<circle class="viz-point" data-id="' + escHtml(r.source_id) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad + '" fill="' + col + '" fill-opacity="0.88" stroke="#04070f" stroke-width="1.0"/>';
   }).join("");
 
   const wrap = document.getElementById("massPlaneWrap");
   wrap.innerHTML = '<svg class="viz-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">'
-    + '<rect x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '" fill="#f8fafc" stroke="#cbd5e1"/>'
-    + '<rect x="' + m.l + '" y="' + yGapTop.toFixed(1) + '" width="' + pw + '" height="' + (yGapBot - yGapTop).toFixed(1) + '" fill="rgba(245,158,11,0.12)"/>'
-    + '<rect x="' + m.l + '" y="' + yNsTop.toFixed(1) + '" width="' + pw + '" height="' + (yNsBot - yNsTop).toFixed(1) + '" fill="rgba(14,165,233,0.13)"/>'
+    + '<rect x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '" fill="#060d1c" stroke="rgba(56,189,248,0.32)"/>'
+    + '<rect x="' + m.l + '" y="' + yGapTop.toFixed(1) + '" width="' + pw + '" height="' + (yGapBot - yGapTop).toFixed(1) + '" fill="rgba(250,204,21,0.11)"/>'
+    + '<rect x="' + m.l + '" y="' + yNsTop.toFixed(1) + '" width="' + pw + '" height="' + (yNsBot - yNsTop).toFixed(1) + '" fill="rgba(56,189,248,0.13)"/>'
     + grid
-    + '<text x="' + (m.l + 8) + '" y="' + (yGapTop + 14).toFixed(1) + '" fill="#b45309" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">LOWER MASS GAP (2.2–5.0 M☉)</text>'
-    + '<text x="' + (m.l + 8) + '" y="' + (yNsTop + 13).toFixed(1) + '" fill="#0369a1" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">NEUTRON STAR BAND (1.4–2.2 M☉)</text>'
+    + '<text x="' + (m.l + 8) + '" y="' + (yGapTop + 14).toFixed(1) + '" fill="#fde047" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">LOWER MASS GAP (2.2–5.0 M☉)</text>'
+    + '<text x="' + (m.l + 8) + '" y="' + (yNsTop + 13).toFixed(1) + '" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">NEUTRON STAR BAND (1.4–2.2 M☉)</text>'
     + pts
     + '<text x="' + (m.l + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Orbital Period (days, log scale)</text>'
     + '<text x="15" y="' + (m.t + ph / 2) + '" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" transform="rotate(-90 15 ' + (m.t + ph / 2) + ')">Companion Mass M2 (M☉)</text>'
@@ -1859,7 +2130,7 @@ function openDrawerById(sid) {
     '<button type="button" class="survey-btn' + (s.key === activeSurveyKey ? ' active' : '') + '" data-survey="' + s.key + '">' + s.label + '</button>'
   ).join("");
 
-  document.getElementById("drawerBody").innerHTML =
+  document.getElementById("drawerBody").innerHTML = '<div class="drawer-actions">' + '<button type="button" class="drawer-action-btn" onclick="copyLeadLink(\'' + escHtml(r.source_id) + '\', this)">Copy ?lead= Link</button>' + '<button type="button" class="drawer-action-btn drawer-action-x" onclick="shareLeadX(\'' + escHtml(r.source_id) + '\')">Share on X ↗</button>' + '</div>' +
     '<div>'
     + '<div class="survey-bar" style="margin-bottom:8px;">'
     + '<div class="survey-pills">' + surveyButtons + '</div>'
@@ -2018,6 +2289,29 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAll();
   hydrateFromJson();
 });
+</script>
+<script>
+function copyLeadLink(sid, btn) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("lead", sid);
+  navigator.clipboard.writeText(url.toString()).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  }).catch(() => {});
+}
+function shareLeadX(sid) {
+  const r = CATALOG_DATA.find(x => x.source_id === sid);
+  if (!r) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set("lead", sid);
+  const label = r.alias || ("Gaia DR4 " + sid);
+  const m2 = r.m2_evol_msun ? (Number(r.m2_evol_msun).toFixed(2) + " M☉") : "dark companion";
+  const txt = "OURANOS v8.0 Gaia DR4 candidate: " + label + " (" + r.class_bucket + ", M2 ≈ " + m2 + ") — audited lead via";
+  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url.toString()), "_blank", "noopener");
+}
+
+(function(){ const lid = new URLSearchParams(window.location.search).get('lead'); if (lid && typeof openDrawer === 'function') { setTimeout(() => openDrawer(lid), 120); } })();
 </script>
 </body>
 </html>
