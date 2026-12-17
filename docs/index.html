@@ -5,373 +5,605 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>OURANOS v8.0 — Gaia DR4 Epoch All-Sky Dark-Companion &amp; Compact-Remnant Forensics</title>
 <meta name="description" content="OURANOS v8.0 Gaia DR4 Epoch Portal &amp; Engine v4.0: 301 active dark-companion, double-compact white dwarf, and mass-gap leads across 51 batches (283 orbit-solved in Gaia DR4) plus staging-only exoplanet and halo NS hunts." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 :root {
-  --bg: #f6f8fb;
-  --surface: #ffffff;
-  --surface-soft: #f1f5f9;
-  --obsidian: #070b14;
-  --obsidian-card: #0e1628;
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --ink-subtle: #64748b;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --teal: #0f766e;
-  --teal-soft: #ccfbf1;
-  --teal-bg: #f0fdfa;
-  --amber: #b45309;
-  --amber-soft: #fef3c7;
-  --amber-bg: #fffbeb;
-  --violet: #6d28d9;
-  --violet-soft: #ede9fe;
-  --violet-bg: #f5f3ff;
-  --rose: #be123c;
-  --rose-soft: #ffe4e6;
-  --rose-bg: #fff1f2;
-  --gold: #eab308;
-  --cyan: #38bdf8;
-  --radius: 14px;
-  --radius-sm: 9px;
-  --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
-  --shadow-md: 0 8px 24px -6px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
-  --shadow-lg: 0 20px 50px -12px rgba(7,11,20,.32);
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bg: #080a0d;
+  --surface: #0e1116;
+  --surface-elevated: #141820;
+  --surface-hover: #171c25;
+  --surface-plot: #0a0d12;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --ink: #edf0f4;
+  --ink-secondary: #98a2b0;
+  --ink-muted: #667080;
+  --accent: #c9a24b;
+  --accent-soft: #d9bc75;
+  --accent-bg: rgba(201, 162, 75, 0.10);
+  --accent-border: rgba(201, 162, 75, 0.28);
+  --steel: #7ba1c7;
+  --steel-soft: #9bb8d4;
+  --steel-bg: rgba(123, 161, 199, 0.10);
+  --steel-border: rgba(123, 161, 199, 0.26);
+  --silver: #9aa5b4;
+  --silver-bg: rgba(154, 165, 180, 0.10);
+  --silver-border: rgba(154, 165, 180, 0.22);
+  --crimson: #c26a6f;
+  --crimson-soft: #d4898d;
+  --crimson-bg: rgba(194, 106, 111, 0.10);
+  --crimson-border: rgba(194, 106, 111, 0.28);
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 8px;
+  --radius-sm: 6px;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
+
+*, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
-a { color: inherit; text-decoration: none; }
-code, .mono { font-family: var(--mono); }
 
-/* Top Utility Bar */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top Navigation Bar */
 .topbar {
-  background: rgba(7,11,20,.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(148,163,184,.14);
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 60;
+  background: rgba(8, 10, 13, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
 }
+
 .topbar-inner {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 0 28px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 20px;
 }
+
 .brand {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
-  color: #f8fafc;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  font-size: 0.95rem;
+  white-space: nowrap;
 }
+
 .brand-dot {
-  width: 10px;
-  height: 10px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fde047 0%, #f59e0b 55%, #0ea5e9 100%);
-  box-shadow: 0 0 12px rgba(250,204,21,.75);
+  background: var(--accent);
+  display: inline-block;
+  align-self: center;
+  margin-right: 2px;
 }
+
+.brand > span:nth-child(2) {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
 .brand-sub {
-  font-weight: 500;
-  color: #94a3b8;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
+
 .topnav {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font-size: 0.82rem;
-  color: #cbd5e1;
-}
-.topnav a:hover { color: #ffffff; }
-.topnav .pill-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(56,189,248,.12);
-  border: 1px solid rgba(56,189,248,.32);
-  color: #7dd3fc;
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  gap: 24px;
 }
 
-/* Obsidian Editorial Hero */
+.topnav a {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.16s ease;
+  white-space: nowrap;
+}
+
+.topnav a:hover {
+  color: var(--ink);
+}
+
+.pill-live {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-soft);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Hero Section */
 .hero {
   position: relative;
-  background: radial-gradient(ellipse 85% 75% at 78% 45%, #122140 0%, #091020 52%, var(--obsidian) 100%);
-  color: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 68% 58% at 78% 42%, rgba(201, 162, 75, 0.055), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(123, 161, 199, 0.04), transparent 70%),
+    var(--bg);
   overflow: hidden;
-  border-bottom: 1px solid #1e293b;
 }
+
 #heroStarfield {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.55;
 }
+
 .hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 56px 24px 62px;
+  padding: 64px 28px 56px;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(280px, 0.68fr);
+  gap: 48px;
   align-items: center;
 }
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: rgba(234,179,8,.12);
-  border: 1px solid rgba(234,179,8,.38);
-  color: #fde047;
   font-family: var(--mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
   margin-bottom: 18px;
 }
+
+.hero-badge::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+}
+
 .hero h1 {
-  margin: 0 0 16px;
-  font-size: clamp(2rem, 3.6vw, 3.05rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  font-weight: 800;
-  color: #ffffff;
+  font-family: var(--serif);
+  font-size: clamp(2.55rem, 4.7vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 20px;
+  max-width: 17ch;
 }
+
 .hero h1 span {
-  background: linear-gradient(95deg, #fde047 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-style: italic;
+  color: var(--accent-soft);
 }
+
 .hero-lead {
-  margin: 0 0 26px;
-  font-size: 1.03rem;
-  color: #cbd5e1;
-  max-width: 630px;
+  font-size: 0.98rem;
   line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+  margin-bottom: 28px;
 }
+
+.hero-lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero-lead code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  color: var(--steel-soft);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: transform .14s ease, background .14s ease, border-color .14s ease, box-shadow .14s ease;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
 }
-.btn:hover { transform: translateY(-1px); }
+
 .btn-primary {
-  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
-  color: #ffffff;
-  box-shadow: 0 8px 22px -6px rgba(14,165,233,.55);
+  background: var(--accent);
+  color: #090b0f;
+  border: 1px solid var(--accent);
+  font-weight: 600;
 }
-.btn-primary:hover { filter: brightness(1.07); }
+
+.btn-primary:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+
 .btn-ghost {
-  background: rgba(255,255,255,.07);
-  border-color: rgba(148,163,184,.28);
-  color: #f1f5f9;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
 }
+
 .btn-ghost:hover {
-  background: rgba(255,255,255,.13);
-  border-color: rgba(226,232,240,.45);
+  background: var(--surface-elevated);
+  border-color: rgba(255, 255, 255, 0.24);
 }
+
 .btn-gold {
-  background: rgba(234,179,8,.14);
-  border-color: rgba(234,179,8,.42);
-  color: #fef08a;
+  background: var(--accent-bg);
+  color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
 }
-.btn-gold:hover { background: rgba(234,179,8,.22); }
+
+.btn-gold:hover {
+  background: rgba(201, 162, 75, 0.16);
+}
+
 .hero-downloads {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  font-size: 0.78rem;
-  color: #94a3b8;
-}
-.hero-downloads a {
-  color: #7dd3fc;
+  gap: 10px 16px;
   font-family: var(--mono);
-  border-bottom: 1px dashed rgba(125,211,252,.4);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
 }
-.hero-downloads a:hover { color: #e0f2fe; border-bottom-color: #e0f2fe; }
 
-/* Hero Lensing Artwork */
+.hero-downloads a {
+  color: var(--ink-secondary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-downloads a:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
 .hero-art-wrap {
   display: flex;
   justify-content: center;
   align-items: center;
 }
+
 .hero-art {
   width: 100%;
-  max-width: 390px;
+  max-width: 340px;
   height: auto;
-  filter: drop-shadow(0 0 28px rgba(56,189,248,.18));
+  display: block;
 }
-@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes pulseRing { 0%, 100% { opacity: .68; } 50% { opacity: 1; } }
-.einstein-spin { transform-origin: 200px 200px; animation: spinSlow 46s linear infinite; }
-.einstein-pulse { animation: pulseRing 5.5s ease-in-out infinite; }
+
+.einstein-spin {
+  transform-origin: 200px 200px;
+  animation: slowSpin 48s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.einstein-pulse {
+  animation: subtlePulse 6s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
 
 /* Main Container */
 .container {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding: 40px 28px 72px;
   display: flex;
   flex-direction: column;
-  gap: 34px;
+  gap: 56px;
 }
+
+/* Telemetry Strip */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.t-card {
+  padding: 22px 24px;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.t-card:last-child {
+  border-right: none;
+}
+
+.t-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.t-val {
+  font-family: var(--serif);
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+
+.t-accent-teal .t-val { color: var(--accent-soft); }
+.t-accent-violet .t-val { color: var(--ink); }
+.t-accent-amber .t-val { color: var(--steel-soft); }
+.t-accent-slate .t-val { color: var(--ink); }
+
+.t-meta {
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+/* Section Headers */
 .section-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
 }
+
 .section-kicker {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--teal);
-  margin-bottom: 4px;
-}
-.section-title {
-  margin: 0;
-  font-size: 1.38rem;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-.section-sub {
-  margin: 4px 0 0;
-  font-size: 0.88rem;
-  color: var(--ink-muted);
+  color: var(--accent);
+  margin-bottom: 6px;
 }
 
-/* 4-Card Telemetry Strip */
-.telemetry-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: -54px;
-  position: relative;
-  z-index: 5;
+.section-title {
+  font-family: var(--serif);
+  font-size: 1.95rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -0.01em;
 }
-.t-card {
+
+.section-sub {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  max-width: 78ch;
+  line-height: 1.55;
+}
+
+/* Spotlight Band (Batches 53-57 Staging Only) */
+.spotlight-band {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
   border-radius: var(--radius);
-  padding: 20px 20px 18px;
-  box-shadow: var(--shadow-md);
+  padding: 22px 24px 24px;
 }
-.t-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-subtle);
-}
-.t-val {
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  margin: 4px 0 6px;
-  line-height: 1.1;
-}
-.t-meta {
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-}
-.t-accent-teal { border-top: 3px solid var(--teal); }
-.t-accent-violet { border-top: 3px solid var(--violet); }
-.t-accent-amber { border-top: 3px solid var(--amber); }
-.t-accent-slate { border-top: 3px solid #334155; }
 
-/* Featured 6-Card Apex Gallery */
+.spotlight-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.spot-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.16s ease;
+}
+
+.spot-card:hover {
+  border-color: var(--border-strong);
+}
+
+.spot-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.spot-tag-gold {
+  color: var(--accent-soft);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.spot-tag-cyan,
+.spot-tag-violet {
+  color: var(--steel-soft);
+  background: var(--steel-bg);
+  border: 1px solid var(--steel-border);
+}
+
+.spot-title {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.spot-meta {
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.spot-foot {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+/* Apex Gallery */
 .apex-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
+
 .apex-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
+
 .apex-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--teal);
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
 }
+
 .cutout-frame {
   position: relative;
-  width: 100%;
   aspect-ratio: 3 / 2;
-  background: #09101f;
+  background: #05070a;
   overflow: hidden;
+  border-bottom: 1px solid var(--border);
 }
-.cutout-frame img {
+
+.cutout-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b0e14 0%, #141923 50%, #0b0e14 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.apex-cutout-img {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform .35s ease, opacity .25s ease;
 }
-.apex-card:hover .cutout-frame img { transform: scale(1.04); }
-.cutout-shimmer {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, #0b1326 20%, #152342 50%, #0b1326 80%);
-  background-size: 200% 100%;
-  animation: shimmer 1.6s infinite;
-}
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
 .cutout-reticle {
   position: absolute;
   inset: 0;
@@ -379,828 +611,861 @@ code, .mono { font-family: var(--mono); }
   height: 100%;
   pointer-events: none;
 }
-.cutout-badge-tl {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255,255,255,.22);
-  color: #ffffff;
-  background: rgba(7,11,20,.72);
-}
-.cutout-badge-tr {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 8px;
-  border-radius: 7px;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #fde047;
-  background: rgba(7,11,20,.78);
-  border: 1px solid rgba(234,179,8,.42);
-}
-.cutout-fov {
-  position: absolute;
-  bottom: 8px;
-  right: 10px;
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  color: rgba(226,232,240,.86);
-  background: rgba(7,11,20,.65);
-  padding: 2px 6px;
-  border-radius: 4px;
-}
+
 .cutout-fallback {
   position: absolute;
   inset: 0;
   display: none;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
-  font-family: var(--mono);
-  font-size: 0.74rem;
   text-align: center;
-  padding: 12px;
-  background: radial-gradient(circle at center, #13203b 0%, #070b14 100%);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  background: #0a0d12;
+  padding: 16px;
 }
+
+.cutout-badge-tl,
+.cutout-badge-tr,
+.cutout-fov {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: rgba(8, 10, 13, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink);
+  padding: 3px 7px;
+  border-radius: 3px;
+  backdrop-filter: blur(6px);
+}
+
+.cutout-badge-tl { top: 10px; left: 10px; color: var(--ink); }
+.cutout-badge-tr { top: 10px; right: 10px; color: var(--accent-soft); border-color: var(--accent-border); }
+.cutout-fov { bottom: 8px; right: 10px; color: var(--ink-secondary); font-size: 0.62rem; }
+
 .apex-body {
-  padding: 15px 16px 16px;
+  padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   flex: 1;
 }
+
 .apex-title-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
+
 .apex-name {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink);
+  letter-spacing: -0.01em;
 }
+
 .apex-id {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--ink-subtle);
-}
-.apex-tag {
-  font-size: 0.8rem;
+  font-size: 0.71rem;
   color: var(--ink-muted);
-  line-height: 1.4;
 }
+
+.apex-tag {
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
 .apex-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 8px;
   border-top: 1px solid var(--border);
+  margin-top: 6px;
+  padding-top: 12px;
+  gap: 8px;
 }
-.am-item {
-  background: var(--bg);
-  border-radius: 7px;
-  padding: 6px 8px;
+
+.am-k {
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
 }
-.am-k { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-subtle); font-weight: 700; }
-.am-v { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+
+.am-v {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.b-exotic {
+  color: var(--accent-soft);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.b-classa {
+  color: var(--steel-soft);
+  background: var(--steel-bg);
+  border: 1px solid var(--steel-border);
+}
+
+.b-classb {
+  color: var(--silver);
+  background: var(--silver-bg);
+  border: 1px solid var(--silver-border);
+}
+
+.b-selfkill {
+  color: var(--crimson-soft);
+  background: var(--crimson-bg);
+  border: 1px solid var(--crimson-border);
+}
 
 /* Interactive Visualizations */
 .viz-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
+
 .viz-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px 20px 16px;
-  box-shadow: var(--shadow-sm);
-  position: relative;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
+
 .viz-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
   flex-wrap: wrap;
 }
-.viz-title { margin: 0; font-size: 0.98rem; font-weight: 800; }
-.viz-sub { margin: 2px 0 0; font-size: 0.78rem; color: var(--ink-muted); }
+
+.viz-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.viz-sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
 .viz-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  font-size: 0.72rem;
-  color: var(--ink-muted);
+  gap: 10px 14px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-secondary);
 }
+
+.viz-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .leg-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  margin-right: 4px;
-  vertical-align: middle;
+  display: inline-block;
 }
+
 .viz-svg-wrap {
   width: 100%;
-  position: relative;
+  background: var(--surface-plot);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
 }
+
 .viz-svg {
   width: 100%;
   height: auto;
   display: block;
 }
+
 .viz-point {
   cursor: pointer;
-  transition: r .12s ease, opacity .12s ease;
-}
-.viz-point:hover {
-  stroke: #0f172a;
-  stroke-width: 2;
-}
-.chart-tooltip {
-  position: fixed;
-  z-index: 80;
-  pointer-events: none;
-  background: rgba(7,11,20,.95);
-  color: #f8fafc;
-  padding: 9px 12px;
-  border-radius: 9px;
-  border: 1px solid rgba(148,163,184,.3);
-  font-size: 0.76rem;
-  line-height: 1.4;
-  max-width: 270px;
-  box-shadow: var(--shadow-lg);
-  display: none;
+  transition: r 0.14s ease, fill-opacity 0.14s ease;
 }
 
-/* Catalog Section */
+.viz-point:hover {
+  fill-opacity: 1;
+  stroke: #edf0f4;
+  stroke-width: 1.5;
+}
+
+/* Catalog Table Card */
 .catalog-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
+
 .catalog-toolbar {
-  padding: 16px 20px;
+  padding: 18px 20px;
   border-bottom: 1px solid var(--border);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  background: #fcfdff;
+  gap: 14px;
 }
+
 .toolbar-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
+
 .search-box {
   flex: 1;
-  min-width: 240px;
-  max-width: 440px;
-  position: relative;
+  min-width: 260px;
 }
+
 .search-box input {
   width: 100%;
-  padding: 9px 14px;
-  border-radius: 9px;
+  background: var(--surface-plot);
   border: 1px solid var(--border-strong);
-  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  color: var(--ink);
   font-family: var(--sans);
+  font-size: 0.84rem;
   outline: none;
-  background: #ffffff;
+  transition: border-color 0.15s ease;
 }
+
+.search-box input::placeholder {
+  color: var(--ink-muted);
+}
+
 .search-box input:focus {
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(15,118,110,.12);
+  border-color: var(--accent);
 }
+
 .toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
+  gap: 12px;
 }
+
+#resultCount {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
 .btn-sm {
-  padding: 7px 12px;
-  border-radius: 8px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  border: 1px solid var(--border-strong);
-  background: #ffffff;
+  background: var(--surface-elevated);
   color: var(--ink);
-  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
 }
-.btn-sm:hover { background: var(--surface-soft); }
+
+.btn-sm:hover {
+  background: var(--surface-hover);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
 .chip-row {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
+
 .chip {
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  border: 1px solid var(--border-strong);
-  background: #ffffff;
-  color: var(--ink-muted);
-  cursor: pointer;
-  transition: all .12s ease;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--surface-plot);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: all 0.14s ease;
+  white-space: nowrap;
 }
-.chip:hover { border-color: var(--teal); color: var(--teal); }
+
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
 .chip.active {
-  background: var(--obsidian);
-  border-color: var(--obsidian);
-  color: #ffffff;
+  color: #090b0f;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
 }
+
 .table-wrap {
+  width: 100%;
   overflow-x: auto;
+  max-height: 700px;
+  overflow-y: auto;
 }
+
 table.cat-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.83rem;
-}
-table.cat-table th {
   text-align: left;
-  padding: 11px 14px;
-  background: var(--surface-soft);
-  border-bottom: 1px solid var(--border);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+table.cat-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #0b0e13;
+}
+
+table.cat-table th {
+  font-family: var(--mono);
+  font-size: 0.67rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-subtle);
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-strong);
   cursor: pointer;
+  white-space: nowrap;
   user-select: none;
-  white-space: nowrap;
+  transition: color 0.14s ease;
 }
-table.cat-table th:hover { color: var(--ink); }
+
+table.cat-table th:hover {
+  color: var(--ink);
+}
+
 table.cat-table td {
-  padding: 11px 14px;
+  padding: 13px 16px;
   border-bottom: 1px solid var(--border);
-  vertical-align: middle;
+  vertical-align: top;
+  color: var(--ink);
 }
+
 table.cat-table tbody tr {
+  background: var(--surface);
   cursor: pointer;
-  transition: background .1s ease;
+  transition: background 0.12s ease;
 }
-table.cat-table tbody tr:hover { background: #f0fdfa; }
-.cell-id { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--ink); }
-.cell-alias { font-size: 0.78rem; color: var(--teal); font-weight: 600; }
-.cell-sub { font-size: 0.72rem; color: var(--ink-subtle); }
-.badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  white-space: nowrap;
+
+table.cat-table tbody tr:hover {
+  background: var(--surface-hover);
 }
-.b-exotic { background: var(--violet-soft); color: var(--violet); }
-.b-classa { background: var(--teal-soft); color: var(--teal); }
-.b-classb { background: var(--amber-soft); color: var(--amber); }
-.b-selfkill { background: var(--rose-soft); color: var(--rose); }
-.b-neutral { background: var(--surface-soft); color: var(--ink-muted); }
+
+.cell-id {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-alias {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-soft);
+  margin-top: 2px;
+}
+
+.cell-sub {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
 .score-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--mono);
-  font-weight: 800;
-  font-size: 0.82rem;
-}
-.score-bar-track {
-  width: 48px;
-  height: 6px;
-  border-radius: 99px;
-  background: var(--border);
-  overflow: hidden;
-}
-.score-bar-fill {
-  height: 100%;
-  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-/* 4-Tab Science & Transparency Hub */
+.score-bar-track {
+  width: 56px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.score-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+/* Science & Transparency Hub */
 .hub-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
+
 .hub-tabs {
   display: flex;
   flex-wrap: wrap;
   border-bottom: 1px solid var(--border);
-  background: var(--surface-soft);
-  padding: 0 12px;
+  background: #0b0e13;
 }
+
 .hub-tab {
-  padding: 13px 16px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--ink-muted);
   background: transparent;
   border: none;
-  border-bottom: 2.5px solid transparent;
-  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-secondary);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 13px 20px;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
-.hub-tab:hover { color: var(--ink); }
+
+.hub-tab:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.02);
+}
+
 .hub-tab.active {
-  color: var(--teal);
-  border-bottom-color: var(--teal);
+  color: var(--accent-soft);
+  border-bottom-color: var(--accent);
   background: var(--surface);
 }
+
 .hub-panel {
-  padding: 22px 24px;
   display: none;
+  padding: 24px;
 }
-.hub-panel.active { display: block; }
+
+.hub-panel.active {
+  display: block;
+}
+
 .hub-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
+
 .hub-box {
-  background: var(--bg);
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 15px 16px;
+  padding: 18px 20px;
 }
+
 .hub-box h4 {
-  margin: 0 0 8px;
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
 }
-.hub-box p, .hub-box li {
-  font-size: 0.83rem;
-  color: var(--ink-muted);
-  margin: 0;
-  line-height: 1.55;
+
+.hub-box p,
+.hub-box li {
+  font-size: 0.82rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
 }
-.hub-box ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+.hub-box ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hub-box strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hub-box code {
+  font-family: var(--mono);
+  font-size: 0.78em;
+  color: var(--steel-soft);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
 
 /* Slide-Over Forensics Drawer */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(7,11,20,.58);
-  backdrop-filter: blur(3px);
-  z-index: 60;
-  display: none;
+  z-index: 90;
+  background: rgba(4, 6, 9, 0.72);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
-.drawer-backdrop.open { display: block; }
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .drawer {
   position: fixed;
   top: 0;
   right: 0;
-  height: 100vh;
+  bottom: 0;
+  z-index: 100;
   width: min(560px, 100vw);
-  background: var(--surface);
-  z-index: 70;
-  box-shadow: var(--shadow-lg);
-  transform: translateX(102%);
-  transition: transform .22s cubic-bezier(.22,1,.36,1);
+  background: #0c0f14;
+  border-left: 1px solid var(--border-strong);
   display: flex;
   flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.drawer.open { transform: translateX(0); }
+
+.drawer.open {
+  transform: translateX(0);
+}
+
 .drawer-header {
-  padding: 18px 20px;
-  background: var(--obsidian);
-  color: #f8fafc;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: #0a0d12;
 }
+
 .drawer-close {
-  background: rgba(255,255,255,.1);
-  border: 1px solid rgba(255,255,255,.2);
-  color: #ffffff;
-  border-radius: 8px;
-  width: 34px;
-  height: 34px;
-  font-size: 1.15rem;
-  cursor: pointer;
-  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.14s ease, border-color 0.14s ease;
 }
-.drawer-close:hover { background: rgba(255,255,255,.2); }
+
+.drawer-close:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
 .drawer-body {
-  padding: 18px 20px 28px;
+  padding: 20px 24px 36px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
+
+.drawer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.drawer-action-btn {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.drawer-action-btn:hover {
+  background: var(--surface-hover);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.drawer-action-x {
+  color: var(--accent-soft);
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
 .survey-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
+
 .survey-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
+
 .survey-btn {
-  padding: 5px 10px;
-  border-radius: 7px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  border: 1px solid var(--border-strong);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 4px;
   background: var(--surface);
-  color: var(--ink-muted);
-  cursor: pointer;
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
 }
+
 .survey-btn.active {
-  background: var(--obsidian);
-  border-color: var(--obsidian);
-  color: #fde047;
+  background: var(--surface-elevated);
+  border-color: var(--accent-border);
+  color: var(--accent-soft);
 }
+
 .reticle-toggle {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.74rem;
-  color: var(--ink-muted);
   cursor: pointer;
-  user-select: none;
 }
+
 .drawer-cutout {
   position: relative;
-  width: 100%;
   aspect-ratio: 16 / 10;
+  background: #05070a;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: #070b14;
-  border: 1px solid var(--border);
 }
-.drawer-cutout img {
+
+#drawerCutoutImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 .orbit-panel {
-  background: var(--obsidian);
-  color: #e2e8f0;
+  background: var(--surface-plot);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
+  padding: 12px 14px;
 }
+
 .orbit-panel-head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #fde047;
-  font-family: var(--mono);
-}
-.diag-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  justify-content: space-between;
   gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 }
-.diag-cell {
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(148,163,184,.18);
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-.diag-k { font-size: 0.66rem; text-transform: uppercase; color: #94a3b8; }
-.diag-v { font-family: var(--mono); font-size: 0.84rem; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+
+.diag-grid,
 .tele-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.tele-item {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 9px 11px;
-}
-.tele-k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-subtle); font-weight: 700; }
-.tele-v { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; color: var(--ink); margin-top: 2px; word-break: break-word; }
-.caveat-box {
-  background: var(--amber-bg);
-  border: 1px solid #fcd34d;
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 0.8rem;
-  color: #78350f;
-}
-.ext-links {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
-.ext-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: var(--surface-soft);
-  border: 1px solid var(--border-strong);
-  color: var(--ink);
-  transition: all .12s ease;
+
+.diag-cell,
+.tele-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
 }
+
+.diag-k,
+.tele-k {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.diag-v,
+.tele-v {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.caveat-box {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.caveat-box strong {
+  color: var(--accent-soft);
+}
+
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ext-link {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 5px 11px;
+  border-radius: 4px;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
 .ext-link:hover {
-  background: var(--obsidian);
-  color: #ffffff;
-  border-color: var(--obsidian);
+  color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+/* Chart Tooltip */
+.chart-tooltip {
+  position: fixed;
+  z-index: 120;
+  display: none;
+  pointer-events: none;
+  background: rgba(10, 13, 18, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  max-width: 280px;
+}
+
+.chart-tooltip strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Footer */
 footer {
   border-top: 1px solid var(--border);
-  background: var(--surface);
-  padding: 26px 24px;
-  font-size: 0.8rem;
-  color: var(--ink-subtle);
-}
-.footer-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  background: #06080b;
 }
 
-@media (max-width: 1024px) {
-  .hero-inner { grid-template-columns: 1fr; padding: 42px 20px 56px; }
-  .hero-art-wrap { display: none; }
-  .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -32px; }
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+footer strong {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .apex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .viz-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; padding: 48px 20px 40px; }
+  .hero-art-wrap { display: none; }
+  .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-card:nth-child(2) { border-right: none; }
+  .t-card:nth-child(1), .t-card:nth-child(2) { border-bottom: 1px solid var(--border); }
   .hub-grid { grid-template-columns: 1fr; }
+  .topnav a { display: none; }
 }
-@media (max-width: 640px) {
+
+@media (max-width: 580px) {
+  .container { padding: 28px 16px 56px; gap: 40px; }
+  .topbar-inner { padding: 0 16px; }
+  .spotlight-grid, .apex-grid { grid-template-columns: 1fr; }
   .telemetry-grid { grid-template-columns: 1fr; }
-  .apex-grid { grid-template-columns: 1fr; }
-  .ext-links { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* === OURANOS DEEP-SPACE OBSERVATORY THEME (TERRA-INSPIRED POLISH) === */
-:root {
-  --bg: #04070f;
-  --surface: rgba(11, 18, 34, 0.86);
-  --surface-soft: rgba(19, 30, 54, 0.78);
-  --obsidian: #03060d;
-  --obsidian-card: #0a1222;
-  --ink: #f1f5f9;
-  --ink-muted: #94a3b8;
-  --ink-subtle: #64748b;
-  --border: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.28);
-  --teal: #2dd4bf;
-  --teal-soft: rgba(45, 212, 191, 0.16);
-  --teal-bg: rgba(45, 212, 191, 0.08);
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.16);
-  --amber-bg: rgba(251, 191, 36, 0.08);
-  --violet: #a78bfa;
-  --violet-soft: rgba(167, 139, 250, 0.16);
-  --violet-bg: rgba(167, 139, 250, 0.08);
-  --rose: #fb7185;
-  --rose-soft: rgba(251, 113, 133, 0.16);
-  --rose-bg: rgba(251, 113, 133, 0.08);
-  --shadow-sm: 0 2px 10px rgba(0,0,0,0.28);
-  --shadow-md: 0 12px 32px -10px rgba(0,0,0,0.58), 0 0 0 1px rgba(148,163,184,0.06);
-  --shadow-lg: 0 24px 64px -16px rgba(0,0,0,0.78);
-}
-body {
-  background:
-    radial-gradient(ellipse 70% 45% at 15% 18%, rgba(14, 165, 233, 0.11), transparent 60%),
-    radial-gradient(ellipse 65% 40% at 88% 32%, rgba(139, 92, 246, 0.10), transparent 60%),
-    radial-gradient(ellipse 55% 35% at 50% 90%, rgba(45, 212, 191, 0.07), transparent 65%),
-    #04070f;
-  background-attachment: fixed;
-  color: var(--ink);
-}
-@keyframes livePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
-  50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0); }
-}
-.pill-live::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #38bdf8;
-  display: inline-block;
-  animation: livePulse 2.4s ease-in-out infinite;
-}
-.topbar {
-  background: rgba(4, 7, 15, 0.88);
-  backdrop-filter: blur(14px);
-}
-.hero {
-  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-  box-shadow: inset 0 -40px 80px -30px rgba(4, 7, 15, 0.9);
-}
-.t-card {
-  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(7, 12, 24, 0.94));
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-.t-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 18px 40px -12px rgba(14, 165, 233, 0.22);
-}
-.t-val {
-  font-family: var(--mono);
-  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.t-accent-teal { border-top: 3px solid #2dd4bf; }
-.t-accent-violet { border-top: 3px solid #a78bfa; }
-.t-accent-amber { border-top: 3px solid #fbbf24; }
-.t-accent-slate { border-top: 3px solid #38bdf8; }
-
-.spotlight-band {
-  background: linear-gradient(135deg, rgba(12, 22, 42, 0.94) 0%, rgba(16, 14, 38, 0.92) 100%);
-  border: 1px solid rgba(250, 204, 21, 0.28);
-  border-radius: 16px;
-  padding: 20px 22px;
-  box-shadow: 0 16px 40px -16px rgba(234, 179, 8, 0.16);
-}
-.spotlight-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.spotlight-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.spot-card {
-  background: rgba(6, 11, 22, 0.82);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 12px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  transition: transform .16s ease, border-color .16s ease;
-}
-.spot-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(250, 204, 21, 0.45);
-}
-.spot-tag {
-  display: inline-flex;
-  align-self: flex-start;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.spot-tag-gold { background: rgba(250, 204, 21, 0.14); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); }
-.spot-tag-cyan { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
-.spot-tag-violet { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
-.spot-title { font-weight: 800; font-size: 0.92rem; color: #f8fafc; font-family: var(--mono); }
-.spot-meta { font-size: 0.78rem; color: #94a3b8; line-height: 1.45; }
-.spot-foot { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 0.7rem; color: #38bdf8; }
-
-.apex-card {
-  background: linear-gradient(180deg, rgba(14, 22, 40, 0.92), rgba(8, 13, 25, 0.96));
-  border-color: rgba(148, 163, 184, 0.18);
-  backdrop-filter: blur(10px);
-}
-.apex-card:hover {
-  border-color: rgba(45, 212, 191, 0.55);
-  box-shadow: 0 20px 44px -14px rgba(45, 212, 191, 0.18);
-}
-.viz-card, .table-shell, .hub-shell {
-  background: rgba(9, 15, 28, 0.88);
-  border-color: rgba(148, 163, 184, 0.16);
-  backdrop-filter: blur(12px);
-}
-.viz-point {
-  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.45));
-  transition: r .12s ease, opacity .12s ease;
-}
-.viz-point:hover {
-  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
-}
-.toolbar, .hub-tabs {
-  background: rgba(15, 23, 42, 0.65);
-  border-color: rgba(148, 163, 184, 0.14);
-}
-.search-box input {
-  background: rgba(4, 7, 15, 0.82);
-  border-color: rgba(148, 163, 184, 0.24);
-  color: #f8fafc;
-}
-.search-box input:focus {
-  outline: none;
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-}
-.chip {
-  background: rgba(15, 23, 42, 0.85);
-  border-color: rgba(148, 163, 184, 0.22);
-  color: #cbd5e1;
-}
-.chip:hover { border-color: rgba(56, 189, 248, 0.5); color: #f8fafc; }
-.chip.active {
-  background: linear-gradient(135deg, rgba(13, 148, 136, 0.9), rgba(2, 132, 199, 0.9));
-  border-color: rgba(56, 189, 248, 0.65);
-  color: #ffffff;
-  box-shadow: 0 0 16px -4px rgba(56, 189, 248, 0.6);
-}
-thead th {
-  background: rgba(7, 12, 24, 0.96);
-  color: #94a3b8;
-  border-bottom-color: rgba(148, 163, 184, 0.2);
-}
-tbody tr { border-bottom-color: rgba(148, 163, 184, 0.08); }
-tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
-.drawer {
-  background: #070d1b;
-  color: #f1f5f9;
-  border-left: 1px solid rgba(56, 189, 248, 0.22);
-}
-.drawer-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.drawer-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  background: rgba(56, 189, 248, 0.12);
-  color: #7dd3fc;
-  transition: background .14s ease, border-color .14s ease;
-}
-.drawer-action-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.65); }
-.drawer-action-x {
-  border-color: rgba(250, 204, 21, 0.38);
-  background: rgba(250, 204, 21, 0.12);
-  color: #fde047;
-}
-.drawer-action-x:hover { background: rgba(250, 204, 21, 0.22); }
-.hub-tab { color: #94a3b8; }
-.hub-tab.active { color: #38bdf8; border-bottom-color: #38bdf8; }
-.btn-sm {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  color: #e2e8f0;
-}
-.btn-sm:hover { border-color: #38bdf8; color: #ffffff; }
-@media (max-width: 980px) {
-  .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .spotlight-grid { grid-template-columns: 1fr; }
+  .t-card { border-right: none !important; border-bottom: 1px solid var(--border); }
+  .t-card:last-child { border-bottom: none; }
+  .diag-grid, .tele-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -1228,7 +1493,7 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
   <div class="hero-inner">
     <div>
       <div class="hero-badge" id="heroBadge">OURANOS v8.0 · Gaia DR4 Epoch · v4.0 · 51 Batches</div>
-      <h1>Hunting <span>Hidden Compact Remnants</span> Across the Gaia DR3 Sky</h1>
+      <h1>Hunting <span>Hidden Compact Remnants</span> Across the Gaia DR4 Sky</h1>
       <p class="hero-lead">
         An open, referee-grade <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census isolating <strong>301 unpublished dark-companion discoveries</strong> (283 orbit-solved; 94.0%) — unseen neutron stars, lower mass-gap black holes, and triple-immune double-compact white dwarfs — cross-audited against <code class="mono">gaiadr4.nss_two_body_orbit</code>, <code class="mono">gaiadr4.nss_masses</code>, and <code class="mono">gaiadr4.bh_two_body_orbit</code> (0 collisions).
       </p>
@@ -1239,7 +1504,7 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
         <a href="https://docs.google.com/spreadsheets/d/1s8UIZTEu4Jg82KFmqdhAdHx-UKA6aaNFycYrBpU6SMQ/edit?usp=drivesdk&amp;ouid=112878400479637602625" target="_blank" rel="noopener" class="btn btn-gold">v5.2 Archive Sheet</a>
       </div>
       <div class="hero-downloads">
-        <span>Machine-Readable API &amp; Exports:</span>
+        <span>Machine-Readable Exports:</span>
         <a href="data/ouranos_catalog.json" download>ouranos_catalog.json</a>
         <a href="data/ouranos_stats.json" download>ouranos_stats.json</a>
         <a href="ouranos_v8_0_ranked_index.csv" download>ouranos_v8_0_ranked_index.csv</a>
@@ -1250,46 +1515,33 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
       <svg class="hero-art" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="bhCore" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#020617"/>
-            <stop offset="52%" stop-color="#020617"/>
-            <stop offset="68%" stop-color="#eab308" stop-opacity="0.9"/>
-            <stop offset="78%" stop-color="#38bdf8" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#070b14" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#05070a"/>
+            <stop offset="56%" stop-color="#05070a"/>
+            <stop offset="70%" stop-color="#c9a24b" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#080a0d" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="orbitGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fde047" stop-opacity="0.95"/>
-            <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
-          </linearGradient>
           <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="40%" stop-color="#fef08a"/>
-            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#edf0f4"/>
+            <stop offset="42%" stop-color="#d9bc75" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#c9a24b" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <!-- Outer astrometric reference rings -->
-        <circle cx="200" cy="200" r="172" fill="none" stroke="rgba(148,163,184,.16)" stroke-width="1" stroke-dasharray="3 6"/>
-        <circle cx="200" cy="200" r="136" fill="none" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
-        <!-- Einstein Lensing Halo -->
-        <circle class="einstein-pulse" cx="200" cy="200" r="88" fill="url(#bhCore)"/>
+        <circle cx="200" cy="200" r="174" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="2 6"/>
+        <circle cx="200" cy="200" r="138" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <circle class="einstein-pulse" cx="200" cy="200" r="82" fill="url(#bhCore)"/>
         <g class="einstein-spin">
-          <circle cx="200" cy="200" r="64" fill="none" stroke="url(#orbitGold)" stroke-width="2.2" stroke-dasharray="140 36 85 24"/>
-          <circle cx="200" cy="200" r="71" fill="none" stroke="rgba(56,189,248,.48)" stroke-width="1.2" stroke-dasharray="60 40"/>
+          <circle cx="200" cy="200" r="62" fill="none" stroke="rgba(201,162,75,0.52)" stroke-width="1.2" stroke-dasharray="120 42 74 28"/>
+          <circle cx="200" cy="200" r="69" fill="none" stroke="rgba(123,161,199,0.28)" stroke-width="0.9" stroke-dasharray="52 38"/>
         </g>
-        <!-- Golden Keplerian Binary Orbit -->
         <g transform="rotate(-24 200 200)">
-          <ellipse cx="200" cy="200" rx="154" ry="66" fill="none" stroke="url(#orbitGold)" stroke-width="2"/>
-          <ellipse cx="200" cy="200" rx="54" ry="23" fill="none" stroke="rgba(125,211,252,.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
-          <!-- Barycenter -->
-          <path d="M195 200 H205 M200 195 V205" stroke="#94a3b8" stroke-width="1.4"/>
-          <!-- Luminous Primary Star -->
-          <circle cx="348" cy="184" r="18" fill="url(#starGlow)"/>
-          <circle cx="348" cy="184" r="5.5" fill="#ffffff"/>
-          <!-- Unseen Compact Companion -->
-          <circle cx="147" cy="206" r="11" fill="#020617" stroke="#fde047" stroke-width="2"/>
+          <ellipse cx="200" cy="200" rx="152" ry="64" fill="none" stroke="rgba(201,162,75,0.68)" stroke-width="1.25"/>
+          <ellipse cx="200" cy="200" rx="54" ry="22.7" fill="none" stroke="rgba(123,161,199,0.42)" stroke-width="0.95" stroke-dasharray="3 4"/>
+          <path d="M195 200 H205 M200 195 V205" stroke="rgba(237,240,244,0.45)" stroke-width="1"/>
+          <circle cx="346" cy="184" r="15" fill="url(#starGlow)"/>
+          <circle cx="346" cy="184" r="4.2" fill="#edf0f4"/>
+          <circle cx="147" cy="206" r="8.5" fill="#05070a" stroke="#c9a24b" stroke-width="1.5"/>
         </g>
-        <!-- Telemetry Labels -->
-        <text x="200" y="384" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="1.6">3D LAMBDA_DARK · KEPLERIAN ASTROMETRY</text>
+        <text x="200" y="384" text-anchor="middle" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.6">3D LAMBDA_DARK · GAIA DR4 ASTROMETRY</text>
       </svg>
     </div>
   </div>
@@ -1320,15 +1572,14 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
     </div>
   </section>
 
-  <!-- Featured Apex Discovery Gallery -->
   <!-- Priority Freeze & Active Hunt Spotlight (Staging-Only — does not alter 301 active count) -->
   <section class="spotlight-band" aria-label="Staging and priority freeze spotlight">
     <div class="spotlight-head">
       <div>
-        <div class="section-kicker" style="color:#fde047;">Batches 53–57 · Staging Only · 0 Promoted to Active v8.0</div>
-        <h2 class="section-title" style="font-size:1.18rem;">Priority Freeze &amp; Active Hunt Spotlight</h2>
+        <div class="section-kicker">Batches 53–57 · Staging Only · 0 Promoted to Active v8.0</div>
+        <h2 class="section-title" style="font-size:1.55rem;">Priority Freeze &amp; Active Hunt Spotlight</h2>
       </div>
-      <a class="btn-sm" style="padding:5px 10px;border-radius:8px;font-family:var(--mono);font-size:0.72rem;" href="researcher_brief_ch_j14_20261216.md">Researcher Brief ↗</a>
+      <a class="btn-sm" href="researcher_brief_ch_j14_20261216.md">Researcher Brief ↗</a>
     </div>
     <div class="spotlight-grid">
       <div class="spot-card">
@@ -1358,6 +1609,7 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
     </div>
   </section>
 
+  <!-- Featured Apex Discovery Gallery -->
   <section id="apex-gallery">
     <div class="section-head">
       <div>
@@ -1385,10 +1637,10 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
             <p class="viz-sub">All 307 audited Gaia DR4 systems in Galactic coordinates (l, b)</p>
           </div>
           <div class="viz-legend">
-            <span><i class="leg-dot" style="background:#7c3aed"></i>Exotic WD (7)</span>
-            <span><i class="leg-dot" style="background:#0f766e"></i>Class A (108)</span>
-            <span><i class="leg-dot" style="background:#d97706"></i>Class B (186)</span>
-            <span><i class="leg-dot" style="background:#e11d48"></i>Self-Kill (6)</span>
+            <span><i class="leg-dot" style="background:#d6b462"></i>Exotic WD (7)</span>
+            <span><i class="leg-dot" style="background:#7ba1c7"></i>Class A (108)</span>
+            <span><i class="leg-dot" style="background:#9aa5b4"></i>Class B (186)</span>
+            <span><i class="leg-dot" style="background:#c26a6f"></i>Self-Kill (6)</span>
           </div>
         </div>
         <div class="viz-svg-wrap" id="skyMapWrap"></div>
@@ -1401,8 +1653,8 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
             <p class="viz-sub">283 orbit-solved active systems with Neutron Star &amp; Lower Mass Gap bands</p>
           </div>
           <div class="viz-legend">
-            <span><i class="leg-dot" style="background:rgba(14,165,233,.35);border:1px solid #0284c7"></i>NS (1.4–2.2 M<sub>&odot;</sub>)</span>
-            <span><i class="leg-dot" style="background:rgba(245,158,11,.35);border:1px solid #d97706"></i>Mass Gap (2.2–5.0 M<sub>&odot;</sub>)</span>
+            <span><i class="leg-dot" style="background:rgba(123,161,199,.38);border:1px solid #7ba1c7"></i>NS (1.4–2.2 M<sub>&odot;</sub>)</span>
+            <span><i class="leg-dot" style="background:rgba(201,162,75,.38);border:1px solid #c9a24b"></i>Mass Gap (2.2–5.0 M<sub>&odot;</sub>)</span>
           </div>
         </div>
         <div class="viz-svg-wrap" id="massPlaneWrap"></div>
@@ -1422,7 +1674,7 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
       <div class="catalog-toolbar">
         <div class="toolbar-top">
           <div class="search-box">
-            <input id="searchInput" type="search" placeholder="Search Gaia DR4/DR3 ID, alias (HD 27092, HD 13410, TYC...), DR4 status, or verdict..." aria-label="Search catalog" />
+            <input id="searchInput" type="search" placeholder="Search Gaia DR4 ID, alias (HD 27092, HD 13410, TYC...), DR4 status, or verdict..." aria-label="Search catalog" />
           </div>
           <div class="toolbar-actions">
             <span id="resultCount">Showing 307 of 307</span>
@@ -1481,15 +1733,15 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
         <div class="hub-grid">
           <div class="hub-box">
             <h4>3D Photocenter Darkness (&Lambda;<sub>dark</sub>) &amp; NSS Orbits</h4>
-            <p>For orbit-solved Gaia DR3 <code class="mono">nss_two_body_orbit</code> binaries, OURANOS compares the astrometric photocenter semi-major axis against the dynamical spectroscopic orbit. A luminous equal-mass companion pulls the photocenter toward the barycenter (&Lambda;<sub>dark</sub> &ll; 1), whereas a genuinely dark compact remnant yields &Lambda;<sub>dark</sub> &approx; 1.0 (e.g., Gaia BH2 ranked #1 all-sky).</p>
+            <p>For orbit-solved Gaia DR4 <code class="mono">nss_two_body_orbit</code> binaries (including legacy Batches 1–30 originally seeded in DR3 and re-audited in DR4), OURANOS compares the astrometric photocenter semi-major axis against the dynamical spectroscopic orbit. A luminous equal-mass companion pulls the photocenter toward the barycenter (&Lambda;<sub>dark</sub> &ll; 1), whereas a genuinely dark compact remnant yields &Lambda;<sub>dark</sub> &approx; 1.0 (e.g., Gaia BH2 ranked #1 all-sky).</p>
           </div>
           <div class="hub-box">
             <h4>Dual-Channel RUWE + RVS &amp; K<sub>dyn</sub> Physics</h4>
-            <p>For stars outside DR3 NSS (<code class="mono">non_single_star=0</code>), Batches 17–30 combine astrometric wobble (<code class="mono">RUWE &ge; 2.5</code>, excess noise) with independent Gaia RVS radial-velocity variability (<code class="mono">rv_chisq_pvalue &lt; 10<sup>-7</sup></code>), single-MS photometric flatness (<code class="mono">&sigma;<sub>G</sub></code>), zero 5&Prime; neighbors, and live STScI MAST GALEX UV darkness.</p>
+            <p>For stars outside the legacy DR3 NSS release (<code class="mono">non_single_star=0</code>), Batches 17–30 combined astrometric wobble (<code class="mono">RUWE &ge; 2.5</code>, excess noise) with independent Gaia RVS radial-velocity variability (<code class="mono">rv_chisq_pvalue &lt; 10<sup>-7</sup></code>), single-MS photometric flatness (<code class="mono">&sigma;<sub>G</sub></code>), zero 5&Prime; neighbors, and live STScI MAST GALEX UV darkness. Remaining unsolved targets are prioritized for DR4 epoch astrometry.</p>
           </div>
           <div class="hub-box">
             <h4>Evidence-First Heuristic Score (&le; 74.0 Unsolved Cap)</h4>
-            <p>The 0–100 Heuristic Score (explicitly non-Bayesian) prioritizes solved orbital mass functions and 3D darkness (up to <code class="mono">96.0</code>). All 18 unsolved DR4 leads are hard-capped at <code class="mono">&le; 74.0</code> (actual max <code class="mono">69.0</code>) so they never outrank orbit-solved triple-immune WDs or 3D-dark mass-gap systems before Gaia DR4.</p>
+            <p>The 0–100 Heuristic Score (explicitly non-Bayesian) prioritizes solved orbital mass functions and 3D darkness (up to <code class="mono">96.0</code>). All 18 unsolved DR4 leads are hard-capped at <code class="mono">&le; 74.0</code> (actual max <code class="mono">69.0</code>) so they never outrank orbit-solved triple-immune WDs or 3D-dark mass-gap systems.</p>
           </div>
           <div class="hub-box">
             <h4>Triple-Immunity &amp; Spectroscopic Falsification</h4>
@@ -1507,7 +1759,7 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
             <h4>All-Sky Benchmark &amp; Blind Recoveries (98 Published Systems)</h4>
             <ul>
               <li><strong>Gaia BH2:</strong> Blindly ranked <strong>#1 all-sky</strong> by the OURANOS 3D &Lambda;<sub>dark</sub> photocenter darkness engine.</li>
-              <li><strong>Gaia NS1:</strong> Independently recovered through standard NSS orbital mass-function &amp; kinematic vetting.</li>
+              <li><strong>Gaia NS1:</strong> Independently recovered through standard NSS orbital mass-function &amp; kinematic vetting (and again in Batch 57).</li>
               <li><strong>82.8 pc WD+NS Twin (<code class="mono">2909342818326298112</code>):</strong> Blindly recovered alongside the sole all-sky <code class="mono">sdB+NS</code> binary (<code class="mono">3649963989549165440</code>).</li>
               <li><strong>K + Massive WD (<code class="mono">4014708864481651840</code>):</strong> Recovered via single-MS kinematic screening.</li>
             </ul>
@@ -1551,8 +1803,8 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
             <h4>Engine v4.0 Gaia DR4 Capabilities (<code class="mono">engine/ouranos_engine.py</code>)</h4>
             <ul>
               <li><strong>ESA &harr; IRSA TAP Failover:</strong> <code class="mono">query_gaia_tap_with_failover()</code> automatically routes between ESA Gaia Archive and NASA/IPAC IRSA TAP with deterministic ADQL dialect translation.</li>
-              <li><strong>J2016 &rarr; J2000 PM Propagation:</strong> <code class="mono">propagate_j2016_to_j2000()</code> shifts high-proper-motion Gaia DR3 stars back 16 years before querying 2MASS, TIC, AllWISE, and GALEX.</li>
-              <li><strong>8-Channel Discovery Registry:</strong> Structured <code class="mono">DISCOVERY_CHANNELS</code> covering <code class="mono">j1_dr4_wd</code>, <code class="mono">j2_single_ms</code>, <code class="mono">j5_halo_kick</code>, <code class="mono">j7_bh3_giant</code>, <code class="mono">j8_kdyn_dual_ms</code>, <code class="mono">j9_kdyn_giant</code>, <code class="mono">j12_kdyn_subgiant</code>, and <code class="mono">j13_lambda_dark_3d</code>.</li>
+              <li><strong>J2016 &rarr; J2000 PM Propagation:</strong> <code class="mono">propagate_j2016_to_j2000()</code> shifts high-proper-motion Gaia DR4/DR3 stars back 16 years from the J2016 reference epoch before querying 2MASS, TIC, AllWISE, and GALEX.</li>
+              <li><strong>9-Channel Discovery Registry:</strong> Structured <code class="mono">DISCOVERY_CHANNELS</code> covering <code class="mono">j1_dr4_wd</code>, <code class="mono">j2_single_ms</code>, <code class="mono">j5_halo_kick</code>, <code class="mono">j7_bh3_giant</code>, <code class="mono">j8_kdyn_dual_ms</code>, <code class="mono">j9_kdyn_giant</code>, <code class="mono">j12_kdyn_subgiant</code>, <code class="mono">j13_lambda_dark_3d</code>, and <code class="mono">j14_dr4_exoplanet</code>.</li>
             </ul>
           </div>
           <div class="hub-box">
@@ -1574,9 +1826,9 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
 <aside class="drawer" id="forensicsDrawer" aria-hidden="true" aria-label="Candidate forensics drawer">
   <div class="drawer-header">
     <div>
-      <div style="font-family:var(--mono);font-size:0.72rem;color:#7dd3fc;margin-bottom:3px;" id="drawerKicker">GAIA DR4 EPOCH FORENSICS</div>
-      <div style="font-size:1.15rem;font-weight:800;line-height:1.2;" id="drawerTitle">—</div>
-      <div style="font-family:var(--mono);font-size:0.76rem;color:#94a3b8;margin-top:4px;" id="drawerSubtitle">—</div>
+      <div style="font-family:var(--mono);font-size:0.68rem;letter-spacing:0.06em;color:var(--accent-soft);margin-bottom:4px;" id="drawerKicker">GAIA DR4 EPOCH FORENSICS</div>
+      <div style="font-size:1.15rem;font-weight:600;line-height:1.25;color:var(--ink);" id="drawerTitle">—</div>
+      <div style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);margin-top:4px;" id="drawerSubtitle">—</div>
     </div>
     <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close drawer">&times;</button>
   </div>
@@ -1587,8 +1839,8 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
 
 <footer>
   <div class="footer-inner">
-    <div><strong>OURANOS v7.4 Gaia DR4 Portal &amp; Engine v4.0</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
-    <div style="font-family:var(--mono);">Catalog v7.4 (Gaia DR4) · 241 Active + 6 Preserved Self-Kills · 86 Blind Recoveries · Dec 2026</div>
+    <div><strong>OURANOS v8.0 Gaia DR4 Portal &amp; Engine v4.0</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
+    <div style="font-family:var(--mono);">Catalog v8.0 (Gaia DR4) · 301 Active + 6 Preserved Self-Kills · 98 Blind Recoveries · Dec 2026</div>
   </div>
 </footer>
 
@@ -1613,10 +1865,10 @@ const SURVEYS = [
 ];
 
 const BUCKET_COLORS = {
-  "Exotic WD": "#7c3aed",
-  "Class A": "#0f766e",
-  "Class B": "#d97706",
-  "Self-Kill": "#e11d48"
+  "Exotic WD": "#d6b462",
+  "Class A": "#7ba1c7",
+  "Class B": "#9aa5b4",
+  "Self-Kill": "#c26a6f"
 };
 
 let CATALOG_DATA = PRIORITY_DATA;
@@ -1657,11 +1909,11 @@ function bucketBadgeClass(bucket) {
 }
 
 function scoreColor(score) {
-  if (score >= 82) return "#0f766e";
-  if (score >= 74.5) return "#0284c7";
-  if (score >= 60) return "#d97706";
-  if (score > 0) return "#64748b";
-  return "#e11d48";
+  if (score >= 82) return "#d6b462";
+  if (score >= 74.5) return "#7ba1c7";
+  if (score >= 60) return "#9aa5b4";
+  if (score > 0) return "#667080";
+  return "#c26a6f";
 }
 
 function parseMetricFromViz(viz, regex) {
@@ -1673,18 +1925,17 @@ function parseMetricFromViz(viz, regex) {
 function reticleSvgMarkup(width = 420, height = 280) {
   const cx = width / 2;
   const cy = height / 2;
-  // fov = 0.05 deg = 180 arcsec across width -> 5 arcsec radius = (5/180)*width = 11.7 px
   const r5 = (5 / 180) * width;
   return '<svg class="cutout-reticle" viewBox="0 0 ' + width + ' ' + height + '" xmlns="http://www.w3.org/2000/svg">'
-    + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r5.toFixed(1) + '" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3 2"/>'
-    + '<line x1="' + (cx - r5 - 12).toFixed(1) + '" y1="' + cy + '" x2="' + (cx - r5 - 3).toFixed(1) + '" y2="' + cy + '" stroke="#fde047" stroke-width="1.3"/>'
-    + '<line x1="' + (cx + r5 + 3).toFixed(1) + '" y1="' + cy + '" x2="' + (cx + r5 + 12).toFixed(1) + '" y2="' + cy + '" stroke="#fde047" stroke-width="1.3"/>'
-    + '<line x1="' + cx + '" y1="' + (cy - r5 - 12).toFixed(1) + '" x2="' + cx + '" y2="' + (cy - r5 - 3).toFixed(1) + '" stroke="#fde047" stroke-width="1.3"/>'
-    + '<line x1="' + cx + '" y1="' + (cy + r5 + 3).toFixed(1) + '" x2="' + cx + '" y2="' + (cy + r5 + 12).toFixed(1) + '" stroke="#fde047" stroke-width="1.3"/>'
+    + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r5.toFixed(1) + '" fill="none" stroke="rgba(217,188,117,0.85)" stroke-width="1.2" stroke-dasharray="3 2"/>'
+    + '<line x1="' + (cx - r5 - 11).toFixed(1) + '" y1="' + cy + '" x2="' + (cx - r5 - 3).toFixed(1) + '" y2="' + cy + '" stroke="rgba(237,240,244,0.75)" stroke-width="1.0"/>'
+    + '<line x1="' + (cx + r5 + 3).toFixed(1) + '" y1="' + cy + '" x2="' + (cx + r5 + 11).toFixed(1) + '" y2="' + cy + '" stroke="rgba(237,240,244,0.75)" stroke-width="1.0"/>'
+    + '<line x1="' + cx + '" y1="' + (cy - r5 - 11).toFixed(1) + '" x2="' + cx + '" y2="' + (cy - r5 - 3).toFixed(1) + '" stroke="rgba(237,240,244,0.75)" stroke-width="1.0"/>'
+    + '<line x1="' + cx + '" y1="' + (cy + r5 + 3).toFixed(1) + '" x2="' + cx + '" y2="' + (cy + r5 + 11).toFixed(1) + '" stroke="rgba(237,240,244,0.75)" stroke-width="1.0"/>'
     + '</svg>';
 }
 
-/* Animated Hero Starfield */
+/* Subtle Hero Starfield */
 function initHeroStarfield() {
   const canvas = document.getElementById("heroStarfield");
   if (!canvas) return;
@@ -1693,22 +1944,22 @@ function initHeroStarfield() {
   function resize() {
     w = canvas.width = canvas.offsetWidth || 1200;
     h = canvas.height = canvas.offsetHeight || 420;
-    stars = Array.from({ length: 95 }, () => ({
+    stars = Array.from({ length: 75 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: Math.random() * 1.45 + 0.35,
-      a: Math.random() * 0.65 + 0.2,
-      da: (Math.random() - 0.5) * 0.012
+      r: Math.random() * 1.15 + 0.3,
+      a: Math.random() * 0.42 + 0.12,
+      da: (Math.random() - 0.5) * 0.006
     }));
   }
   function draw() {
     ctx.clearRect(0, 0, w, h);
     for (const s of stars) {
       s.a += s.da;
-      if (s.a > 0.9 || s.a < 0.15) s.da *= -1;
+      if (s.a > 0.55 || s.a < 0.08) s.da *= -1;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(226,232,240," + s.a.toFixed(2) + ")";
+      ctx.fillStyle = "rgba(237,240,244," + s.a.toFixed(2) + ")";
       ctx.fill();
     }
     requestAnimationFrame(draw);
@@ -1759,7 +2010,7 @@ function renderApexGallery() {
     const r = byId.get(spec.id);
     if (!r) return "";
     const url = hipsUrl(r.ra_deg, r.dec_deg, "CDS/P/DSS2/color", 420, 280, 0.05);
-    const title = r.alias || ("Gaia DR3 " + r.source_id.slice(-7));
+    const title = r.alias || ("Gaia DR4 " + r.source_id.slice(-7));
     const m1Label = r.orbit_solved ? "Period" : "RVS Δv";
     const m1Val = r.orbit_solved ? fmtNum(r.period_d, 1, " d") : fmtNum(r.rvs_dv_obs_kms, 1, " km/s");
     const m2Label = r.orbit_solved ? "M2 (Evol)" : "Distance";
@@ -1782,7 +2033,7 @@ function renderApexGallery() {
       + '<span class="apex-name">' + escHtml(title) + '</span>'
       + '<span class="badge ' + bucketBadgeClass(r.class_bucket) + '">' + escHtml(r.class_bucket) + '</span>'
       + '</div>'
-      + '<div class="apex-id">Gaia DR3 ' + escHtml(r.source_id) + '</div>'
+      + '<div class="apex-id">Gaia DR4 ' + escHtml(r.source_id) + '</div>'
       + '<div class="apex-tag">' + escHtml(spec.note) + '</div>'
       + '<div class="apex-metrics">'
       + '<div class="am-item"><div class="am-k">' + m1Label + '</div><div class="am-v">' + m1Val + '</div></div>'
@@ -1814,7 +2065,6 @@ function icrsToGalactic(raDeg, decDeg) {
   const x = Math.cos(dec) * Math.cos(ra);
   const y = Math.cos(dec) * Math.sin(ra);
   const z = Math.sin(dec);
-  // Hipparcos / IAU 1958 J2000 equatorial-to-galactic rotation matrix
   const gx = -0.0548755604 * x - 0.8734370902 * y - 0.4838350155 * z;
   const gy =  0.4941094279 * x - 0.4448296300 * y + 0.7469822445 * z;
   const gz = -0.8676661490 * x - 0.1980763734 * y + 0.4559837762 * z;
@@ -1827,7 +2077,6 @@ function icrsToGalactic(raDeg, decDeg) {
 /* Mollweide Projection (l in [-180, 180], b in [-90, 90]) */
 function mollweide(lDeg, bDeg, cx, cy, rx, ry) {
   let lon = lDeg > 180 ? lDeg - 360 : lDeg;
-  // Standard astronomical convention: Galactic longitude increases to the left
   const lam = -(lon * Math.PI) / 180;
   const phi = (bDeg * Math.PI) / 180;
   let theta = phi;
@@ -1852,7 +2101,7 @@ function bindTooltips(svgEl) {
       const name = r.alias ? (r.alias + " · ") : "";
       const orb = r.orbit_solved
         ? ("P=" + fmtNum(r.period_d, 1, "d") + " · M2=" + fmtNum(r.m2_evol_msun, 2, " M☉"))
-        : ("Unsolved DR3 · Δv=" + fmtNum(r.rvs_dv_obs_kms, 1, " km/s"));
+        : ("Unsolved DR4 · Δv=" + fmtNum(r.rvs_dv_obs_kms, 1, " km/s"));
       tip.innerHTML = '<strong>' + escHtml(name + r.source_id) + '</strong><br/>'
         + escHtml(r.class_bucket) + ' · Score ' + fmtNum(r.ouranos_heuristic_score, 1) + '<br/>'
         + escHtml(orb) + ' · d=' + fmtNum(r.dist_nss_pc, 0, " pc");
@@ -1870,7 +2119,7 @@ function bindTooltips(svgEl) {
 
 function positionTooltip(e) {
   const tip = document.getElementById("chartTooltip");
-  const x = Math.min(window.innerWidth - 285, e.clientX + 14);
+  const x = Math.min(window.innerWidth - 295, e.clientX + 14);
   const y = Math.max(12, e.clientY - 12);
   tip.style.left = x + "px";
   tip.style.top = y + "px";
@@ -1880,7 +2129,6 @@ function positionTooltip(e) {
 function renderSkyMap() {
   const W = 580, H = 300, cx = 290, cy = 152, rx = 264, ry = 132;
   let paths = "";
-  // Graticule latitudes
   for (const b of [-60, -30, 0, 30, 60]) {
     const pts = [];
     for (let lon = -180; lon <= 180; lon += 10) {
@@ -1888,35 +2136,34 @@ function renderSkyMap() {
       pts.push(p.x.toFixed(1) + "," + p.y.toFixed(1));
     }
     const isPlane = b === 0;
-    paths += '<polyline fill="none" stroke="' + (isPlane ? "rgba(56,189,248,0.45)" : "rgba(148,163,184,0.16)") + '" stroke-width="' + (isPlane ? "1.3" : "0.75") + '"'
+    paths += '<polyline fill="none" stroke="' + (isPlane ? "rgba(201,162,75,0.38)" : "rgba(255,255,255,0.08)") + '" stroke-width="' + (isPlane ? "1.0" : "0.7") + '"'
       + (isPlane ? ' stroke-dasharray="4 3"' : '') + ' points="' + pts.join(" ") + '"/>';
   }
-  // Graticule longitudes
   for (const lon of [-120, -60, 0, 60, 120]) {
     const pts = [];
     for (let b = -88; b <= 88; b += 8) {
       const p = mollweide(lon < 0 ? lon + 360 : lon, b, cx, cy, rx, ry);
       pts.push(p.x.toFixed(1) + "," + p.y.toFixed(1));
     }
-    paths += '<polyline fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.75" points="' + pts.join(" ") + '"/>';
+    paths += '<polyline fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.7" points="' + pts.join(" ") + '"/>';
   }
 
   const circles = CATALOG_DATA.map(r => {
     if (r.ra_deg == null || r.dec_deg == null) return "";
     const g = icrsToGalactic(r.ra_deg, r.dec_deg);
     const p = mollweide(g.l, g.b, cx, cy, rx, ry);
-    const col = BUCKET_COLORS[r.class_bucket] || "#0f766e";
-    const rad = r.class_bucket === "Exotic WD" ? 5.2 : (r.class_bucket === "Self-Kill" ? 5.0 : 4.2);
-    return '<circle class="viz-point" data-id="' + escHtml(r.source_id) + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rad + '" fill="' + col + '" fill-opacity="0.86" stroke="#04070f" stroke-width="0.9"/>';
+    const col = BUCKET_COLORS[r.class_bucket] || "#7ba1c7";
+    const rad = r.class_bucket === "Exotic WD" ? 4.8 : (r.class_bucket === "Self-Kill" ? 4.6 : 3.8);
+    return '<circle class="viz-point" data-id="' + escHtml(r.source_id) + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rad + '" fill="' + col + '" fill-opacity="0.82" stroke="#080a0d" stroke-width="0.8"/>';
   }).join("");
 
   const wrap = document.getElementById("skyMapWrap");
   wrap.innerHTML = '<svg class="viz-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">'
-    + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#060d1c" stroke="rgba(56,189,248,0.38)" stroke-width="1.5"/>'
+    + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#0a0d12" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>'
     + paths + circles
-    + '<text x="' + cx + '" y="14" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">b = +90° (NGP)</text>'
-    + '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">b = -90° (SGP)</text>'
-    + '<text x="' + (cx + 4) + '" y="' + (cy - 5) + '" fill="#64748b" font-family="ui-monospace, monospace" font-size="9.5">l = 0° (GC)</text>'
+    + '<text x="' + cx + '" y="13" text-anchor="middle" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="9">b = +90° (NGP)</text>'
+    + '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="9">b = −90° (SGP)</text>'
+    + '<text x="' + (cx + 4) + '" y="' + (cy - 5) + '" fill="#98a2b0" font-family="IBM Plex Mono, monospace" font-size="8.5">l = 0° (GC)</text>'
     + '</svg>';
   bindTooltips(wrap.querySelector("svg"));
 }
@@ -1933,40 +2180,39 @@ function renderMassPlane() {
   const xOf = p => m.l + ((Math.log10(Math.max(20, Math.min(2000, p))) - minLogP) / (maxLogP - minLogP)) * pw;
   const yOf = mass => m.t + (1 - (Math.max(minM, Math.min(maxM, mass)) - minM) / (maxM - minM)) * ph;
 
-  // Shaded NS (1.4-2.2) and Lower Mass Gap (2.2-5.0) bands
   const yNsTop = yOf(2.2), yNsBot = yOf(1.4);
   const yGapTop = yOf(5.0), yGapBot = yOf(2.2);
 
   let grid = "";
   for (const pTick of [30, 100, 300, 1000]) {
     const x = xOf(pTick);
-    grid += '<line x1="' + x.toFixed(1) + '" y1="' + m.t + '" x2="' + x.toFixed(1) + '" y2="' + (m.t + ph) + '" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>';
-    grid += '<text x="' + x.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">' + pTick + ' d</text>';
+    grid += '<line x1="' + x.toFixed(1) + '" y1="' + m.t + '" x2="' + x.toFixed(1) + '" y2="' + (m.t + ph) + '" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>';
+    grid += '<text x="' + x.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="9.5">' + pTick + ' d</text>';
   }
   for (const mTick of [1, 2, 3, 4, 5]) {
     const y = yOf(mTick);
-    grid += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (m.l + pw) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>';
-    grid += '<text x="' + (m.l - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">' + mTick + '.0</text>';
+    grid += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (m.l + pw) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>';
+    grid += '<text x="' + (m.l - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="9.5">' + mTick + '.0</text>';
   }
 
   const pts = solved.map(r => {
     const x = xOf(r.period_d), y = yOf(r.m2_evol_msun);
-    const col = BUCKET_COLORS[r.class_bucket] || "#0f766e";
-    const rad = r.class_bucket === "Exotic WD" ? 5.6 : 4.5;
-    return '<circle class="viz-point" data-id="' + escHtml(r.source_id) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad + '" fill="' + col + '" fill-opacity="0.88" stroke="#04070f" stroke-width="1.0"/>';
+    const col = BUCKET_COLORS[r.class_bucket] || "#7ba1c7";
+    const rad = r.class_bucket === "Exotic WD" ? 5.0 : 4.0;
+    return '<circle class="viz-point" data-id="' + escHtml(r.source_id) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad + '" fill="' + col + '" fill-opacity="0.84" stroke="#080a0d" stroke-width="0.85"/>';
   }).join("");
 
   const wrap = document.getElementById("massPlaneWrap");
   wrap.innerHTML = '<svg class="viz-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">'
-    + '<rect x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '" fill="#060d1c" stroke="rgba(56,189,248,0.32)"/>'
-    + '<rect x="' + m.l + '" y="' + yGapTop.toFixed(1) + '" width="' + pw + '" height="' + (yGapBot - yGapTop).toFixed(1) + '" fill="rgba(250,204,21,0.11)"/>'
-    + '<rect x="' + m.l + '" y="' + yNsTop.toFixed(1) + '" width="' + pw + '" height="' + (yNsBot - yNsTop).toFixed(1) + '" fill="rgba(56,189,248,0.13)"/>'
+    + '<rect x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '" fill="#0a0d12" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>'
+    + '<rect x="' + m.l + '" y="' + yGapTop.toFixed(1) + '" width="' + pw + '" height="' + (yGapBot - yGapTop).toFixed(1) + '" fill="rgba(201,162,75,0.07)"/>'
+    + '<rect x="' + m.l + '" y="' + yNsTop.toFixed(1) + '" width="' + pw + '" height="' + (yNsBot - yNsTop).toFixed(1) + '" fill="rgba(123,161,199,0.08)"/>'
     + grid
-    + '<text x="' + (m.l + 8) + '" y="' + (yGapTop + 14).toFixed(1) + '" fill="#fde047" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">LOWER MASS GAP (2.2–5.0 M☉)</text>'
-    + '<text x="' + (m.l + 8) + '" y="' + (yNsTop + 13).toFixed(1) + '" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">NEUTRON STAR BAND (1.4–2.2 M☉)</text>'
+    + '<text x="' + (m.l + 8) + '" y="' + (yGapTop + 14).toFixed(1) + '" fill="rgba(217,188,117,0.8)" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="500" letter-spacing="0.4">LOWER MASS GAP (2.2–5.0 M☉)</text>'
+    + '<text x="' + (m.l + 8) + '" y="' + (yNsTop + 13).toFixed(1) + '" fill="rgba(155,184,212,0.8)" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="500" letter-spacing="0.4">NEUTRON STAR BAND (1.4–2.2 M☉)</text>'
     + pts
-    + '<text x="' + (m.l + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Orbital Period (days, log scale)</text>'
-    + '<text x="15" y="' + (m.t + ph / 2) + '" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" transform="rotate(-90 15 ' + (m.t + ph / 2) + ')">Companion Mass M2 (M☉)</text>'
+    + '<text x="' + (m.l + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle" fill="#98a2b0" font-family="Inter, sans-serif" font-size="10" font-weight="500">Orbital Period (days, log scale)</text>'
+    + '<text x="15" y="' + (m.t + ph / 2) + '" text-anchor="middle" fill="#98a2b0" font-family="Inter, sans-serif" font-size="10" font-weight="500" transform="rotate(-90 15 ' + (m.t + ph / 2) + ')">Companion Mass M2 (M☉)</text>'
     + '</svg>';
   bindTooltips(wrap.querySelector("svg"));
 }
@@ -2009,17 +2255,17 @@ function renderCatalogTable() {
       ? '<div><strong>P=' + fmtNum(r.period_d, 1, " d") + '</strong> · M<sub>2</sub>=' + fmtNum(r.m2_evol_msun, 2, " M☉") + '</div>'
         + '<div class="cell-sub">e=' + fmtNum(r.eccentricity, 2) + (r.rvs_dv_obs_kms ? ' · RVS Δv=' + fmtNum(r.rvs_dv_obs_kms, 1, " km/s") : ' · NSS Orbit') + '</div>'
       : (r.class_bucket === "Self-Kill"
-          ? '<div style="color:var(--rose);font-weight:700;">Self-Kill (0.16&times; RVS)</div><div class="cell-sub">P=' + fmtNum(r.period_d, 1, " d") + ' · Preserved audit control</div>'
+          ? '<div style="color:var(--crimson-soft);font-weight:600;">Self-Kill (Disqualified)</div><div class="cell-sub">P=' + fmtNum(r.period_d, 1, " d") + ' · Preserved audit control</div>'
           : '<div><strong>' + (r.rvs_dv_obs_kms ? 'RVS Δv=' + fmtNum(r.rvs_dv_obs_kms, 1, " km/s") : 'High-RUWE Astrometric') + '</strong></div>'
-            + '<div class="cell-sub">Unsolved DR3' + (r.rv_nb_transits ? ' · ' + r.rv_nb_transits + ' tr' : '') + ' · DR4 priority</div>');
+            + '<div class="cell-sub">Unsolved DR4' + (r.rv_nb_transits ? ' · ' + r.rv_nb_transits + ' tr' : '') + ' · Epoch priority</div>');
     const uvShort = (r.mast_galex_uv || "—").slice(0, 34);
     const sc = r.ouranos_heuristic_score || 0;
     return '<tr data-id="' + escHtml(r.source_id) + '">'
       + '<td><div class="cell-id">' + escHtml(r.source_id) + '</div>' + aliasLine + '<div class="cell-sub">' + escHtml(r.batch) + '</div></td>'
-      + '<td><span class="badge ' + bucketBadgeClass(r.class_bucket) + '">' + escHtml(r.class_bucket) + '</span><div class="cell-sub" style="margin-top:3px;">' + escHtml(r.ouranos_grade.replace(/_/g, " ")) + '</div></td>'
-      + '<td><div class="mono" style="font-weight:700;">' + fmtNum(r.dist_nss_pc, 1, " pc") + '</div><div class="cell-sub">G = ' + fmtNum(r.phot_g_mean_mag, 2) + ' · b = ' + fmtNum(r.gal_b_deg, 1, "°") + '</div></td>'
+      + '<td><span class="badge ' + bucketBadgeClass(r.class_bucket) + '">' + escHtml(r.class_bucket) + '</span><div class="cell-sub" style="margin-top:4px;">' + escHtml(r.ouranos_grade.replace(/_/g, " ")) + '</div></td>'
+      + '<td><div class="mono" style="font-weight:500;">' + fmtNum(r.dist_nss_pc, 1, " pc") + '</div><div class="cell-sub">G = ' + fmtNum(r.phot_g_mean_mag, 2) + ' · b = ' + fmtNum(r.gal_b_deg, 1, "°") + '</div></td>'
       + '<td>' + signalHtml + '</td>'
-      + '<td><div style="font-size:0.78rem;font-weight:600;">' + escHtml(uvShort) + '</div><div class="cell-sub">0 nbrs &lt;5&Prime; vetted</div></td>'
+      + '<td><div style="font-size:0.78rem;color:var(--ink-secondary);">' + escHtml(uvShort) + '</div><div class="cell-sub">0 nbrs &lt;5&Prime; vetted</div></td>'
       + '<td><div class="score-pill"><span style="color:' + scoreColor(sc) + '">' + fmtNum(sc, 1) + '</span>'
       + '<span class="score-bar-track"><span class="score-bar-fill" style="width:' + Math.min(100, sc) + '%;background:' + scoreColor(sc) + '"></span></span></div></td>'
       + '</tr>';
@@ -2047,27 +2293,26 @@ function buildOrbitOrDiagnosticPanel(r) {
     const compY = cy + (cy - starY) * 0.52;
 
     return '<div class="orbit-panel">'
-      + '<div class="orbit-panel-head"><span>LIVE KEPLERIAN ORBIT VISUALIZER</span><span>P=' + fmtNum(r.period_d, 1, "d") + ' · e=' + fmtNum(e, 3) + ' · i=' + fmtNum(inc, 1, "°") + '</span></div>'
+      + '<div class="orbit-panel-head"><span>KEPLERIAN ORBIT VISUALIZER</span><span>P=' + fmtNum(r.period_d, 1, "d") + ' · e=' + fmtNum(e, 3) + ' · i=' + fmtNum(inc, 1, "°") + '</span></div>'
       + '<svg viewBox="0 0 380 164" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">'
-      + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + a + '" ry="' + bProj.toFixed(1) + '" fill="none" stroke="#eab308" stroke-width="2" stroke-opacity="0.88"/>'
-      + '<ellipse cx="' + (baryX - 8).toFixed(1) + '" cy="' + cy + '" rx="' + (a * 0.42).toFixed(1) + '" ry="' + (bProj * 0.42).toFixed(1) + '" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="4 3"/>'
-      + '<line x1="' + starX.toFixed(1) + '" y1="' + starY.toFixed(1) + '" x2="' + compX.toFixed(1) + '" y2="' + compY.toFixed(1) + '" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="2 3"/>'
-      + '<path d="M' + (baryX - 5).toFixed(1) + ' ' + cy + ' H' + (baryX + 5).toFixed(1) + ' M' + baryX.toFixed(1) + ' ' + (cy - 5) + ' V' + (cy + 5) + '" stroke="#94a3b8" stroke-width="1.5"/>'
-      + '<circle cx="' + starX.toFixed(1) + '" cy="' + starY.toFixed(1) + '" r="8" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>'
-      + '<circle cx="' + compX.toFixed(1) + '" cy="' + compY.toFixed(1) + '" r="7" fill="#020617" stroke="#38bdf8" stroke-width="2"/>'
-      + '<text x="' + (starX + 12).toFixed(1) + '" y="' + (starY + 3).toFixed(1) + '" fill="#fef08a" font-family="ui-monospace, monospace" font-size="9.5">Primary</text>'
-      + '<text x="' + (compX - 68).toFixed(1) + '" y="' + (compY + 4).toFixed(1) + '" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="9.5">Dark M2=' + fmtNum(r.m2_evol_msun, 2) + '</text>'
-      + '<text x="12" y="156" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9">f(M)=' + fmtNum(r.f_m_msun, 3, " M☉") + ' · + Barycenter · Foreshortened by Campbell i</text>'
+      + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + a + '" ry="' + bProj.toFixed(1) + '" fill="none" stroke="#c9a24b" stroke-width="1.4" stroke-opacity="0.82"/>'
+      + '<ellipse cx="' + (baryX - 8).toFixed(1) + '" cy="' + cy + '" rx="' + (a * 0.42).toFixed(1) + '" ry="' + (bProj * 0.42).toFixed(1) + '" fill="none" stroke="#7ba1c7" stroke-width="1.1" stroke-dasharray="4 3"/>'
+      + '<line x1="' + starX.toFixed(1) + '" y1="' + starY.toFixed(1) + '" x2="' + compX.toFixed(1) + '" y2="' + compY.toFixed(1) + '" stroke="rgba(255,255,255,0.2)" stroke-width="0.9" stroke-dasharray="2 3"/>'
+      + '<path d="M' + (baryX - 5).toFixed(1) + ' ' + cy + ' H' + (baryX + 5).toFixed(1) + ' M' + baryX.toFixed(1) + ' ' + (cy - 5) + ' V' + (cy + 5) + '" stroke="#98a2b0" stroke-width="1.2"/>'
+      + '<circle cx="' + starX.toFixed(1) + '" cy="' + starY.toFixed(1) + '" r="6.5" fill="#edf0f4" stroke="#c9a24b" stroke-width="1.4"/>'
+      + '<circle cx="' + compX.toFixed(1) + '" cy="' + compY.toFixed(1) + '" r="6" fill="#080a0d" stroke="#7ba1c7" stroke-width="1.5"/>'
+      + '<text x="' + (starX + 10).toFixed(1) + '" y="' + (starY + 3).toFixed(1) + '" fill="#edf0f4" font-family="IBM Plex Mono, monospace" font-size="9">Primary</text>'
+      + '<text x="' + (compX - 72).toFixed(1) + '" y="' + (compY + 4).toFixed(1) + '" fill="#9bb8d4" font-family="IBM Plex Mono, monospace" font-size="9">Dark M2=' + fmtNum(r.m2_evol_msun, 2) + '</text>'
+      + '<text x="12" y="156" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="8.5">f(M)=' + fmtNum(r.f_m_msun, 3, " M☉") + ' · + Barycenter · Foreshortened by Campbell i</text>'
       + '</svg></div>';
   }
 
-  // Unsolved DR3 Dual-Channel RUWE + RVS Diagnostic Card
   const ruwe = parseMetricFromViz(r.vizier_status, /RUWE\s*=\s*([0-9.]+)/i) || "High";
   const wob = parseMetricFromViz(r.vizier_status, /wob(?:ble)?\s*[=~]\s*([0-9.]+\s*AU)/i) || "DR4 Astrom.";
   const kdyn = parseMetricFromViz(r.vizier_status, /K_dyn\s*=\s*([0-9.]+)/i) || "—";
   const sigG = parseMetricFromViz(r.vizier_status, /sigG\s*=\s*([0-9.]+)/i) || "Flat";
   return '<div class="orbit-panel">'
-    + '<div class="orbit-panel-head"><span>DUAL-CHANNEL RUWE + RVS DIAGNOSTIC</span><span>UNSOLVED DR3 · DR4 PRIORITY</span></div>'
+    + '<div class="orbit-panel-head"><span>DUAL-CHANNEL RUWE + RVS DIAGNOSTIC</span><span>UNSOLVED DR4 · EPOCH PRIORITY</span></div>'
     + '<div class="diag-grid">'
     + '<div class="diag-cell"><div class="diag-k">Gaia RUWE</div><div class="diag-v">' + escHtml(ruwe) + '</div></div>'
     + '<div class="diag-cell"><div class="diag-k">Astrom. Wobble</div><div class="diag-v">' + escHtml(wob) + '</div></div>'
@@ -2080,16 +2325,16 @@ function buildOrbitOrDiagnosticPanel(r) {
 
 function buildCaveatText(r) {
   if (r.class_bucket === "Self-Kill") {
-    return "Preserved Self-Kill Control (Score 0.0): Zero-free-parameter Gaia RVS check returned 0.16x of the predicted orbital amplitude, falsifying the dark-companion hypothesis. Retained permanently for audit transparency.";
+    return "Preserved Self-Kill Control (Score 0.0): Disqualified during automated Gaia DR4 / RVS cross-audit (eclipsing binary, luminous secondary, hierarchical triple, or RVS mismatch). Retained permanently for audit transparency.";
   }
   if (r.class_bucket === "Exotic WD" && r.orbit_solved) {
     return "Triple-Immune Double-Compact White Dwarf: Any main-sequence star or close M-dwarf pair at the inferred companion mass would outshine the primary WD by 35x–1,500x. Ground-based RV phase confirmation remains recommended.";
   }
   if (!r.orbit_solved) {
-    return "Unsolved Gaia DR3 Orbit (Hard-Capped <= 74.0): Strong astrometric wobble and/or RVS amplitude indicates a massive unseen companion, but compact remnant vs. hierarchical triple / SB1-SB2 status requires multi-epoch ground RV spectroscopy and Gaia DR4 epoch astrometry.";
+    return "Unsolved Gaia DR4 Orbit (Hard-Capped <= 74.0): Strong astrometric wobble and/or RVS amplitude indicates a massive unseen companion, but compact remnant vs. hierarchical triple / SB1-SB2 status requires multi-epoch ground RV spectroscopy and full epoch astrometry.";
   }
   if ((r.v32_tier || "").includes("OrbitalAlternative")) {
-    return "Gaia OrbitalAlternative Pathway Caveat: Alternative-pathway NSS solutions carry elevated astrometric false-positive risk and carry a built-in score discount until Gaia DR4 epoch astrometry confirms the orbit.";
+    return "Gaia OrbitalAlternative Pathway Caveat: Alternative-pathway NSS solutions carry elevated astrometric false-positive risk and carry a built-in score discount until epoch astrometry confirms the orbit.";
   }
   return "Orbit-Solved Compact-Remnant Candidate: Compact remnant vs. inner-binary dark hierarchical triple requires 2 high-resolution (R >= 25,000) optical/NIR spectroscopic epochs (plus 380–450 nm blue/UV spectroscopy for Class B giants).";
 }
@@ -2119,19 +2364,23 @@ function openDrawerById(sid) {
   activeDrawerItem = r;
   activeSurveyKey = "dss2";
   document.getElementById("drawerKicker").textContent = (r.batch || "OURANOS") + " · " + r.class_bucket.toUpperCase() + " · SCORE " + fmtNum(r.ouranos_heuristic_score, 1);
-  document.getElementById("drawerTitle").textContent = r.alias ? (r.alias + " (Gaia DR3 " + r.source_id + ")") : ("Gaia DR3 " + r.source_id);
+  document.getElementById("drawerTitle").textContent = r.alias ? (r.alias + " (Gaia DR4 " + r.source_id + ")") : ("Gaia DR4 " + r.source_id);
   document.getElementById("drawerSubtitle").textContent = r.host_evol_class;
 
   const ra = Number(r.ra_deg || 0).toFixed(6), dec = Number(r.dec_deg || 0).toFixed(6);
   const coordQ = encodeURIComponent(ra + " " + dec);
-  const idEnc = encodeURIComponent("Gaia DR3 " + r.source_id);
+  const idEnc = encodeURIComponent(r.source_id);
 
   const surveyButtons = SURVEYS.map(s =>
     '<button type="button" class="survey-btn' + (s.key === activeSurveyKey ? ' active' : '') + '" data-survey="' + s.key + '">' + s.label + '</button>'
   ).join("");
 
-  document.getElementById("drawerBody").innerHTML = '<div class="drawer-actions">' + '<button type="button" class="drawer-action-btn" onclick="copyLeadLink(\'' + escHtml(r.source_id) + '\', this)">Copy ?lead= Link</button>' + '<button type="button" class="drawer-action-btn drawer-action-x" onclick="shareLeadX(\'' + escHtml(r.source_id) + '\')">Share on X ↗</button>' + '</div>' +
-    '<div>'
+  document.getElementById("drawerBody").innerHTML =
+    '<div class="drawer-actions">'
+    + '<button type="button" class="drawer-action-btn" onclick="copyLeadLink(\'' + escHtml(r.source_id) + '\', this)">Copy ?lead= Link</button>'
+    + '<button type="button" class="drawer-action-btn drawer-action-x" onclick="shareLeadX(\'' + escHtml(r.source_id) + '\')">Share on X ↗</button>'
+    + '</div>'
+    + '<div>'
     + '<div class="survey-bar" style="margin-bottom:8px;">'
     + '<div class="survey-pills">' + surveyButtons + '</div>'
     + '<label class="reticle-toggle"><input type="checkbox" id="reticleChk"' + (showReticle ? ' checked' : '') + '/> 5&Prime; reticle</label>'
@@ -2154,9 +2403,9 @@ function openDrawerById(sid) {
     + '<div class="tele-item"><div class="tele-k">Teff / log g</div><div class="tele-v">' + fmtNum(r.teff_gspphot, 0, " K") + ' · ' + fmtNum(r.logg_gspphot, 2) + '</div></div>'
     + '<div class="tele-item"><div class="tele-k">Grade / Tier</div><div class="tele-v">' + escHtml(r.ouranos_grade) + '</div></div>'
     + '</div>'
-    + '<div class="tele-item"><div class="tele-k">Forensic Audit Notes &amp; Aliases</div><div class="tele-v" style="font-family:var(--sans);font-weight:500;font-size:0.79rem;line-height:1.5;">' + escHtml(r.vizier_status || "—") + '</div></div>'
+    + '<div class="tele-item"><div class="tele-k">Forensic Audit Notes &amp; Aliases</div><div class="tele-v" style="font-family:var(--sans);font-weight:400;font-size:0.8rem;line-height:1.55;color:var(--ink-secondary);">' + escHtml(r.vizier_status || "—") + '</div></div>'
     + '<div class="caveat-box"><strong>Scientific Caveat:</strong> ' + escHtml(buildCaveatText(r)) + '</div>'
-    + '<div><div class="tele-k" style="margin-bottom:7px;">1-Click External Archive Verification</div>'
+    + '<div><div class="tele-k" style="margin-bottom:8px;">External Archive Verification</div>'
     + '<div class="ext-links">'
     + '<a class="ext-link" target="_blank" rel="noopener" href="https://aladin.cds.unistra.fr/AladinLite/?target=' + coordQ + '&fov=0.05&survey=P%2FDSS2%2Fcolor">Aladin</a>'
     + '<a class="ext-link" target="_blank" rel="noopener" href="https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=' + coordQ + '&Radius=10&Radius.unit=arcsec">SIMBAD</a>'
@@ -2166,10 +2415,7 @@ function openDrawerById(sid) {
     + '<a class="ext-link" target="_blank" rel="noopener" href="https://ui.adsabs.harvard.edu/search/q=' + idEnc + '">NASA ADS</a>'
     + '</div></div>';
 
-  document.querySelectorAll(".survey-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeSurveyKey = btn.getAttribute("data-survey");
-      const dImg = document.getElementById("drawerCutoutImg");
+  const dImg = document.getElementById("drawerCutoutImg");
   if (dImg) {
     dImg.addEventListener("load", () => {
       const sh = document.getElementById("drawerCutoutShimmer");
@@ -2183,9 +2429,14 @@ function openDrawerById(sid) {
       if (fb) fb.style.display = "flex";
     });
   }
-  renderDrawerCutout();
+
+  document.querySelectorAll(".survey-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeSurveyKey = btn.getAttribute("data-survey");
+      renderDrawerCutout();
     });
   });
+
   document.getElementById("reticleChk").addEventListener("change", e => {
     showReticle = e.target.checked;
     const rw = document.getElementById("drawerReticleWrap");
@@ -2216,7 +2467,7 @@ function exportFilteredCsv() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "ouranos_v6_0_dr4_filtered_" + rows.length + ".csv";
+  a.download = "ouranos_v8_0_dr4_filtered_" + rows.length + ".csv";
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -2283,14 +2534,6 @@ async function hydrateFromJson() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  initHeroStarfield();
-  bindControls();
-  renderAll();
-  hydrateFromJson();
-});
-</script>
-<script>
 function copyLeadLink(sid, btn) {
   const url = new URL(window.location.href);
   url.searchParams.set("lead", sid);
@@ -2300,6 +2543,7 @@ function copyLeadLink(sid, btn) {
     setTimeout(() => { btn.textContent = old; }, 1600);
   }).catch(() => {});
 }
+
 function shareLeadX(sid) {
   const r = CATALOG_DATA.find(x => x.source_id === sid);
   if (!r) return;
@@ -2311,7 +2555,14 @@ function shareLeadX(sid) {
   window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url.toString()), "_blank", "noopener");
 }
 
-(function(){ const lid = new URLSearchParams(window.location.search).get('lead'); if (lid && typeof openDrawer === 'function') { setTimeout(() => openDrawer(lid), 120); } })();
+document.addEventListener("DOMContentLoaded", () => {
+  initHeroStarfield();
+  bindControls();
+  renderAll();
+  hydrateFromJson();
+  const lid = new URLSearchParams(window.location.search).get("lead");
+  if (lid) setTimeout(() => openDrawerById(lid), 120);
+});
 </script>
 </body>
 </html>
