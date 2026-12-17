@@ -38,6 +38,7 @@ jobs:
           python3 -m unittest discover -s tests -v
           python3 engine/ouranos_bookkeeper.py --check
           python3 engine/ouranos_auditor.py
+          python3 engine/audit_staging_closure.py
 
       - name: Commit Bookkeeper Sync (workflow_dispatch auto_sync only)
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.auto_sync == 'true'

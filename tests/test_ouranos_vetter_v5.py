@@ -94,5 +94,16 @@ class TestRepositoryIntegrity(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(sid.isdigit() and 15 <= len(sid) <= 19 for sid in ids))
 
+    def test_staging_closure_audit_passes(self):
+        import audit_staging_closure as asc
+        res = asc.run_audit(REPO_ROOT)
+        self.assertTrue(res["ok"], f"Staging closure errors: {res['errors']}")
+        self.assertEqual(res["staging_checked"], 11)
+        self.assertEqual(res["b60_blind_recoveries"], 10)
+        self.assertEqual(
+            res["priority_freeze_sha256"],
+            "f4bd50fbee47f620a2ae7fcd5d6ab3a1cf2893d6c44aa71ccbb755846ae0a540",
+        )
+
 if __name__ == "__main__":
     unittest.main()
