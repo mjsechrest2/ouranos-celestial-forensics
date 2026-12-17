@@ -61,18 +61,35 @@
         "orbit_flags": 0,
         "semi_amplitude_primary_kms": 17.94492648496328,
         "semi_amplitude_primary_error_kms": 1.5117017,
-        "ag_gspphot": null
+        "ag_gspphot": 3.6327,
+        "ap_xp": {
+          "spectraltype_espels": "AGBC",
+          "teff_gspphot": 4759.3765,
+          "logg_gspphot": 1.0153,
+          "mh_gspphot": -0.0377,
+          "ag_gspphot": 3.6327,
+          "ebpminrp_gspphot": 1.8778
+        },
+        "ap_rvs": {
+          "teff_gspspec_calib": 4031.8472,
+          "logg_gspspec_calib": 0.6731967,
+          "mh_gspspec_calib": 0.0724155
+        },
+        "ap_emission_rows": 0
       },
       "derived": {
         "parallax_snr": 8.86,
-        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "extinction_status": "CONSTRAINED",
         "rv_amplitude_source": "EPOCH_FIT",
         "f_m_obs_msun": 0.4944,
         "f_m_model_msun": 0.4944,
         "f_m_ratio_obs_to_model": 1.0,
         "m2_solved_from_fm_msun": 4.348,
         "distance_pc_inv_plx": 5341.6,
-        "m_g_uncorrected": -2.064
+        "m_g_uncorrected": -2.064,
+        "extinction_source": "gaiadr4.ap_xp.ag_gspphot",
+        "m_g0_corrected": -5.697,
+        "bp_rp0_corrected": 1.21
       },
       "hypothesized": {
         "verdict": "SURVIVE_HIGH_MASS_NEEDS_FOLLOWUP",
@@ -85,7 +102,17 @@
         "in_nss_multiple_orbits": false,
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "0 Google web hits (2026-12-17)",
-        "mass_function_check": "PASS_EXACT_1.000"
+        "mass_function_check": "PASS_EXACT_1.000",
+        "dr3_dr4_consistency": {
+          "dplx_sigma": 2.37,
+          "dpmra_sigma": 13.73,
+          "dpmdec_sigma": 7.85,
+          "dr3_ag_gspphot": null,
+          "dr3_teff_gspphot": null,
+          "dr3_logg_gspphot": null,
+          "status": "CHECK_ORBITAL_SHIFT"
+        },
+        "in_ap_emission": false
       }
     },
     {
@@ -126,18 +153,35 @@
         "orbit_flags": 0,
         "semi_amplitude_primary_kms": 11.076697981251714,
         "semi_amplitude_primary_error_kms": 1.1648848,
-        "ag_gspphot": null
+        "ag_gspphot": 5.0938,
+        "ap_xp": {
+          "spectraltype_espels": "K",
+          "teff_gspphot": 4864.401,
+          "logg_gspphot": 0.9218,
+          "mh_gspphot": -0.5289,
+          "ag_gspphot": 5.0938,
+          "ebpminrp_gspphot": 2.7793
+        },
+        "ap_rvs": {
+          "teff_gspspec_calib": 3879.2827,
+          "logg_gspspec_calib": 0.46901405,
+          "mh_gspspec_calib": 0.08210559
+        },
+        "ap_emission_rows": 0
       },
       "derived": {
         "parallax_snr": 10.17,
-        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "extinction_status": "CONSTRAINED",
         "rv_amplitude_source": "EPOCH_FIT",
         "f_m_obs_msun": 0.1655,
         "f_m_model_msun": 0.1655,
         "f_m_ratio_obs_to_model": 1.0,
         "m2_solved_from_fm_msun": 3.727,
         "distance_pc_inv_plx": 2802.6,
-        "m_g_uncorrected": -0.795
+        "m_g_uncorrected": -0.795,
+        "extinction_source": "gaiadr4.ap_xp.ag_gspphot",
+        "m_g0_corrected": -5.889,
+        "bp_rp0_corrected": 1.193
       },
       "hypothesized": {
         "verdict": "SURVIVE_HIGH_MASS_NEEDS_FOLLOWUP",
@@ -150,7 +194,17 @@
         "in_nss_multiple_orbits": false,
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "Not yet queried",
-        "mass_function_check": "PASS_EXACT_1.000"
+        "mass_function_check": "PASS_EXACT_1.000",
+        "dr3_dr4_consistency": {
+          "dplx_sigma": 2.56,
+          "dpmra_sigma": 5.02,
+          "dpmdec_sigma": 1.17,
+          "dr3_ag_gspphot": null,
+          "dr3_teff_gspphot": null,
+          "dr3_logg_gspphot": null,
+          "status": "PASS"
+        },
+        "in_ap_emission": false
       }
     },
     {
@@ -250,18 +304,35 @@
         "orbit_flags": 0,
         "semi_amplitude_primary_kms": 20.7403377316398,
         "semi_amplitude_primary_error_kms": 2.2480235,
-        "ag_gspphot": null
+        "ag_gspphot": 1.4435,
+        "ap_xp": {
+          "spectraltype_espels": "A",
+          "teff_gspphot": 8970.925,
+          "logg_gspphot": 2.5013,
+          "mh_gspphot": -1.4892,
+          "ag_gspphot": 1.4435,
+          "ebpminrp_gspphot": 0.7404
+        },
+        "ap_rvs": {
+          "teff_gspspec_calib": 10371.904,
+          "logg_gspspec_calib": 2.4928298,
+          "mh_gspspec_calib": -0.38314503
+        },
+        "ap_emission_rows": 0
       },
       "derived": {
         "parallax_snr": 10.38,
-        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "extinction_status": "CONSTRAINED",
         "rv_amplitude_source": "EPOCH_FIT",
         "f_m_obs_msun": 0.5938,
         "f_m_model_msun": 0.5938,
         "f_m_ratio_obs_to_model": 1.0,
         "m2_solved_from_fm_msun": 3.221,
         "distance_pc_inv_plx": 7005.8,
-        "m_g_uncorrected": -2.96
+        "m_g_uncorrected": -2.96,
+        "extinction_source": "gaiadr4.ap_xp.ag_gspphot",
+        "m_g0_corrected": -4.404,
+        "bp_rp0_corrected": 0.036
       },
       "hypothesized": {
         "verdict": "SURVIVE_HIGH_MASS_NEEDS_FOLLOWUP",
@@ -274,7 +345,17 @@
         "in_nss_multiple_orbits": false,
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "0 Google web hits (2026-12-17)",
-        "mass_function_check": "PASS_EXACT_1.000"
+        "mass_function_check": "PASS_EXACT_1.000",
+        "dr3_dr4_consistency": {
+          "dplx_sigma": 1.69,
+          "dpmra_sigma": 0.04,
+          "dpmdec_sigma": 0.68,
+          "dr3_ag_gspphot": null,
+          "dr3_teff_gspphot": null,
+          "dr3_logg_gspphot": null,
+          "status": "PASS"
+        },
+        "in_ap_emission": false
       }
     },
     {
@@ -492,18 +573,44 @@
         "orbit_flags": 0,
         "semi_amplitude_primary_kms": 24.792462149138597,
         "semi_amplitude_primary_error_kms": 2.7416756,
-        "ag_gspphot": null
+        "ag_gspphot": 0.3612,
+        "ap_xp": {
+          "spectraltype_espels": "B",
+          "teff_gspphot": 12241.909,
+          "logg_gspphot": 3.1821,
+          "mh_gspphot": -1.4789,
+          "ag_gspphot": 0.3612,
+          "ebpminrp_gspphot": 0.1828
+        },
+        "ap_hot": {
+          "teff_esphs": 11116.017,
+          "teff_esphs_uncertainty": 147.20161,
+          "logg_esphs": 2.5550926,
+          "logg_esphs_uncertainty": 0.06642455,
+          "vsini_esphs": 19.470127,
+          "ag_esphs": 0.43015888,
+          "ebpminrp_esphs": 0.15799837
+        },
+        "ap_rvs": {
+          "teff_gspspec_calib": 10440.417,
+          "logg_gspspec_calib": 2.4612663,
+          "mh_gspspec_calib": -1.4012861
+        },
+        "ap_emission_rows": 0
       },
       "derived": {
         "parallax_snr": 14.56,
-        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "extinction_status": "CONSTRAINED",
         "rv_amplitude_source": "EPOCH_FIT",
         "f_m_obs_msun": 0.5379,
         "f_m_model_msun": 0.5379,
         "f_m_ratio_obs_to_model": 1.0,
         "m2_solved_from_fm_msun": 3.019,
         "distance_pc_inv_plx": 3604.7,
-        "m_g_uncorrected": -1.647
+        "m_g_uncorrected": -1.647,
+        "extinction_source": "gaiadr4.ap_hot.ag_esphs",
+        "m_g0_corrected": -2.077,
+        "bp_rp0_corrected": -0.088
       },
       "hypothesized": {
         "verdict": "SURVIVE_HIGH_MASS_NEEDS_FOLLOWUP",
@@ -516,7 +623,17 @@
         "in_nss_multiple_orbits": false,
         "in_nss_multiple_orbits_supp": false,
         "web_vet": "0 Google web hits (2026-12-17)",
-        "mass_function_check": "PASS_EXACT_1.000"
+        "mass_function_check": "PASS_EXACT_1.000",
+        "dr3_dr4_consistency": {
+          "dplx_sigma": 2.48,
+          "dpmra_sigma": 4.45,
+          "dpmdec_sigma": 0.71,
+          "dr3_ag_gspphot": 0.0,
+          "dr3_teff_gspphot": 7899.9917,
+          "dr3_logg_gspphot": 2.4802,
+          "status": "PASS"
+        },
+        "in_ap_emission": false
       }
     },
     {
@@ -873,5 +990,6 @@
         "mass_function_check": "NOT_YET_COMPUTED"
       }
     }
-  ]
+  ],
+  "deep_audit_updated_utc": "2026-12-17"
 }
