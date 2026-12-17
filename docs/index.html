@@ -7,7 +7,7 @@
 <meta name="description" content="OURANOS v8.0 Gaia DR4 Epoch Portal &amp; Engine v4.0: 301 active dark-companion, double-compact white dwarf, and mass-gap leads across 51 batches (283 orbit-solved in Gaia DR4) plus staging-only exoplanet and halo NS hunts." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 :root {
   --bg: #080a0d;
@@ -1467,6 +1467,229 @@ footer strong {
   .t-card:last-child { border-bottom: none; }
   .diag-grid, .tele-grid { grid-template-columns: 1fr; }
 }
+
+/* === Consumer-First Observatory Polish (v8.0 Visual Upgrade) === */
+:root {
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.topbar-brand, .brand span:first-of-type, .section-title, .spot-title {
+  font-family: var(--display);
+}
+
+/* Atmospheric observatory backdrop plate behind hero starfield */
+.hero {
+  background: #06080c;
+}
+
+.hero-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.24;
+  filter: saturate(0.75) contrast(1.08) brightness(0.72);
+  transform: scale(1.03);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 72% 62% at 78% 42%, rgba(201, 162, 75, 0.14), transparent 68%),
+    radial-gradient(ellipse 56% 52% at 14% 18%, rgba(123, 161, 199, 0.12), transparent 66%),
+    linear-gradient(180deg, rgba(6, 8, 12, 0.42) 0%, rgba(8, 10, 13, 0.68) 60%, #080a0d 100%),
+    linear-gradient(90deg, rgba(6, 8, 12, 0.88) 0%, rgba(6, 8, 12, 0.50) 58%, rgba(6, 8, 12, 0.28) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#heroStarfield {
+  z-index: 1;
+  opacity: 0.65;
+}
+
+/* Staggered hero entrance */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-anim {
+  opacity: 0;
+  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-anim-d1 { animation-delay: 0.06s; }
+.hero-anim-d2 { animation-delay: 0.14s; }
+.hero-anim-d3 { animation-delay: 0.22s; }
+.hero-anim-d4 { animation-delay: 0.30s; }
+.hero-anim-d5 { animation-delay: 0.38s; }
+
+/* Quick-Jump Navigation Pill Bar */
+.quick-nav-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 28px 20px;
+}
+
+.quick-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(14, 17, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.quick-nav a {
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  padding: 6px 13px;
+  border-radius: 999px;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.quick-nav a:hover {
+  background: rgba(201, 162, 75, 0.14);
+  color: var(--accent-soft);
+}
+
+/* Live pulsing indicator inside topbar pill */
+.pill-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pill-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(201, 162, 75, 0.85);
+  animation: liveDotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Visual plate banner on Spotlight cards */
+.spot-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.spot-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 162, 75, 0.36);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+}
+
+.spot-banner {
+  position: relative;
+  height: 92px;
+  margin: -16px -16px 12px -16px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #070a0f;
+}
+
+.spot-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.76;
+  filter: saturate(0.88) contrast(1.06);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.spot-card:hover .spot-banner img {
+  transform: scale(1.05);
+  opacity: 0.92;
+}
+
+.spot-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 10, 13, 0.08) 0%, rgba(14, 17, 22, 0.92) 100%);
+  pointer-events: none;
+}
+
+.spot-banner-label {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(237, 240, 244, 0.86);
+}
+
+/* Telemetry hover & tabular polish */
+.t-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.t-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Scroll-triggered reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-anim, .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .pill-live::before, .einstein-spin, .einstein-pulse {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .quick-nav-wrap { padding: 0 18px 16px; }
+  .quick-nav { border-radius: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -1488,22 +1711,24 @@ footer strong {
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="overview">
+  <img class="hero-backdrop-img" src="plates/galactic_bulge_evidence_plate.jpg" alt="" aria-hidden="true" loading="eager" />
+  <div class="hero-vignette" aria-hidden="true"></div>
   <canvas id="heroStarfield" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
-      <div class="hero-badge" id="heroBadge">OURANOS v8.0 · Gaia DR4 Epoch · v4.0 · 51 Batches</div>
-      <h1>Hunting <span>Hidden Compact Remnants</span> Across the Gaia DR4 Sky</h1>
-      <p class="hero-lead">
+      <div class="hero-badge hero-anim hero-anim-d1" id="heroBadge">OURANOS v8.0 · Gaia DR4 Epoch · v4.0 · 51 Batches</div>
+      <h1 class="hero-anim hero-anim-d2">Hunting <span>Hidden Compact Remnants</span> Across the Gaia DR4 Sky</h1>
+      <p class="hero-lead hero-anim hero-anim-d3">
         An open, referee-grade <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census isolating <strong>301 unpublished dark-companion discoveries</strong> (283 orbit-solved; 94.0%) — unseen neutron stars, lower mass-gap black holes, and triple-immune double-compact white dwarfs — cross-audited against <code class="mono">gaiadr4.nss_two_body_orbit</code>, <code class="mono">gaiadr4.nss_masses</code>, and <code class="mono">gaiadr4.bh_two_body_orbit</code> (0 collisions).
       </p>
-      <div class="hero-actions">
+      <div class="hero-actions hero-anim hero-anim-d4">
         <a href="#catalog-section" class="btn btn-primary">Explore Catalog</a>
         <a href="reports/OURANOS_v5_0_AllSky_Master_Report.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Master Report PDF (v5.0)</a>
         <a href="reports/OURANOS_v5_0_Simplified_Findings_Summary.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Simplified Summary PDF (v5.0)</a>
         <a href="https://docs.google.com/spreadsheets/d/1s8UIZTEu4Jg82KFmqdhAdHx-UKA6aaNFycYrBpU6SMQ/edit?usp=drivesdk&amp;ouid=112878400479637602625" target="_blank" rel="noopener" class="btn btn-gold">v5.2 Archive Sheet</a>
       </div>
-      <div class="hero-downloads">
+      <div class="hero-downloads hero-anim hero-anim-d5">
         <span>Machine-Readable Exports:</span>
         <a href="data/ouranos_catalog.json" download>ouranos_catalog.json</a>
         <a href="data/ouranos_stats.json" download>ouranos_stats.json</a>
@@ -1511,7 +1736,7 @@ footer strong {
       </div>
     </div>
 
-    <div class="hero-art-wrap" aria-hidden="true">
+    <div class="hero-art-wrap hero-anim hero-anim-d3" aria-hidden="true">
       <svg class="hero-art" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="bhCore" cx="50%" cy="50%" r="50%">
@@ -1537,13 +1762,22 @@ footer strong {
           <ellipse cx="200" cy="200" rx="152" ry="64" fill="none" stroke="rgba(201,162,75,0.68)" stroke-width="1.25"/>
           <ellipse cx="200" cy="200" rx="54" ry="22.7" fill="none" stroke="rgba(123,161,199,0.42)" stroke-width="0.95" stroke-dasharray="3 4"/>
           <path d="M195 200 H205 M200 195 V205" stroke="rgba(237,240,244,0.45)" stroke-width="1"/>
-          <circle cx="346" cy="184" r="15" fill="url(#starGlow)"/>
-          <circle cx="346" cy="184" r="4.2" fill="#edf0f4"/>
-          <circle cx="147" cy="206" r="8.5" fill="#05070a" stroke="#c9a24b" stroke-width="1.5"/>
+          <g id="heroOrbitStar"><circle cx="352" cy="200" r="16" fill="url(#starGlow)"/><circle cx="352" cy="200" r="4.4" fill="#edf0f4"/></g>
+          <g id="heroOrbitComp"><circle cx="146" cy="200" r="8.8" fill="#05070a" stroke="#c9a24b" stroke-width="1.6"/></g>
         </g>
-        <text x="200" y="384" text-anchor="middle" fill="#667080" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.6">3D LAMBDA_DARK · GAIA DR4 ASTROMETRY</text>
+        <text x="200" y="384" text-anchor="middle" fill="#98a2b0" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.6">3D LAMBDA_DARK · GAIA DR4 ASTROMETRY</text>
       </svg>
     </div>
+  </div>
+  <div class="quick-nav-wrap">
+    <nav class="quick-nav" aria-label="Quick section jump">
+      <a href="#overview">Overview</a>
+      <a href="#live-hunts">Live Hunts</a>
+      <a href="#apex-gallery">Apex Gallery</a>
+      <a href="#visualizations">Sky Map &amp; Mass Plane</a>
+      <a href="#catalog-section">Catalog (307)</a>
+      <a href="#science-hub">Science &amp; Audits</a>
+    </nav>
   </div>
 </section>
 
@@ -1573,7 +1807,7 @@ footer strong {
   </section>
 
   <!-- Priority Freeze & Active Hunt Spotlight (Staging-Only — does not alter 301 active count) -->
-  <section class="spotlight-band" aria-label="Staging and priority freeze spotlight">
+  <section class="spotlight-band reveal-on-scroll" id="live-hunts" aria-label="Staging and priority freeze spotlight">
     <div class="spotlight-head">
       <div>
         <div class="section-kicker">Batches 53–57 · Staging Only · 0 Promoted to Active v8.0</div>
@@ -1583,24 +1817,28 @@ footer strong {
     </div>
     <div class="spotlight-grid">
       <div class="spot-card">
+        <div class="spot-banner"><img src="plates/solar_neighborhood_evidence_plate.jpg" alt="Solar neighborhood evidence plate for G 82-48" loading="lazy" /><span class="spot-banner-label">26.2 pc · Solar Neighborhood Plate</span></div>
         <span class="spot-tag spot-tag-gold">Priority Freeze · Ch J14</span>
         <div class="spot-title">G 82-48</div>
         <div class="spot-meta">Gaia DR4 <span class="mono">3232591299792476672</span> · M0.5V–M1V at 26.2 pc · M<sub>2</sub> ≈ 4.90 M<sub>Jup</sub> (F<sub>2</sub>=0) · P=1755 d, e=0.75 · flat RVS · ΔM<sub>G</sub>=−0.099 mag.</div>
         <div class="spot-foot">SHA-256: f4bd50fb…a540 · K<sub>1</sub> ≈ 157 m/s</div>
       </div>
       <div class="spot-card">
+        <div class="spot-banner"><img src="plates/halo_batch7_plate.jpg" alt="Galactic halo evidence plate" loading="lazy" /><span class="spot-banner-label">1,522 pc · Metal-Poor Halo</span></div>
         <span class="spot-tag spot-tag-cyan">Batch 57 · Halo NS/WD</span>
         <div class="spot-title">4598904715448017792</div>
         <div class="spot-meta">Metal-poor G dwarf (1522 pc, [M/H]=−1.38, v<sub>tan</sub>=189 km/s) · M<sub>2</sub> = 1.442 [1.316–1.591] M<sub>☉</sub> · P=1658 d, sig=51.3.</div>
         <div class="spot-foot">Staged candidate · RV/UV pending</div>
       </div>
       <div class="spot-card">
+        <div class="spot-banner"><img src="plates/compact_remnant_batch5_plate.jpg" alt="Compact remnant evidence plate" loading="lazy" /><span class="spot-banner-label">1,436 pc · Thick-Disk / Halo</span></div>
         <span class="spot-tag spot-tag-cyan">Batch 57 · Halo NS/WD</span>
         <div class="spot-title">4028823089088954112</div>
         <div class="spot-meta">Thick-disk/halo G star (1436 pc, [M/H]=−0.80, v<sub>tan</sub>=181 km/s) · M<sub>2</sub> = 1.465 [1.317–1.638] M<sub>☉</sub> · P=2337 d, e=0.82.</div>
         <div class="spot-foot">36 DR4 RVS transits · RV pending</div>
       </div>
       <div class="spot-card">
+        <div class="spot-banner"><img src="plates/deep_horizon_batch6_plate.jpg" alt="Deep horizon evidence plate" loading="lazy" /><span class="spot-banner-label">1,881 pc · Deep Halo</span></div>
         <span class="spot-tag spot-tag-violet">Batch 57 · Halo NS/WD</span>
         <div class="spot-title">6118216376702387328</div>
         <div class="spot-meta">Thick-disk/halo G dwarf (1881 pc, [M/H]=−0.68, v<sub>tan</sub>=192 km/s) · M<sub>2</sub> = 1.478 [1.323–1.657] M<sub>☉</sub> · P=1542 d, sig=29.9.</div>
@@ -1610,7 +1848,7 @@ footer strong {
   </section>
 
   <!-- Featured Apex Discovery Gallery -->
-  <section id="apex-gallery">
+  <section id="apex-gallery" class="reveal-on-scroll">
     <div class="section-head">
       <div>
         <div class="section-kicker">Live Multi-Survey Sky Cutouts · 3&prime; &times; 3&prime; DSS2 Optical</div>
@@ -1622,7 +1860,7 @@ footer strong {
   </section>
 
   <!-- 2 Clickable Interactive Visualizations -->
-  <section id="visualizations">
+  <section id="visualizations" class="reveal-on-scroll">
     <div class="section-head">
       <div>
         <div class="section-kicker">Interactive Discovery Analytics · Click Any Point to Inspect</div>
@@ -1663,7 +1901,7 @@ footer strong {
   </section>
 
   <!-- Scannable 6-Column Filterable & Sortable Catalog -->
-  <section id="catalog-section">
+  <section id="catalog-section" class="reveal-on-scroll">
     <div class="section-head">
       <div>
         <div class="section-kicker">Single-Source Audited Registry · Click Any Row for Forensics Drawer</div>
@@ -1714,7 +1952,7 @@ footer strong {
   </section>
 
   <!-- Compact 4-Tab Science & Transparency Hub -->
-  <section id="science-hub">
+  <section id="science-hub" class="reveal-on-scroll">
     <div class="section-head">
       <div>
         <div class="section-kicker">Methodology, Blind Validation &amp; Radical Transparency</div>
@@ -2564,5 +2802,78 @@ document.addEventListener("DOMContentLoaded", () => {
   if (lid) setTimeout(() => openDrawerById(lid), 120);
 });
 </script>
+
+<script>
+(function () {
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Live Keplerian orbiting companion animation in hero SVG
+  var starGrp = document.getElementById("heroOrbitStar");
+  var compGrp = document.getElementById("heroOrbitComp");
+  if (starGrp && compGrp && !prefersReduced) {
+    var theta = -0.25;
+    function stepOrbit() {
+      theta += 0.0085;
+      var sx = 200 + 152 * Math.cos(theta) - 352;
+      var sy = 200 + 64 * Math.sin(theta) - 200;
+      var cx = 200 - 54 * Math.cos(theta) - 146;
+      var cy = 200 - 22.7 * Math.sin(theta) - 200;
+      starGrp.setAttribute("transform", "translate(" + sx.toFixed(2) + "," + sy.toFixed(2) + ")");
+      compGrp.setAttribute("transform", "translate(" + cx.toFixed(2) + "," + cy.toFixed(2) + ")");
+      window.requestAnimationFrame(stepOrbit);
+    }
+    window.requestAnimationFrame(stepOrbit);
+  }
+
+  // Smooth KPI count-up animation preserving exact final values
+  function animateCount(el, target, suffix, duration) {
+    if (!el || prefersReduced || isNaN(target)) return;
+    var start = null;
+    function frame(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + (suffix || "");
+      if (progress < 1) {
+        window.requestAnimationFrame(frame);
+      } else {
+        el.textContent = target + (suffix || "");
+      }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("load", function () {
+    var kActive = document.getElementById("kpiActive");
+    var kRvs = document.getElementById("kpiRvs");
+    var kBlind = document.getElementById("kpiBlind");
+    var kBatches = document.getElementById("kpiBatches");
+    if (kActive) animateCount(kActive, parseInt(kActive.textContent, 10), "", 850);
+    if (kBlind) animateCount(kBlind, parseInt(kBlind.textContent, 10), "", 900);
+    if (kBatches) animateCount(kBatches, parseInt(kBatches.textContent, 10), "", 750);
+    if (kRvs) {
+      var m = kRvs.textContent.match(/^(\d+)\s*\/\s*(\d+)$/);
+      if (m) animateCount(kRvs, parseInt(m[1], 10), " / " + m[2], 950);
+    }
+  });
+
+  // Scroll-triggered card/section reveal
+  var revealEls = document.querySelectorAll(".reveal-on-scroll");
+  if (!prefersReduced && "IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+})();
+</script>
+
 </body>
 </html>
