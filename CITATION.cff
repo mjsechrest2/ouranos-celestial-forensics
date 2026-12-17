@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "OURANOS: All-Sky Dark-Companion & Compact-Remnant Forensics (Gaia DR4 Epoch)"
+message: "If you use this catalog, vetter engine, or follow-up target briefs in astronomical research, please cite this repository."
+type: software
+authors:
+  - given-names: Michael
+    family-names: Sechrest
+repository-code: "https://github.com/mjsechrest2/ouranos-celestial-forensics"
+url: "https://mjsechrest2.github.io/ouranos-celestial-forensics/"
+license: MIT
+version: "v8.0-dr4-closure"
+date-released: "2026-12-17"
+keywords:
+  - astronomy
+  - gaia-dr4
+  - compact-objects
+  - black-holes
+  - neutron-stars
+  - white-dwarfs
+  - astrometry
+  - exoplanets

@@ -1810,10 +1810,13 @@ html {
   <section class="spotlight-band reveal-on-scroll" id="live-hunts" aria-label="Staging and priority freeze spotlight">
     <div class="spotlight-head">
       <div>
-        <div class="section-kicker">Batches 53–57 · Staging Only · 0 Promoted to Active v8.0</div>
-        <h2 class="section-title" style="font-size:1.55rem;">Priority Freeze &amp; Active Hunt Spotlight</h2>
+        <div class="section-kicker">Batches 53–62 · DR4 Closure Complete · Staging Only · 0 Promoted to Active v8.0</div>
+        <h2 class="section-title" style="font-size:1.55rem;">Priority Freeze &amp; DR4 Closure Spotlight</h2>
       </div>
-      <a class="btn-sm" href="researcher_brief_ch_j14_20261216.md">Researcher Brief ↗</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn-sm" href="researcher_brief_dr4_closure_20261216.md">DR4 Closure Brief ↗</a>
+        <a class="btn-sm" href="researcher_brief_ch_j14_20261216.md">Ch J14 Exoplanet Brief ↗</a>
+      </div>
     </div>
     <div class="spotlight-grid">
       <div class="spot-card">
@@ -1844,6 +1847,13 @@ html {
         <div class="spot-meta">Thick-disk/halo G dwarf (1881 pc, [M/H]=−0.68, v<sub>tan</sub>=192 km/s) · M<sub>2</sub> = 1.478 [1.323–1.657] M<sub>☉</sub> · P=1542 d, sig=29.9.</div>
         <div class="spot-foot">Blind-recovered Gaia NS1 in same sweep</div>
       </div>
+    </div>
+    <div style="margin-top:14px;padding:13px 16px;background:var(--surface-plot);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="font-size:0.79rem;color:var(--ink-secondary);line-height:1.5;">
+        <strong style="color:var(--accent-soft);font-family:var(--mono);font-size:0.71rem;letter-spacing:0.05em;text-transform:uppercase;">DR4 Closure · Batches 58–62 · Engine v5.0</strong><br/>
+        Validated <strong>10/10 blind recoveries</strong> inside official <code class="mono">gaiadr4.bh_two_body_orbit</code> (126 rows: Gaia BH1, BH4, BH7, BH12, BH18, BH19, BH20, BH21 + 2 unindexed). Staged 5 novel Tier 1A <code class="mono">SB1_M1</code> mass-gap/BH leads (<code class="mono">3355861839052660864</code>, <code class="mono">1830611754174228096</code>, <code class="mono">4512655690528187392</code>, <code class="mono">5592279420652449536</code>, <code class="mono">3315976264481372544</code>) with 0 collisions in <code class="mono">bh_two_body_orbit</code>.
+      </div>
+      <a class="btn-sm" href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/engine/ouranos_bh_vetter_v5.py" target="_blank" rel="noopener">ouranos_bh_vetter_v5.py ↗</a>
     </div>
   </section>
 
@@ -1964,7 +1974,7 @@ html {
         <button class="hub-tab active" data-tab="how" role="tab">1. How It Works</button>
         <button class="hub-tab" data-tab="blind" role="tab">2. 98 Blind Recoveries</button>
         <button class="hub-tab" data-tab="nulls" role="tab">3. Honest Nulls &amp; Purges</button>
-        <button class="hub-tab" data-tab="engine" role="tab">4. Engine v4.0 Architecture</button>
+        <button class="hub-tab" data-tab="engine" role="tab">4. Engine v5.0 &amp; Tests</button>
       </div>
 
       <div class="hub-panel active" id="tab-how">
@@ -2009,6 +2019,7 @@ html {
               <li><strong>43rd Recovery (Batch 25):</strong> <code class="mono">KIC 11502218</code> recovered during <code class="mono">Ch J13</code> 3D &Lambda;<sub>dark</sub> AstroSpectroSB1 sweep.</li>
               <li><strong>44th Recovery (Batch 27):</strong> <code class="mono">4441393313920391936</code> recovered during <code class="mono">Ch J15</code> halo/thick-disk dual-channel RUWE+RVS vetting.</li>
               <li><strong>Batches 28–51 (+54 Web-Vet Exclusions = 98 Total):</strong> All 54 subsequent published/SIMBAD/arXiv matches excluded from novel counts and reconciled in <code class="mono">data/ouranos_blind_recoveries_roster.json</code>.</li>
+              <li><strong>Batch 60 Live Validation (10/10 ESA <code class="mono">bh_two_body_orbit</code>):</strong> Independently recovered Gaia BH1, BH4, BH7, BH12, BH18, BH19, BH20, BH21, plus <code class="mono">5482419311171495808</code> and <code class="mono">5495274698044307584</code> inside the 126-row official ESA table.</li>
             </ul>
           </div>
         </div>
@@ -2038,7 +2049,7 @@ html {
       <div class="hub-panel" id="tab-engine">
         <div class="hub-grid">
           <div class="hub-box">
-            <h4>Engine v4.0 Gaia DR4 Capabilities (<code class="mono">engine/ouranos_engine.py</code>)</h4>
+            <h4>Hardened Vetter Engine v5.0 &amp; CI Test Suite (<code class="mono">engine/ouranos_bh_vetter_v5.py</code>)</h4>
             <ul>
               <li><strong>ESA &harr; IRSA TAP Failover:</strong> <code class="mono">query_gaia_tap_with_failover()</code> automatically routes between ESA Gaia Archive and NASA/IPAC IRSA TAP with deterministic ADQL dialect translation.</li>
               <li><strong>J2016 &rarr; J2000 PM Propagation:</strong> <code class="mono">propagate_j2016_to_j2000()</code> shifts high-proper-motion Gaia DR4/DR3 stars back 16 years from the J2016 reference epoch before querying 2MASS, TIC, AllWISE, and GALEX.</li>
@@ -2051,6 +2062,7 @@ html {
               <li><strong><code class="mono">--audit-catalog</code> CI Gate:</strong> Enforces 15–19 digit string Gaia IDs, zero duplicates, exact 301 active + 6 preserved self-kills = 307 rows (283 orbit-solved + 18 unsolved), strict <code class="mono">&le; 74.0</code> unsolved cap, 0 collisions with <code class="mono">gaiadr4.bh_two_body_orbit</code>, and CSV&harr;JSON parity.</li>
               <li><strong>Decoupled JSON API (<code class="mono">engine/build_portal_data.py</code>):</strong> Builds <code class="mono">docs/data/ouranos_catalog.json</code> and <code class="mono">docs/data/ouranos_stats.json</code> from the master CSV with <code class="mono">dtype={'source_id': str}</code>.</li>
               <li><strong>Staging Gate:</strong> Autonomous GitHub Actions sweeps write strictly to <code class="mono">data/staging/</code> and never auto-promote unvetted leads into the master catalog.</li>
+              <li><strong>Automated Unit &amp; Hardening Tests (<code class="mono">tests/test_ouranos_vetter_v5.py</code>):</strong> Verifies <code class="mono">K1_pred</code>, <code class="mono">ORBITAL_M1</code> <code class="mono">K1_RVS</code> gating, <code class="mono">M<sub>G,0</sub></code> single + inner-pair exclusion, SQL <code class="mono">LEFT JOIN bh_two_body_orbit</code> invariants, and catalog JSON uniqueness on every push.</li>
             </ul>
           </div>
         </div>

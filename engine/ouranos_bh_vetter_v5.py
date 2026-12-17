@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OURANOS v5.0 Hardened Dark-Companion Vetter & High-Latitude Sweep Engine.
 
-Encodes every red-team lesson learned through Batches 57-60:
+Encodes every red-team lesson learned through Batches 57-62:
   1. Direct ADQL exclusion of gaiadr4.bh_two_body_orbit (all 126 official ESA DR4 BH rows).
   2. Strict orbit-fit purity: -3 <= gof <= +3, tuwe <= 1.25, ipd_frac_multi_peak = 0.
   3. Proper RV-scatter distinction: for ORBITAL_M1, gaia_source.radial_velocity_error ~ sigma_RV/sqrt(N),
@@ -9,7 +9,12 @@ Encodes every red-team lesson learned through Batches 57-60:
   4. Single-MS AND equal-mass inner-binary luminosity exclusion using extinction-corrected M_{G,0}.
   5. 5-arcsec neighbor blend check and DR3->DR4 proper-motion/parallax consistency.
 """
-import argparse, json, math, pathlib, urllib.parse, urllib.request
+import argparse
+import json
+import math
+import pathlib
+import urllib.parse
+import urllib.request
 
 UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap/sync"
@@ -46,11 +51,67 @@ def ms_abs_mag_g(mass_msun):
     return 5.0
 
 
-def run_batch61(min_abs_b=10.0, max_m1=2.0, min_m2_lower=1.9, max_rows=50):
-    cat_path = pathlib.Path("docs/data/ouranos_catalog.json")
-    v8_ids = {str(r["source_id"]) for r in json.loads(cat_path.read_text(encoding="utf-8"))}
+def compute_astrometric_k1_pred(m1_msun, m2_msun, period_d, ecc, inc_deg):
+    """Predict primary RV semi-amplitude K1 (km/s) from a two-body astrometric orbit."""
+    if period_d <= 0 or m1_msun <= 0 or m2_msun <= 0:
+        return 0.0
+    p_yr = period_d / 365.25
+    inc_rad = math.radians(inc_deg if inc_deg is not None else 60.0)
+    a_tot = ((m1_msun + m2_msun) * p_yr ** 2) ** (1.0 / 3.0)
+    a1_au = a_tot * m2_msun / (m1_msun + m2_msun)
+    return (2.0 * math.pi * a1_au * math.sin(inc_rad)) / (
+        p_yr * math.sqrt(max(1e-6, 1.0 - ecc ** 2))
+    ) * 4.74047
 
-    q = f"""
+
+def compute_orbital_k1_rvs_implied(rv_err_kms, rv_nb_transits):
+    """Estimate implied K1 (km/s) for ORBITAL_M1 solutions where rv_err ~ sigma_RV / sqrt(N).
+
+    Do NOT apply this formula to SB1_M1 rows, where gaia_source.radial_velocity_error
+    reports the center-of-mass velocity error (v0_err).
+    """
+    rve = rv_err_kms or 0.0
+    rvn = rv_nb_transits or 0
+    if rve <= 0 or rvn <= 0:
+        return 0.0
+    return rve * math.sqrt(2.0 * rvn)
+
+
+def compute_m_g0(phot_g_mean_mag, d_pc, ag_gspphot=0.0):
+    """Compute extinction-corrected Gaia G absolute magnitude M_{G,0}."""
+    if d_pc <= 0:
+        raise ValueError("Distance d_pc must be positive.")
+    return phot_g_mean_mag - 5.0 * math.log10(d_pc) + 5.0 - (ag_gspphot or 0.0)
+
+
+def evaluate_candidate_verdict(
+    in_eb,
+    bright_nb_count,
+    k1_ratio,
+    m_g0,
+    m2_lower_msun,
+):
+    """Apply OURANOS v5.0 red-team decision tree to a vetted ORBITAL_M1 candidate."""
+    if in_eb:
+        return "KILL_EB"
+    if bright_nb_count > 0:
+        return f"KILL_BLEND({bright_nb_count})"
+    if not (0.55 <= k1_ratio <= 1.75):
+        return f"KILL_RV_MISMATCH({k1_ratio:.2f})"
+    mg_single = ms_abs_mag_g(m2_lower_msun)
+    mg_pair = ms_abs_mag_g(m2_lower_msun / 2.0) - 0.75
+    if m_g0 < mg_single + 0.8:
+        return "KILL_LUM_SINGLE"
+    if m_g0 < mg_pair + 0.5:
+        return "CAUTION_INNER_PAIR"
+    if m2_lower_msun >= 2.0:
+        return "GOLD_RV_VERIFIED_BH"
+    return "SURVIVE"
+
+
+def build_orbital_m1_adql(min_abs_b=10.0, max_m1=2.0, min_m2_lower=1.9, max_rows=50):
+    """Build hardened Gaia DR4 ADQL excluding gaiadr4.bh_two_body_orbit."""
+    return f"""
     SELECT TOP {max_rows}
            o.source_id, m.combination_method, m.m1, m.m2, m.m2_lower, m.m2_upper,
            m.fluxratio, m.fluxratio_upper, m.flag,
@@ -77,6 +138,13 @@ def run_batch61(min_abs_b=10.0, max_m1=2.0, min_m2_lower=1.9, max_rows=50):
       AND g.rv_nb_transits >= 10
     ORDER BY m.m2_lower DESC
     """
+
+
+def run_batch61(min_abs_b=10.0, max_m1=2.0, min_m2_lower=1.9, max_rows=50):
+    cat_path = pathlib.Path("docs/data/ouranos_catalog.json")
+    v8_ids = {str(r["source_id"]) for r in json.loads(cat_path.read_text(encoding="utf-8"))}
+
+    q = build_orbital_m1_adql(min_abs_b, max_m1, min_m2_lower, max_rows)
     hits = tap_query(q)
     print(f"Raw novel ORBITAL_M1 hits (excluding bh_two_body_orbit): {len(hits)}")
     if not hits:
@@ -105,44 +173,30 @@ def run_batch61(min_abs_b=10.0, max_m1=2.0, min_m2_lower=1.9, max_rows=50):
     for h in hits:
         sid = str(h["source_id"])
         P_d = h["period"]
-        P_yr = P_d / 365.25
         e = h["eccentricity"]
         inc_d = h["inclination"] or 60.0
-        inc = math.radians(inc_d)
         m1 = h["m1"]
         m2_use = h["m2"] if h["m2"] is not None else h["m2_lower"]
         plx = h["parallax"]
         d_pc = 1000.0 / plx
         vtan = 4.74047 * math.hypot(h["pmra"], h["pmdec"]) / plx
 
-        # Predicted K1 from astrometric orbit
-        a_tot = ((m1 + m2_use) * P_yr**2) ** (1 / 3)
-        a1_au = a_tot * m2_use / (m1 + m2_use)
-        K1_pred = (2 * math.pi * a1_au * math.sin(inc)) / (P_yr * math.sqrt(max(1e-6, 1 - e**2))) * 4.74047
-
-        # Implied K1 from ORBITAL_M1 Gaia RVS error-on-mean
-        rve = h["radial_velocity_error"] or 0.0
+        K1_pred = compute_astrometric_k1_pred(m1, m2_use, P_d, e, inc_d)
         rvn = h["rv_nb_transits"] or 0
-        K1_rvs = rve * math.sqrt(2 * rvn)
+        K1_rvs = compute_orbital_k1_rvs_implied(h["radial_velocity_error"], rvn)
         rat = (K1_rvs / K1_pred) if K1_pred > 0 else 0.0
 
-        # Extinction-corrected M_G0 and luminous exclusion
         ap = ap3_map.get(sid, {})
         ag = ap.get("ag_gspphot") or 0.0
-        MG0 = h["phot_g_mean_mag"] - 5 * math.log10(d_pc) + 5 - ag
-        mg_single = ms_abs_mag_g(h["m2_lower"])
-        mg_pair = ms_abs_mag_g(h["m2_lower"] / 2.0) - 0.75
+        MG0 = compute_m_g0(h["phot_g_mean_mag"], d_pc, ag)
 
-        # DR3->DR4 shift
         g3 = gs3_map.get(sid, {})
         dpm = math.hypot(h["pmra"] - g3["pmra"], h["pmdec"] - g3["pmdec"]) if g3 else None
         dplx_sig = (plx - g3["parallax"]) / math.hypot(h["parallax_error"], g3["parallax_error"]) if g3 else None
 
-        # Variability
         vs = vs_map.get(sid, {})
         dg = vs.get("range_mag_g_fov")
 
-        # 5-arcsec bright blend check
         nbs = tap_query(
             f"SELECT source_id, phot_g_mean_mag FROM gaiadr4.gaia_source "
             f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {h['ra']}, {h['dec']}, 0.001389)) "
@@ -150,19 +204,13 @@ def run_batch61(min_abs_b=10.0, max_m1=2.0, min_m2_lower=1.9, max_rows=50):
         )
         bright_nb = [n for n in nbs if n["phot_g_mean_mag"] and n["phot_g_mean_mag"] < h["phot_g_mean_mag"] + 3.0]
 
-        verdict = "SURVIVE"
-        if sid in eb_set:
-            verdict = "KILL_EB"
-        elif bright_nb:
-            verdict = f"KILL_BLEND({len(bright_nb)})"
-        elif not (0.55 <= rat <= 1.75):
-            verdict = f"KILL_RV_MISMATCH({rat:.2f})"
-        elif MG0 < mg_single + 0.8:
-            verdict = "KILL_LUM_SINGLE"
-        elif MG0 < mg_pair + 0.5:
-            verdict = "CAUTION_INNER_PAIR"
-        elif h["m2_lower"] >= 2.0:
-            verdict = "GOLD_RV_VERIFIED_BH"
+        verdict = evaluate_candidate_verdict(
+            in_eb=(sid in eb_set),
+            bright_nb_count=len(bright_nb),
+            k1_ratio=rat,
+            m_g0=MG0,
+            m2_lower_msun=h["m2_lower"],
+        )
 
         rec = {
             "source_id": sid, "in_v8": sid in v8_ids, "ra_deg": round(h["ra"], 6), "dec_deg": round(h["dec"], 6),

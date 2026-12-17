@@ -1,4 +1,4 @@
-name: OURANOS Bookkeeper Agent (Version & Filename Guard)
+name: OURANOS Bookkeeper Agent (Version, Tests & Filename Guard)
 
 on:
   push:
@@ -30,11 +30,12 @@ jobs:
       - name: Install pandas
         run: pip install pandas
 
-      - name: Run Bookkeeper Agent
+      - name: Run Unit Tests, Bookkeeper & Multi-Layer Auditor
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.auto_sync }}" = "true" ]; then
             python3 engine/ouranos_bookkeeper.py --sync
           fi
+          python3 -m unittest discover -s tests -v
           python3 engine/ouranos_bookkeeper.py --check
           python3 engine/ouranos_auditor.py
 
