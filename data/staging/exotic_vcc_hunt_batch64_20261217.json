@@ -1,0 +1,536 @@
+{
+  "batch": "Batch 64 (Exotic Compact-Companion Hunt \u2014 gaiadr4.vari_compact_companion)",
+  "date_utc": "2026-12-17",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "hardened_vetter_version": "v6.0",
+  "schema_note": "Separates observed/derived/hypothesized with explicit nulls and string source_id; score_calibrated_probability=false",
+  "baseline_active": 301,
+  "promoted": 0,
+  "source_tables": [
+    "gaiadr4.vari_compact_companion",
+    "gaiadr4.gaia_source",
+    "gaiadr4.vari_eclipsing_binary",
+    "gaiadr4.bh_two_body_orbit",
+    "gaiadr4.nss_multiple_orbits",
+    "gaiadr4.nss_multiple_orbits_supp",
+    "gaiadr4.nss_masses"
+  ],
+  "counts": {
+    "round1_raw_vcc": 25,
+    "round1_killed_crowded_or_multipeak": 7,
+    "round1_top5_killed_as_vari_eclipsing_binary": 5,
+    "round2_strict_non_eb_returned": 30,
+    "staged_clean_survivors": 10,
+    "promoted": 0
+  },
+  "round1_eb_kills": [
+    {
+      "source_id": "4048136388898392960",
+      "reason": "KILL_VARI_ECLIPSING_BINARY",
+      "detail": "Present in gaiadr4.vari_eclipsing_binary; RV=+298.75 km/s, P=0.7535d, q_3s=2.894, vari_summary range=0.276 skew=+0.078 kurt=-1.480"
+    },
+    {
+      "source_id": "4064588690595465472",
+      "reason": "KILL_VARI_ECLIPSING_BINARY",
+      "detail": "Present in gaiadr4.vari_eclipsing_binary; P=0.6450d, q_3s=3.419, vari_summary range=0.324 skew=+0.293 kurt=-1.372"
+    },
+    {
+      "source_id": "4543747645921800704",
+      "reason": "KILL_VARI_ECLIPSING_BINARY",
+      "detail": "Present in gaiadr4.vari_eclipsing_binary; b=+24.67 deg, P=0.2522d, q_3s=2.378, vari_summary range=0.353 skew=+0.525 kurt=-1.061"
+    },
+    {
+      "source_id": "4042587050585111936",
+      "reason": "KILL_VARI_ECLIPSING_BINARY",
+      "detail": "Present in gaiadr4.vari_eclipsing_binary; P=1.2843d, q_3s=2.629, vari_summary range=0.292 skew=+0.438 kurt=-1.261"
+    },
+    {
+      "source_id": "6029118517214215424",
+      "reason": "KILL_VARI_ECLIPSING_BINARY",
+      "detail": "Present in gaiadr4.vari_eclipsing_binary; P=0.7610d, q_3s=2.199, vari_summary range=0.274 skew=+0.095 kurt=-1.437"
+    }
+  ],
+  "staged_survivors": [
+    {
+      "source_id": "4103708077388543360",
+      "tier": "EXOTIC_VCC_TIER1",
+      "observed": {
+        "ra_deg": 278.9050792884601,
+        "dec_deg": -14.485612225868756,
+        "gal_b_deg": -3.132,
+        "phot_g_mean_mag": 15.734401,
+        "bp_rp": 2.1186562,
+        "parallax_mas": 0.16966620742220953,
+        "parallax_error_mas": 0.027766844,
+        "ruwe": 1.0372646,
+        "ipd_frac_multi_peak": 2,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "rv_nb_transits": null,
+        "vcc_period_d": 36.7275577017274,
+        "vcc_period_error_d": 0.28679776,
+        "vcc_mod_min_mass_ratio": 27.862993,
+        "vcc_mod_min_mass_ratio_one_sigma": 12.293172,
+        "vcc_mod_min_mass_ratio_three_sigma": 3.6126132,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 6.11,
+        "distance_pc_naive_inv_plx": 5893.9,
+        "m_g_apparent_uncorrected": 1.88,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "0 Google web hits (2026-12-17)",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "4049852412909279872",
+      "tier": "EXOTIC_VCC_TIER1",
+      "observed": {
+        "ra_deg": 273.9759088627407,
+        "dec_deg": -28.88623947602405,
+        "gal_b_deg": -5.735,
+        "phot_g_mean_mag": 16.112598,
+        "bp_rp": 1.7972183,
+        "parallax_mas": 0.390518107232398,
+        "parallax_error_mas": 0.039405916,
+        "ruwe": 1.0205315,
+        "ipd_frac_multi_peak": 0,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "rv_nb_transits": null,
+        "vcc_period_d": 20.72371269918271,
+        "vcc_period_error_d": 0.092515305,
+        "vcc_mod_min_mass_ratio": 47.119446,
+        "vcc_mod_min_mass_ratio_one_sigma": 14.110359,
+        "vcc_mod_min_mass_ratio_three_sigma": 2.844711,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 9.91,
+        "distance_pc_naive_inv_plx": 2560.7,
+        "m_g_apparent_uncorrected": 4.07,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "0 Google web hits (2026-12-17)",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "4091228448582278784",
+      "tier": "EXOTIC_VCC_TIER1",
+      "observed": {
+        "ra_deg": 276.1985160494842,
+        "dec_deg": -20.351556182683975,
+        "gal_b_deg": -3.543,
+        "phot_g_mean_mag": 16.118654,
+        "bp_rp": 2.5512161,
+        "parallax_mas": 0.270795667927952,
+        "parallax_error_mas": 0.036213733,
+        "ruwe": 1.0861951,
+        "ipd_frac_multi_peak": 3,
+        "radial_velocity_kms": -51.439426,
+        "radial_velocity_error_kms": 25.002815,
+        "rv_nb_transits": 18,
+        "vcc_period_d": 28.187940683936503,
+        "vcc_period_error_d": 0.16648486,
+        "vcc_mod_min_mass_ratio": 13.340259,
+        "vcc_mod_min_mass_ratio_one_sigma": 7.0299726,
+        "vcc_mod_min_mass_ratio_three_sigma": 2.449282,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 7.48,
+        "distance_pc_naive_inv_plx": 3692.8,
+        "m_g_apparent_uncorrected": 3.28,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "Not yet queried",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "4050400420762429184",
+      "tier": "EXOTIC_VCC_TIER2",
+      "observed": {
+        "ra_deg": 271.6022224178013,
+        "dec_deg": -29.012194914018256,
+        "gal_b_deg": -3.969,
+        "phot_g_mean_mag": 16.78514,
+        "bp_rp": 1.3956213,
+        "parallax_mas": 0.5837780154658397,
+        "parallax_error_mas": 0.060651403,
+        "ruwe": null,
+        "ipd_frac_multi_peak": 0,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "rv_nb_transits": null,
+        "vcc_period_d": 9.269448732012416,
+        "vcc_period_error_d": 0.018830087,
+        "vcc_mod_min_mass_ratio": 46.97577,
+        "vcc_mod_min_mass_ratio_one_sigma": 13.071987,
+        "vcc_mod_min_mass_ratio_three_sigma": 2.43442,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 9.63,
+        "distance_pc_naive_inv_plx": 1713.0,
+        "m_g_apparent_uncorrected": 5.62,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "Not yet queried",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "4252038037128753664",
+      "tier": "EXOTIC_VCC_TIER2",
+      "observed": {
+        "ra_deg": 282.29982738971563,
+        "dec_deg": -7.9182160770187515,
+        "gal_b_deg": -3.107,
+        "phot_g_mean_mag": 15.555,
+        "bp_rp": 2.3466845,
+        "parallax_mas": 0.1882434385258646,
+        "parallax_error_mas": 0.028481651,
+        "ruwe": 0.99535716,
+        "ipd_frac_multi_peak": 0,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "rv_nb_transits": null,
+        "vcc_period_d": 33.54595086368692,
+        "vcc_period_error_d": 0.27329254,
+        "vcc_mod_min_mass_ratio": 11.58682,
+        "vcc_mod_min_mass_ratio_one_sigma": 6.285309,
+        "vcc_mod_min_mass_ratio_three_sigma": 2.2580225,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 6.61,
+        "distance_pc_naive_inv_plx": 5312.3,
+        "m_g_apparent_uncorrected": 1.93,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "Not yet queried",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "4059558214362196992",
+      "tier": "EXOTIC_VCC_TIER2",
+      "observed": {
+        "ra_deg": 261.53225884222894,
+        "dec_deg": -28.970922484425188,
+        "gal_b_deg": 3.573,
+        "phot_g_mean_mag": 16.31014,
+        "bp_rp": 2.0403194,
+        "parallax_mas": 0.2932828473303027,
+        "parallax_error_mas": 0.043071248,
+        "ruwe": 1.0682691,
+        "ipd_frac_multi_peak": 0,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "rv_nb_transits": null,
+        "vcc_period_d": 1.133787346091086,
+        "vcc_period_error_d": 0.00027779408,
+        "vcc_mod_min_mass_ratio": 9.58084,
+        "vcc_mod_min_mass_ratio_one_sigma": 5.481212,
+        "vcc_mod_min_mass_ratio_three_sigma": 2.1038096,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 6.81,
+        "distance_pc_naive_inv_plx": 3409.7,
+        "m_g_apparent_uncorrected": 3.65,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "Not yet queried",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "5977953774333151232",
+      "tier": "EXOTIC_VCC_TIER1",
+      "observed": {
+        "ra_deg": 254.21342768890443,
+        "dec_deg": -34.58298400669632,
+        "gal_b_deg": 5.305,
+        "phot_g_mean_mag": 15.226847,
+        "bp_rp": 2.182499,
+        "parallax_mas": 0.23569075470046164,
+        "parallax_error_mas": 0.023408936,
+        "ruwe": 0.97341096,
+        "ipd_frac_multi_peak": 0,
+        "radial_velocity_kms": -88.481415,
+        "radial_velocity_error_kms": 5.8451285,
+        "rv_nb_transits": 11,
+        "vcc_period_d": 37.58757575731857,
+        "vcc_period_error_d": 0.36547953,
+        "vcc_mod_min_mass_ratio": 7.697441,
+        "vcc_mod_min_mass_ratio_one_sigma": 4.5901175,
+        "vcc_mod_min_mass_ratio_three_sigma": 1.8513482,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 10.07,
+        "distance_pc_naive_inv_plx": 4242.8,
+        "m_g_apparent_uncorrected": 2.09,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "0 Google web hits (2026-12-17)",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "5978355229183141120",
+      "tier": "EXOTIC_VCC_TIER2",
+      "observed": {
+        "ra_deg": 255.32851697101484,
+        "dec_deg": -34.076421818718586,
+        "gal_b_deg": 4.891,
+        "phot_g_mean_mag": 16.811079,
+        "bp_rp": 1.8623123,
+        "parallax_mas": 0.4215826634470247,
+        "parallax_error_mas": 0.053586207,
+        "ruwe": 0.9945261,
+        "ipd_frac_multi_peak": 1,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "rv_nb_transits": null,
+        "vcc_period_d": 7.862510214266947,
+        "vcc_period_error_d": 0.0125079425,
+        "vcc_mod_min_mass_ratio": 9.913765,
+        "vcc_mod_min_mass_ratio_one_sigma": 5.06104,
+        "vcc_mod_min_mass_ratio_three_sigma": 1.6306076,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 7.87,
+        "distance_pc_naive_inv_plx": 2372.0,
+        "m_g_apparent_uncorrected": 4.94,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "Not yet queried",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "6026003321478365952",
+      "tier": "EXOTIC_VCC_TIER2",
+      "observed": {
+        "ra_deg": 254.4442822082992,
+        "dec_deg": -34.294292041470875,
+        "gal_b_deg": 5.334,
+        "phot_g_mean_mag": 17.271843,
+        "bp_rp": 2.2182732,
+        "parallax_mas": 0.49475755884909145,
+        "parallax_error_mas": 0.07017973,
+        "ruwe": 1.0233296,
+        "ipd_frac_multi_peak": 0,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "rv_nb_transits": null,
+        "vcc_period_d": 6.412864312874557,
+        "vcc_period_error_d": 0.009663885,
+        "vcc_mod_min_mass_ratio": 10.635545,
+        "vcc_mod_min_mass_ratio_one_sigma": 5.147038,
+        "vcc_mod_min_mass_ratio_three_sigma": 1.5393813,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 7.05,
+        "distance_pc_naive_inv_plx": 2021.2,
+        "m_g_apparent_uncorrected": 5.74,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "Not yet queried",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    },
+    {
+      "source_id": "4090979473551757440",
+      "tier": "EXOTIC_VCC_TIER2",
+      "observed": {
+        "ra_deg": 275.3942462033777,
+        "dec_deg": -21.743728288318643,
+        "gal_b_deg": -3.527,
+        "phot_g_mean_mag": 14.843031,
+        "bp_rp": 2.4607706,
+        "parallax_mas": 0.2777295002271117,
+        "parallax_error_mas": 0.019365951,
+        "ruwe": 1.0176787,
+        "ipd_frac_multi_peak": 0,
+        "radial_velocity_kms": -30.102562,
+        "radial_velocity_error_kms": 3.8799057,
+        "rv_nb_transits": 22,
+        "vcc_period_d": 20.564551361111757,
+        "vcc_period_error_d": 0.0970851,
+        "vcc_mod_min_mass_ratio": 5.4780526,
+        "vcc_mod_min_mass_ratio_one_sigma": 3.4762878,
+        "vcc_mod_min_mass_ratio_three_sigma": 1.5201185,
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 14.34,
+        "distance_pc_naive_inv_plx": 3600.6,
+        "m_g_apparent_uncorrected": 2.06,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE",
+        "nss_m1_msun": null,
+        "nss_m2_msun": null
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_RV_AND_LIGHTCURVE_FOLLOWUP",
+        "score_calibrated_probability": false,
+        "notes": "Non-EB, non-BH-table, non-multiple-orbit Gaia DR4 vari_compact_companion lead. No DR4 nss_masses orbital solution yet; photometric ellipsoidal q_min can be inflated by red-giant pulsations, spots, or unflagged grazing EBs. Needs multi-epoch RV + TESS/ZTF/ASAS-SN LC."
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "Not yet queried",
+        "simbad_tap": "UNCHECKED_HTTP_404",
+        "vari_summary_morphology": "UNCHECKED_TAP_TIMEOUT"
+      }
+    }
+  ]
+}
