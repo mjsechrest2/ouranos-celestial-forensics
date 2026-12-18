@@ -1,0 +1,2932 @@
+{
+  "registry_version": "v8.1",
+  "generated_utc": "2026-12-17",
+  "catalog_baseline_archived": "v8.0",
+  "hardened_vetter_version": "v6.0",
+  "score_calibrated_probability": false,
+  "counts": {
+    "total_unique_leads": 353,
+    "v8_0_active_archived": 301,
+    "new_staged_unique_leads": 52,
+    "preserved_self_kills": 6,
+    "blind_recoveries": 98,
+    "by_status": {
+      "V8_0_ACTIVE": 301,
+      "PRIORITY_FREEZE": 2,
+      "DR4_CLOSURE_QUEUE": 8,
+      "BATCH64_VCC_STAGED": 10,
+      "BATCH65_NSS_SUPP_STAGED": 13,
+      "BATCH66_NS_SUPP_STAGED": 1,
+      "BATCH67_ANTIDILUTION_STAGED": 18
+    }
+  },
+  "headline_novel_massgap_leads": [
+    "1892588097877253504",
+    "4380273940728644096",
+    "5369309453349923456",
+    "5521458875975075328",
+    "6056652865283221888",
+    "4363863175634546432"
+  ],
+  "entries": [
+    {
+      "source_id": "1985832181476519936",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1125337614021152256",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4826616081821128192",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6339829817223767424",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2164887993666025600",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6095647904111657600",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4442951979030207488",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2963144499253600256",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6361801564241144832",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2020885024507500544",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6786599015503139456",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2171847593032438528",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "259745470148136576",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2946055236704251520",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2297086846504215680",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "951794272105247232",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3153895060707668608",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2037680373842427008",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "408290659294656896",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3340706106353944576",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2000643874420209280",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2185984563776808448",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6309533770753522304",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5595883894650977280",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5535060526299103360",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2220291280766788224",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1889775203537140992",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6092787730773333248",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2053851509832599424",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1044237017880991872",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 High-e)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2180259338015800704",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5616598899870232704",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6278442949174337792",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5412755280930839296",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "476458456068971776",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4504239959788703744",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2553673106208998272",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4513406382060253440",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "222482157791085824",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4155593481284064640",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5860919969987070080",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4096527544834334976",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6056512471390879360",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4057199280885773184",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1801925113535347072",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "510201815097658368",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5529423845581864192",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2216400865032605184",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2061037471150838144",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1957170078000152064",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4090733530927122816",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5253757451393585792",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5868544017937622912",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4156457899239959936",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5916444551230478848",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4579065711755810560",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Short-P)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6431876223421233280",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4880141987191199232",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 Halo)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "495936545074148736",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 Halo)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "670143614052522752",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5318610804702212096",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4217109885504181376",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5290497804200582528",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4590105564411050496",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5728893740393030528",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "908925688127793792",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1935291823832449792",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3457836839541875968",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6222363389392306432",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "390400986632199296",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2959037101769592704",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1124790641345733760",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2924646577077200640",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4655671195120637824",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6750395293058376448",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 50",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2029703485715058304",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 51",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2817904235903614720",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6826626014757047296",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 37",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1346506267733559168",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3204967444533513600",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5552767680024729088",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5214370157413031808",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4412220079278505856",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5416364152972856960",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6012744383779376640",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5290789243502185984",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4313451701382146176",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5122304376623078912",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4627361760001541504",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "823243942431149568",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6344296651932807296",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 37",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3023977213442561536",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5545162186300848000",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6362128458495488512",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5478052665165275776",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 48",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5341133510139344512",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1623080480600652032",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3318108290544104960",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 42",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6744521388408107648",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 47",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1968247554578133376",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4204510822316605184",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1995243416895171968",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4638295715945158144",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5307164991745607296",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5330813047304452992",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5345400027559275264",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4620114535264977024",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1293959713688877952",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3068987130674561664",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2000770451386668160",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5985212097245251968",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2922618184286613248",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "192035070208792832",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 46",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5018939352919576832",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5929976618824026624",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 49",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2183498220090412288",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6424177374282055040",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2173702572226785792",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 37",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2436461352756899200",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4820419234286822272",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2245836341792194176",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1362853497377721088",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "478890438353698176",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 37",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "343331100005596800",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4248854126236360448",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5932829984587238016",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2852194430161948544",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2350600421024487680",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5725673854955879296",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4171322403097263744",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 37",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4910857123687639680",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 Halo)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6322657060506575872",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5438991385016126464",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 High-e)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5051409687931408384",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 39",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5789610009434676992",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5602985537164546944",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4615721505275992704",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 High-e)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "897510244874198656",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4685940475423449856",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3892195884436704768",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5612106531573025920",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Orbital)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5338637648780410496",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 37",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1832170311906012544",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Orbital)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6476435409602501632",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4563645782726902016",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 38",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3615078925141325696",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4254938651850468480",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 37",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5849400111764453504",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1977076564239067648",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6129796948571405824",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4037069907448457472",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 43",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4212252999065563136",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 44",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1999133626475313536",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 41",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5907550013240849152",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3535717137922819072",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 High-e)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "436829754902240256",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3137643007535364992",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 37",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4311591641280907520",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 45",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1029970820150687488",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Short-P)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2116358814576850048",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 Halo)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6226589839073660160",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 Halo)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2966257525910278784",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 Halo)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4987438623958114560",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 Halo)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2834109972144324864",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4286632345026454528",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4116647606856739840",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 40",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5664610032864516608",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Short-P)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4082508840278345344",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Orbital)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5934672358137680000",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5468674518174169984",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Orbital)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4938438063632818560",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 High-e)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2821407348669540480",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 36 (DR4 High-e)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4262419694582401920",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 33 (DR4 Ellip+SB1)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5750619883999186176",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 34 (DR4 ONe-WD/NS)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6064346972755160960",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 32 (DR4 Supp)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "173142157610494464",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Orbital)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2062567128039817088",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5856118707585822848",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Orbital)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4405567896495440256",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 35 (DR4 Orbital)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5981760111771339136",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 33 (DR4 LowM-Inv)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4063274460585657728",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 34 (DR4 Omitted-fM)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3196142558050824832",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 23",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "7785921009746688",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6361221709294674048",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 34 (DR4 ONe-WD/NS)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4041547767221325312",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 32 (DR4 Supp)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2027815658593547264",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 33 (DR4 LowM-Inv)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5895633132602751360",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 34 (DR4 ONe-WD/NS)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "353594628733465728",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 33 (DR4 Ellip+SB1)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5613276966008302848",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 34 (DR4 ONe-WD/NS)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6509133472366675200",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 34 (DR4 ONe-WD/NS)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2928742326620740736",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 32 (DR4 Supp)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6438289399868305664",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 33 (DR4 Ellip+SB1)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3692114626793521152",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1864820275325547392",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 34 (DR4 ONe-WD/NS)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5226674761983825792",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5272116340604356736",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2045202918859889664",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5259480783040238720",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 32 (DR4 Supp)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4318788627733254016",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6009567173143282816",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 33 (DR4 Ellip+SB1)",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6354333818703870720",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6421088124566374912",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5826524737989544448",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 12",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1644597098522570496",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 25",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5835380273400727296",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6475655404885617920",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 31",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5332815704681444224",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "569323105070003072",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5196960593378017536",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 25",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3315062231016941056",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5243792336959921920",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 16",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5323256133941587584",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5813236315296173824",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 25",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "544894602402169984",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 25",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1998019134002320384",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6704912963785653120",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 25",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5249726023273495936",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6687541573416724608",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 12",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1748573755634891136",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 14",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3416706995764557568",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3659456004712247552",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "350365844119482368",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5240942780798156544",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4174982883464796800",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5725852280779100800",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1765282312286903168",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4850049251588903936",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4201219395570443392",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5970530795192956032",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6063846690642560896",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4097602897229964544",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 10",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3056409026894392448",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1980745870743978752",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 1-9",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4161042729638132096",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 10",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2689993989498603776",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 11",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6005058106005676032",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 11",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "866472238510163968",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 11",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2130489321403881344",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 11",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2168647601873537536",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 11",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3082412751767070720",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 15",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4260079998213893760",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 1-9",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4280005691525039104",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 10",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4647703137431604224",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 22",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3485844866738133120",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 22",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3730807884084054528",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 22",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1422252341029035392",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 22",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1458175761028190592",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 23",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6444184014843562368",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 27",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3244042915256734720",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 22",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6651368912175372416",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 30",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6856149585593861632",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 22",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1161271681240440064",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 23",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1121964174907557248",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 19",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1634493097763159680",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 18",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4787876988639117056",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 20",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4830115311936020224",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 27",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6371268909112212864",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 19",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "105966536934532224",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 18",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "831609885893131520",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 20",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4964637982612460032",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 29",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1955406426990651776",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4509011462269157888",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 10",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6708561757541017856",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5325643246709449856",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 10",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5839182174066052224",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 1-9",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1334956997595864960",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 16",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4950010114277787776",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 27",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1260782225197846144",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 12",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1124895232389190784",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 17",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2652513768411804544",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 18",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5095517180995429760",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 18",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6646462410253708800",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 17",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5843766042361427840",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 10",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2231278532962626176",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 10",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2076368064858958592",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 11",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5541388898616068224",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 10",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2207907760480934400",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 1-9",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2044743322999192576",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 16",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5336190896173400064",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 12",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5329908767714982400",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 16",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2114826232807272832",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 12",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6442437788516644992",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 24",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5083574869809828352",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 19",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6688998288885395968",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 19",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6037767138131854592",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 12",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6753112289370768128",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 17",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6419235791070877312",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 22",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4600723410759259264",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 12",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5272322121078374656",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5223278954677103872",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4093046319258618240",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1354967761326977152",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 16",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5866932443117002368",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 12",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3474333220512732672",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 24",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1673069639318411520",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 24",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "803150397496629504",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 21",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1121443762310292096",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 16",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1080565569256845568",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 13",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3567243705406999296",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 18",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2289558318591369728",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 21",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6116768904005921024",
+      "registry_status": "V8_0_ACTIVE",
+      "batch": "Batch 21",
+      "class_bucket": "",
+      "orbit_solved": false,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3232591299792476672",
+      "registry_status": "PRIORITY_FREEZE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "PRIORITY_FREEZE",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3355861839052660864",
+      "registry_status": "DR4_CLOSURE_QUEUE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "TIER_1A",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1830611754174228096",
+      "registry_status": "DR4_CLOSURE_QUEUE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "TIER_1A",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4512655690528187392",
+      "registry_status": "DR4_CLOSURE_QUEUE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "TIER_1A",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5592279420652449536",
+      "registry_status": "DR4_CLOSURE_QUEUE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "TIER_1A",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3315976264481372544",
+      "registry_status": "DR4_CLOSURE_QUEUE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "TIER_1A",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4598904715448017792",
+      "registry_status": "DR4_CLOSURE_QUEUE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "TIER_1B",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6118216376702387328",
+      "registry_status": "DR4_CLOSURE_QUEUE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "TIER_1B",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4028823089088954112",
+      "registry_status": "DR4_CLOSURE_QUEUE",
+      "batch": "DR4 Closure (Batches 53-62)",
+      "class_bucket": "TIER_1B",
+      "orbit_solved": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4103708077388543360",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER1",
+      "period_d": 36.7275577017274,
+      "q_min_3sigma": 3.6126132,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4049852412909279872",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER1",
+      "period_d": 20.72371269918271,
+      "q_min_3sigma": 2.844711,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4091228448582278784",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER1",
+      "period_d": 28.187940683936503,
+      "q_min_3sigma": 2.449282,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4050400420762429184",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER2",
+      "period_d": 9.269448732012416,
+      "q_min_3sigma": 2.43442,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4252038037128753664",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER2",
+      "period_d": 33.54595086368692,
+      "q_min_3sigma": 2.2580225,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4059558214362196992",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER2",
+      "period_d": 1.133787346091086,
+      "q_min_3sigma": 2.1038096,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5977953774333151232",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER1",
+      "period_d": 37.58757575731857,
+      "q_min_3sigma": 1.8513482,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5978355229183141120",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER2",
+      "period_d": 7.862510214266947,
+      "q_min_3sigma": 1.6306076,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6026003321478365952",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER2",
+      "period_d": 6.412864312874557,
+      "q_min_3sigma": 1.5393813,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4090979473551757440",
+      "registry_status": "BATCH64_VCC_STAGED",
+      "batch": "Batch 64 (vari_compact_companion)",
+      "class_bucket": "EXOTIC_VCC_TIER2",
+      "period_d": 20.564551361111757,
+      "q_min_3sigma": 1.5201185,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2026727588775267712",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_1_PLANE_MASSGAP_ASTROSPECTROSB1",
+      "m2_msun": 4.347735,
+      "fluxratio_g": 0.03196581,
+      "period_d": 897.6300122360446,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4069773987368378752",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_1_PLANE_MASSGAP_ASTROSPECTROSB1",
+      "m2_msun": 3.7269113,
+      "fluxratio_g": 0.03995075,
+      "period_d": 1266.0735241346872,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5964984862850305920",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.9448185,
+      "fluxratio_g": -0.00363102,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4380273940728644096",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_1_MASSGAP_ASTROSPECTROSB1",
+      "m2_msun": 3.2211764,
+      "fluxratio_g": -0.06873874,
+      "period_d": 644.8880595563717,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3055300031978666880",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.849005,
+      "fluxratio_g": 0.011098242,
+      "period_d": 146.20023076695844,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5966044723355707392",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 3.1977935,
+      "fluxratio_g": -0.012160446,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5882639104178563968",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.9469728,
+      "fluxratio_g": 0.031717096,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "1892588097877253504",
+      "registry_status": "PRIORITY_FREEZE",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_1_MASSGAP_ASTROSPECTROSB1",
+      "m2_msun": 3.019301,
+      "fluxratio_g": -0.024523357,
+      "period_d": 348.55993789178206,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5295639013192061184",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.5266912,
+      "fluxratio_g": 0.016756179,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5866116364984765056",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.695883,
+      "fluxratio_g": 0.037938274,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4315690895489052672",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.7101064,
+      "fluxratio_g": -0.0012151789,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "429915853996233216",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.6150858,
+      "fluxratio_g": 0.036058486,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2168772460856481792",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.8883822,
+      "fluxratio_g": 0.009747743,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6097035006749154432",
+      "registry_status": "BATCH65_NSS_SUPP_STAGED",
+      "batch": "Batch 65 (nss_masses_supp)",
+      "class_bucket": "TIER_2_NSS_SUPP_DARK",
+      "m2_msun": 2.5506718,
+      "fluxratio_g": 0.04244602,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4363863175634546432",
+      "registry_status": "BATCH66_NS_SUPP_STAGED",
+      "batch": "Batch 66 (NS-range nss_masses_supp)",
+      "class_bucket": "TIER_1_NOVEL_NS_SUPP",
+      "m2_msun": 1.5723014,
+      "fluxratio_g": -0.020811921,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5521458875975075328",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_1_NOVEL_MASSGAP_ANTIDILUTION",
+      "m2_msun": 3.1425247,
+      "fluxratio_g": 0.007006714,
+      "period_d": 2734.5216180521466,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5254059331720346240",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.8765204,
+      "fluxratio_g": 0.044736516,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2003079082208934656",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.6433225,
+      "fluxratio_g": 0.047583472,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2007454623096222464",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.522427,
+      "fluxratio_g": 0.002491244,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5534841173733137536",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.7455761,
+      "fluxratio_g": 0.027970059,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2060900513246887424",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.5067987,
+      "fluxratio_g": 0.010353184,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "4053415380338584704",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.8056254,
+      "fluxratio_g": -0.029638786,
+      "period_d": 1228.009340636881,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2169670422563367424",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.729839,
+      "fluxratio_g": 0.04784687,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "3030785217649412864",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.5298955,
+      "fluxratio_g": 0.016485449,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "6056652865283221888",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_1_NOVEL_MASSGAP_ANTIDILUTION",
+      "m2_msun": 2.837611,
+      "fluxratio_g": 0.013250666,
+      "period_d": 408.65628341595595,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5369309453349923456",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_1_NOVEL_MASSGAP_ANTIDILUTION",
+      "m2_msun": 2.6217449,
+      "fluxratio_g": 0.045662727,
+      "period_d": 2287.746233719067,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "425754408638966656",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.5080416,
+      "fluxratio_g": 0.027369464,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5640173116368155776",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.5583763,
+      "fluxratio_g": -0.0030151138,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2230073055899210240",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.4594514,
+      "fluxratio_g": 0.026083812,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5881004886319797248",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.3733766,
+      "fluxratio_g": 0.047882587,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "409467892651552512",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.3473752,
+      "fluxratio_g": 0.034673,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "195401259418178176",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.6094203,
+      "fluxratio_g": 0.018363612,
+      "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "5609969188352548224",
+      "registry_status": "BATCH67_ANTIDILUTION_STAGED",
+      "batch": "Batch 67 (anti-dilution nss_masses)",
+      "class_bucket": "TIER_2_NOVEL_NSS_MAIN_DARK",
+      "m2_msun": 2.3273008,
+      "fluxratio_g": 0.04823957,
+      "period_d": null,
+      "score_calibrated_probability": false
+    }
+  ]
+}
