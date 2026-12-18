@@ -1859,7 +1859,7 @@ html {
     <div class="t-card t-accent-violet">
       <div class="t-label">Gaia RVS-Confirmed</div>
       <div class="t-val" id="kpiRvs">219 / 301</div>
-      <div class="t-meta" id="kpiClassSub">7 Exotic WDs · 108 Class A · 186 Class B</div>
+      <div class="t-meta" id="kpiClassSub">Core Survey (B1–51) RVS Verified</div>
     </div>
     <div class="t-card t-accent-amber">
       <div class="t-label">Blind Published Recoveries</div>
@@ -1868,8 +1868,8 @@ html {
     </div>
     <div class="t-card t-accent-slate">
       <div class="t-label">Discovery Batches</div>
-      <div class="t-val" id="kpiBatches">51</div>
-      <div class="t-meta" id="kpiAuditSub">307 Audited Rows · 6 Preserved Self-Kills</div>
+      <div class="t-val" id="kpiBatches">70</div>
+      <div class="t-meta" id="kpiAuditSub">422 Total Audited (416 Active + 6 Self-Kills)</div>
     </div>
   </section>
 
@@ -2064,7 +2064,7 @@ html {
         <div class="viz-head">
           <div>
             <h3 class="viz-title">All-Sky Galactic Map (Mollweide Projection)</h3>
-            <p class="viz-sub">All 307 audited Gaia DR4 systems in Galactic coordinates (l, b)</p>
+            <p class="viz-sub">All 307 audited Gaia DR4 systems (Batches 1–51) in Galactic coordinates (l, b)</p>
           </div>
           <div class="viz-legend">
             <span><i class="leg-dot" style="background:#d6b462"></i>Exotic WD (7)</span>
@@ -2080,7 +2080,7 @@ html {
         <div class="viz-head">
           <div>
             <h3 class="viz-title">Period vs. Companion Mass (M<sub>2</sub>) Discovery Plane</h3>
-            <p class="viz-sub" id="massPlaneSub">283 orbit-solved active systems (272 plotted; 11 omitted: M<sub>2</sub> unavailable)</p>
+            <p class="viz-sub" id="massPlaneSub">283 orbit-solved active systems in Batches 1–51 (272 plotted; 11 omitted: M<sub>2</sub> unavailable)</p>
           </div>
           <div class="viz-legend">
             <span><i class="leg-dot" style="background:rgba(123,161,199,.38);border:1px solid #7ba1c7"></i>NS (1.4–2.2 M<sub>&odot;</sub>)</span>
@@ -2186,7 +2186,7 @@ html {
       <div class="hub-panel" id="tab-blind">
         <div class="hub-grid">
           <div class="hub-box">
-            <h4>All-Sky Benchmark &amp; Blind Recoveries (98 Published Systems)</h4>
+            <h4>All-Sky Benchmark &amp; Blind Recoveries (104 Published Systems: 98 B1–51 + 6 B70)</h4>
             <ul>
               <li><strong>Gaia BH2:</strong> Blindly ranked <strong>#1 all-sky</strong> by the OURANOS 3D &Lambda;<sub>dark</sub> photocenter darkness engine.</li>
               <li><strong>Gaia NS1:</strong> Independently recovered through standard NSS orbital mass-function &amp; kinematic vetting (and again in Batch 57).</li>
@@ -2280,7 +2280,7 @@ html {
 
 <footer>
   <div class="footer-inner">
-    <div><strong>OURANOS v8.0 Gaia DR4 Portal · Vetter v6.0 (legacy v5.0 preserved)</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
+    <div><strong>OURANOS v8.1 Gaia DR4 Portal · Vetter v6.0 (legacy v5.0 preserved)</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
     <div style="font-family:var(--mono);">Unified Registry v8.1: 416 Unique Leads (Batches 1–70) + 6 Preserved Self-Kills · 104 Blind Recoveries · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/VERSION.json" target="_blank" rel="noopener">VERSION.json</a> · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/schemas/ouranos_candidate_v1.schema.json" target="_blank" rel="noopener">ouranos_candidate_v1</a> · score_calibrated_probability: false · Dec 2026</div>
   </div>
 </footer>
@@ -2421,7 +2421,7 @@ function renderStats() {
   document.getElementById("kpiRvs").textContent = s.rvs_confirmed + " / " + s.active_discoveries;
   document.getElementById("kpiClassSub").textContent = s.exotic_wds + " Exotic WDs · " + s.class_a + " Class A · " + s.class_b + " Class B";
   document.getElementById("kpiBlind").textContent = "104";
-  document.getElementById("kpiBatches").textContent = s.batches;
+  document.getElementById("kpiBatches").textContent = "70";
   document.getElementById("kpiAuditSub").textContent = s.audited_rows + " Audited Rows · " + s.self_kills + " Preserved Self-Kills";
   const dr4Blind = Object.keys(s).filter(k => k.startsWith("dr4_batch")).reduce((acc, k) => acc + (Number(s[k]) || 0), 0);
   const chipLabels = {

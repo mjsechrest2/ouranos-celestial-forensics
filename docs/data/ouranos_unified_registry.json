@@ -5096,7 +5096,11 @@
       "m2_msun": 3.019301,
       "fluxratio_g": -0.024523357,
       "period_d": 348.55993789178206,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": 3.35,
+      "eccentricity": 0.123,
+      "dr3_dr4_gate": "PASS",
+      "web_vet_status": "ZERO_WEB_HITS"
     },
     {
       "source_id": "5295639013192061184",
