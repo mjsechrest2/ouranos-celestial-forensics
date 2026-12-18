@@ -5377,8 +5377,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5524867675550497792",
@@ -5510,8 +5511,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5325728935593593344",
@@ -5529,8 +5531,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "4307308180152872960",
@@ -5567,8 +5570,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "PASS",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5258280842214814336",
@@ -5586,8 +5590,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5865542866582084480",
@@ -5605,8 +5610,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5525164161434702464",
@@ -5624,8 +5630,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "PASS",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2027930488871660288",
@@ -5643,8 +5650,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "DIFF(P3=1072.3d,K3=5.62207858450555)",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2067310631656421248",
@@ -5662,8 +5670,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "PASS",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2030800351637970048",
@@ -5681,8 +5690,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5854592070048420352",
@@ -5700,8 +5710,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "4312392635494398208",
@@ -5719,8 +5730,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "424414310125712128",
@@ -5738,8 +5750,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "6228408122067661952",
@@ -5833,8 +5846,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5259824728326709120",
@@ -5852,8 +5866,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2171296462823364096",
@@ -5928,8 +5943,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5354661213996760832",
@@ -5947,8 +5963,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "520352128482187136",
@@ -5966,8 +5983,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": true,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5314209803246381952",
@@ -5985,8 +6003,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "430506257382310528",
@@ -6004,8 +6023,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "512036590764157056",
@@ -6023,8 +6043,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "509400580362480640",
@@ -6042,8 +6063,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5618522186227598848",
@@ -6061,8 +6083,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2171344532102664576",
@@ -6080,8 +6103,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "4053682286789340800",
@@ -6099,8 +6123,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5877589665794791296",
@@ -6118,8 +6143,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5973232333931756800",
@@ -6137,8 +6163,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2009930757636732160",
@@ -6156,8 +6183,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "1383500813918671744",
@@ -6175,8 +6203,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": true,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2917888944255817344",
@@ -6194,8 +6223,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": true,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "422712437923637248",
@@ -6213,8 +6243,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2080903103644736896",
@@ -6232,8 +6263,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "3098582719525081344",
@@ -6251,8 +6283,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5870576018536612864",
@@ -6270,8 +6303,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5818874988883127552",
@@ -6410,8 +6444,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5967248929089996928",
@@ -6470,8 +6505,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "6058757188753566464",
@@ -6490,8 +6526,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "DIFF(P3=899.3d)",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "275157668236940928",
@@ -6510,8 +6547,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "DIFF(P3=942.1d)",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5355122012448012800",
@@ -6530,8 +6568,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "PASS",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5515372361865056768",
@@ -6550,8 +6589,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "518527729455336064",
@@ -6630,8 +6670,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5862429496337774080",
@@ -6650,8 +6691,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "196406419202392192",
@@ -6690,8 +6732,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "180549365585406848",
@@ -6750,8 +6793,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "3105724558644916736",
@@ -6770,8 +6814,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "4041358994821066112",
@@ -6810,8 +6855,9 @@
       "f_mass_ratio": null,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": true,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "5878343896360342528",
@@ -6830,8 +6876,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "PASS",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2065643084836233472",
@@ -6850,8 +6897,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     },
     {
       "source_id": "2167411299826456064",
@@ -6870,8 +6918,9 @@
       "f_mass_ratio": 1.0,
       "dr3_dr4_gate": "NO_DR3_ORBIT",
       "in_ap_emission": false,
-      "web_vet_status": "PENDING_WEB_VET",
-      "score_calibrated_probability": false
+      "web_vet_status": "ZERO_WEB_HITS",
+      "score_calibrated_probability": false,
+      "web_vet_batch": "Batch 72 (2026-12-18)"
     }
   ]
 }

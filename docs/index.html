@@ -1783,10 +1783,10 @@ html {
   <canvas id="heroStarfield" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
-      <div class="hero-badge hero-anim hero-anim-d1" id="heroBadge">OURANOS v8.1 · Gaia DR4 · 71 Batches</div>
+      <div class="hero-badge hero-anim hero-anim-d1" id="heroBadge">OURANOS v8.1 · Gaia DR4 · 72 Batches</div>
       <h1 class="hero-anim hero-anim-d2">Hunting <span>Hidden Compact Remnants</span> Across the Gaia DR4 Sky</h1>
       <p class="hero-lead hero-anim hero-anim-d3">
-        An open, referee-grade <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census with <strong>432 unique dark-companion discoveries</strong> (Batches 1–71, deduplicated across the entire sky) and <strong>105 blind recoveries</strong> — including Gaia BH1, BH3, BH12, BH18, and BH26 recovered automatically at the top of our inverted mass-ratio (<code class="mono">M₂ &gt; M₁</code>) sweep.
+        An open, referee-grade <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census with <strong>432 unique dark-companion discoveries</strong> (Batches 1–72, deduplicated across the entire sky) and <strong>105 blind recoveries</strong> — including Gaia BH1, BH3, BH12, BH18, and BH26 recovered automatically at the top of our inverted mass-ratio (<code class="mono">M₂ &gt; M₁</code>) sweep.
       </p>
       <div class="hero-actions hero-anim hero-anim-d4">
         <a href="#unified-registry" class="btn btn-primary">Explore All 432 Discoveries</a>
@@ -1854,7 +1854,7 @@ html {
     <div class="t-card t-accent-teal">
       <div class="t-label">Active Unpublished Discoveries</div>
       <div class="t-val" id="kpiActive">432</div>
-      <div class="t-meta" id="kpiActiveSub">301 Baseline + 131 New (Batches 52–71)</div>
+      <div class="t-meta" id="kpiActiveSub">301 Baseline + 131 New (Batches 52–72)</div>
     </div>
     <div class="t-card t-accent-violet">
       <div class="t-label">Gaia RVS-Confirmed</div>
@@ -1868,7 +1868,7 @@ html {
     </div>
     <div class="t-card t-accent-slate">
       <div class="t-label">Discovery Batches</div>
-      <div class="t-val" id="kpiBatches">71</div>
+      <div class="t-val" id="kpiBatches">72</div>
       <div class="t-meta" id="kpiAuditSub">438 Total Audited (432 Active + 6 Self-Kills)</div>
     </div>
   </section>
@@ -1930,7 +1930,7 @@ html {
       <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;">
         <div>
           <div style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;color:#a5b4fc;text-transform:uppercase;">Unified Registry v8.1 · Live Deduplicated Total (Dec 17, 2026)</div>
-          <h2 style="font-size:1.65rem;font-weight:700;color:var(--ink);margin:4px 0 0;">432 Unique Dark-Companion Discoveries <span style="font-size:0.9rem;font-weight:400;color:var(--ink-muted);">· Batches 1–71 · 105 Blind Recoveries</span></h2>
+          <h2 style="font-size:1.65rem;font-weight:700;color:var(--ink);margin:4px 0 0;">432 Unique Dark-Companion Discoveries <span style="font-size:0.9rem;font-weight:400;color:var(--ink-muted);">· Batches 1–72 · 105 Blind Recoveries</span></h2>
           <div style="font-size:0.86rem;color:var(--ink-muted);margin-top:6px;line-height:1.5;">
             Zero-web-hit headline finds:
             <code class="mono">5934600855467974016</code> (7.14 M☉ BH-range, DR3→DR4 PASS),
@@ -2283,7 +2283,7 @@ html {
 <footer>
   <div class="footer-inner">
     <div><strong>OURANOS v8.1 · Gaia DR4 Portal</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
-    <div style="font-family:var(--mono);">Unified Registry v8.1: 432 Unique Leads (Batches 1–71) + 6 Preserved Self-Kills · 105 Blind Recoveries · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/VERSION.json" target="_blank" rel="noopener">VERSION.json</a> · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/schemas/ouranos_candidate_v1.schema.json" target="_blank" rel="noopener">ouranos_candidate_v1</a> · score_calibrated_probability: false · Dec 2026</div>
+    <div style="font-family:var(--mono);">Unified Registry v8.1: 432 Unique Leads (Batches 1–72) + 6 Preserved Self-Kills · 105 Blind Recoveries · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/VERSION.json" target="_blank" rel="noopener">VERSION.json</a> · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/schemas/ouranos_candidate_v1.schema.json" target="_blank" rel="noopener">ouranos_candidate_v1</a> · score_calibrated_probability: false · Dec 2026</div>
   </div>
 </footer>
 
@@ -2423,7 +2423,7 @@ function renderStats() {
   document.getElementById("kpiRvs").textContent = s.rvs_confirmed + " / " + s.active_discoveries;
   document.getElementById("kpiClassSub").textContent = s.exotic_wds + " Exotic WDs · " + s.class_a + " Class A · " + s.class_b + " Class B";
   document.getElementById("kpiBlind").textContent = "105";
-  document.getElementById("kpiBatches").textContent = "71";
+  document.getElementById("kpiBatches").textContent = "72";
   document.getElementById("kpiAuditSub").textContent = s.audited_rows + " Audited Rows · " + s.self_kills + " Preserved Self-Kills";
   const dr4Blind = Object.keys(s).filter(k => k.startsWith("dr4_batch")).reduce((acc, k) => acc + (Number(s[k]) || 0), 0);
   const chipLabels = {

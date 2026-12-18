@@ -17,12 +17,12 @@
     "audited_rows": 307,
     "blind_recoveries": 98
   },
-  "updated_utc": "2026-12-17",
+  "updated_utc": "2026-12-18",
   "unified_registry_version": "v8.1",
   "unified_registry_count": 432,
   "staged_unpromoted_count": 131,
   "unified_registry_path": "data/ouranos_v8_1_unified_registry.json",
-  "unified_batches": 71,
+  "unified_batches": 72,
   "unified_blind_recoveries": 105,
   "unified_total_audited": 438
 }
