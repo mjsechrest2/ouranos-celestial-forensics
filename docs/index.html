@@ -1770,7 +1770,7 @@ html {
       <a href="#followup-queue">Follow-Up Queue</a>
       <a href="#apex-gallery">Apex Gallery</a>
       <a href="#visualizations">Sky &amp; Mass Plane</a>
-      <a href="#unified-registry">Discoveries (958)</a>
+      <a href="#unified-registry">Candidates (958)</a>
       <a href="#science-hub">Science &amp; Audits</a>
       <span class="pill-live" id="topVersionBadge">v8.1 · Gaia DR4 · 958 Leads</span>
     </nav>
@@ -1786,10 +1786,10 @@ html {
       <div class="hero-badge hero-anim hero-anim-d1" id="heroBadge">OURANOS v8.1 · Gaia DR4 · 87 Batches</div>
       <h1 class="hero-anim hero-anim-d2">Hunting <span>Hidden Compact Remnants</span> Across the Gaia DR4 Sky</h1>
       <p class="hero-lead hero-anim hero-anim-d3">
-        An open, referee-grade <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census with <strong>958 unique dark-companion discoveries</strong> (Batches 1–87, deduplicated across the entire sky) and <strong>105 blind recoveries</strong> — including Gaia BH1, BH3, BH12, BH18, and BH26 recovered automatically at the top of our inverted mass-ratio (<code class="mono">M₂ &gt; M₁</code>) sweep.
+        An open <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census with <strong>958 unique dark-companion candidates</strong> (Batches 1–87, deduplicated across the entire sky) and <strong>105 blind recoveries</strong> — including Gaia BH1, BH3, BH12, BH18, and BH26 recovered automatically at the top of our inverted mass-ratio (<code class="mono">M₂ &gt; M₁</code>) sweep.
       </p>
       <div class="hero-actions hero-anim hero-anim-d4">
-        <a href="#unified-registry" class="btn btn-primary">Explore All 958 Discoveries</a>
+        <a href="#unified-registry" class="btn btn-primary">Explore All 958 Candidates</a>
         <a href="reports/OURANOS_v5_0_AllSky_Master_Report.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Report PDF</a>
         <a href="reports/OURANOS_v5_0_Simplified_Findings_Summary.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Summary PDF</a>
         <a href="https://docs.google.com/spreadsheets/d/1s8UIZTEu4Jg82KFmqdhAdHx-UKA6aaNFycYrBpU6SMQ/edit?usp=drivesdk&amp;ouid=112878400479637602625" target="_blank" rel="noopener" class="btn btn-gold">Master Sheet</a>
@@ -1842,7 +1842,7 @@ html {
       <a href="#live-hunts">Live Hunts</a>
       <a href="#apex-gallery">Apex Gallery</a>
       <a href="#visualizations">Sky Map &amp; Mass Plane</a>
-      <a href="#unified-registry">Discoveries (958)</a>
+      <a href="#unified-registry">Candidates (958)</a>
       <a href="#science-hub">Science &amp; Audits</a>
     </nav>
   </div>
@@ -1929,8 +1929,8 @@ html {
     <div style="background:linear-gradient(135deg,rgba(124,92,255,0.16),rgba(56,189,248,0.09));border:1px solid rgba(124,92,255,0.40);border-radius:16px;padding:22px 24px;">
       <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;">
         <div>
-          <div style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;color:#a5b4fc;text-transform:uppercase;">Unified Registry v8.1 · Live Deduplicated Total (Dec 17, 2026)</div>
-          <h2 style="font-size:1.65rem;font-weight:700;color:var(--ink);margin:4px 0 0;">958 Unique Dark-Companion Discoveries <span style="font-size:0.9rem;font-weight:400;color:var(--ink-muted);">· Batches 1–84 · 105 Blind Recoveries</span></h2>
+          <div style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;color:#a5b4fc;text-transform:uppercase;">Unified Registry v8.1 · Live Deduplicated Total (Dec 18, 2026)</div>
+          <h2 style="font-size:1.65rem;font-weight:700;color:var(--ink);margin:4px 0 0;">958 Unique Dark-Companion Candidates <span style="font-size:0.9rem;font-weight:400;color:var(--ink-muted);">· Batches 1–87 · 105 Blind Recoveries</span></h2>
           <div style="font-size:0.86rem;color:var(--ink-muted);margin-top:6px;line-height:1.5;">
             Zero-web-hit headline finds:
             <code class="mono">5934600855467974016</code> (7.14 M☉ BH-range, DR3→DR4 PASS),
@@ -1960,10 +1960,18 @@ html {
         <em>Counted strictly as blind recoveries (105 total), never double-counted as novel.</em>
       </div>
 
+      <!-- Red-Team Scientific Caveats Strip -->
+      <div style="margin-top:10px;padding:10px 14px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.32);font-size:0.8rem;color:#fef3c7;line-height:1.5;">
+        <strong style="color:#fcd34d;">Scientific Caveats:</strong>
+        All 958 rows are <strong>unconfirmed archival candidates</strong> (heuristic triage, not calibrated posteriors; follow-up spectroscopy required).
+        <strong>159 / 638</strong> entries with <code class="mono">nss_masses.fluxratio</code> have negative point estimates (<code class="mono">f<sub>G</sub> &lt; 0</code>, min <code class="mono">−0.2610</code>), reflecting unconstrained fits consistent with zero secondary flux (not negative luminosity) — explicitly tagged below.
+        Web-vet scope: <strong>605</strong> entries explicitly checked in B69–B87 (<strong>604</strong> zero hits, <strong>1</strong> non-binary mention); <strong>353</strong> earlier B1–B68 rows carry <code class="mono">pre-schema audit</code>.
+      </div>
+
       <!-- Live Interactive v8.1 New Leads Explorer -->
       <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <div style="display:flex;flex-wrap:wrap;gap:6px;" id="v81Chips" role="group" aria-label="Filter v8.1 discoveries">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;" id="v81Chips" role="group" aria-label="Filter v8.1 candidates">
             <button type="button" class="chip active" data-v81="ALL">All 958 Leads</button>
             <button type="button" class="chip" data-v81="BATCH69_HEAVY_BH_STAGED">Heavy BH-Range (19)</button>
             <button type="button" class="chip" data-v81="BATCH69_HIGH_E_STAGED">High-e Natal Kick (29)</button>
@@ -3260,11 +3268,13 @@ document.addEventListener("DOMContentLoaded", () => {
         : "—";
       const badges = [];
       if (e.web_vet_status === "ZERO_WEB_HITS") badges.push('<span style="color:#6ee7b7;">0 web hits</span>');
+      else if (e.web_vet_status === "WEB_HIT_NON_BINARY") badges.push('<span style="color:#cbd5e1;">non-binary hit</span>');
+      else if (e.web_vet_status === "PRE_SCHEMA_AUDIT") badges.push('<span style="color:#94a3b8;">pre-schema audit</span>');
       else if (e.web_vet_status === "PENDING_WEB_VET") badges.push('<span style="color:#fcd34d;">web vet pending</span>');
       if (e.dr3_dr4_gate === "PASS") badges.push('<span style="color:#7dd3fc;">DR3→DR4 PASS</span>');
-      else if (String(e.dr3_dr4_gate||"").startsWith("DIFF")) badges.push(`<span style="color:#fcd34d;">${esc(e.dr3_dr4_gate)}</span>`);
+      else if (e.dr3_dr4_gate === "DIFF") badges.push(`<span style="color:#fcd34d;" title="${esc(e.dr3_dr4_note || "DR3 vs DR4 period mismatch >5%")}">DR3→DR4 DIFF</span>`);
       if (e.in_ap_emission) badges.push('<span style="color:#fda4af;">em-flag</span>');
-      if (typeof e.fluxratio_g === "number" && e.fluxratio_g < -0.1) badges.push('<span style="color:#fda4af;">noisy fr</span>');
+      if (e.fluxratio_unconstrained_neg || (typeof e.fluxratio_g === "number" && e.fluxratio_g < 0)) badges.push('<span style="color:#fdba74;" title="Unconstrained nss_masses.fluxratio posterior overlapping zero (not negative luminosity)">f<sub>G</sub>&lt;0 (unconstrained)</span>');
       const simbadUrl = `https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Gaia+DR3+${encodeURIComponent(e.source_id)}`;
       return `<tr style="border-bottom:1px solid rgba(148,163,184,0.12);">
         <td style="padding:8px 10px;font-family:var(--mono);color:#e2e8f0;"><a href="${simbadUrl}" target="_blank" rel="noopener" style="color:#c4b5fd;text-decoration:none;" title="Open in SIMBAD">${esc(e.source_id)} ↗</a>${e.alias?`<div style="font-family:var(--sans);font-size:0.71rem;color:#94a3b8;">${esc(e.alias)}</div>`:""}</td>
