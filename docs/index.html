@@ -1789,7 +1789,7 @@ html {
         An open, referee-grade <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census with <strong>416 unique dark-companion discoveries</strong> (301 baseline <code class="mono">v8.0</code> + <strong>115 new</strong> across Batches 52–70) and <strong>104 blind recoveries</strong> — including Gaia BH1, BH3, BH12, BH18, and BH26 recovered automatically at the top of our inverted mass-ratio (<code class="mono">M₂ &gt; M₁</code>) sweep.
       </p>
       <div class="hero-actions hero-anim hero-anim-d4">
-        <a href="#catalog-section" class="btn btn-primary">Explore Catalog</a>
+        <a href="#unified-registry" class="btn btn-primary">Explore All 416 Discoveries</a>
         <a href="reports/OURANOS_v5_0_AllSky_Master_Report.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Archive Report PDF (v5.0)</a>
         <a href="reports/OURANOS_v5_0_Simplified_Findings_Summary.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Archive Summary PDF (v5.0)</a>
         <a href="https://docs.google.com/spreadsheets/d/1s8UIZTEu4Jg82KFmqdhAdHx-UKA6aaNFycYrBpU6SMQ/edit?usp=drivesdk&amp;ouid=112878400479637602625" target="_blank" rel="noopener" class="btn btn-gold">v5.2 Archive Sheet</a>
@@ -1930,7 +1930,7 @@ html {
       <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;">
         <div>
           <div style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;color:#a5b4fc;text-transform:uppercase;">Unified Registry v8.1 · Live Deduplicated Total (Dec 17, 2026)</div>
-          <div style="font-size:1.55rem;font-weight:700;color:var(--ink);margin-top:4px;">416 Unique Dark-Companion Leads <span style="font-size:0.9rem;font-weight:400;color:var(--ink-muted);">(301 Baseline v8.0 + 115 New Batches 52–70 · 104 Blind Recoveries)</span></div>
+          <h2 style="font-size:1.65rem;font-weight:700;color:var(--ink);margin:4px 0 0;">416 Unique Dark-Companion Discoveries <span style="font-size:0.9rem;font-weight:400;color:var(--ink-muted);">· Batches 1–70 · 104 Blind Recoveries</span></h2>
           <div style="font-size:0.86rem;color:var(--ink-muted);margin-top:6px;line-height:1.5;">
             Zero-web-hit headline finds:
             <code class="mono">5934600855467974016</code> (7.14 M☉ BH-range, DR3→DR4 PASS),
@@ -1944,7 +1944,6 @@ html {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a href="data/ouranos_unified_registry.json" download class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;">Download v8.1 JSON (416) ↓</a>
-          <a href="#catalog-section" class="btn btn-ghost" style="padding:8px 14px;font-size:0.82rem;">Detailed Forensics Drawer ↓</a>
         </div>
       </div>
 
@@ -2094,11 +2093,11 @@ html {
   </section>
 
   <!-- Scannable 6-Column Filterable & Sortable Catalog -->
-  <section id="catalog-section" class="reveal-on-scroll">
+  <section id="catalog-section" class="reveal-on-scroll" style="display:none;" aria-hidden="true">
     <div class="section-head">
       <div>
         <div class="section-kicker">Single-Source Audited Registry · Click Any Row for Forensics Drawer</div>
-        <h2 class="section-title">Legacy Forensics Drawer (Batches 1–51 · 301 Active + 6 Self-Kills)</h2>
+        <h2 class="section-title">OURANOS Discovery Catalog</h2>
       </div>
     </div>
     <div class="catalog-card">
@@ -3204,7 +3203,7 @@ document.addEventListener("DOMContentLoaded", () => {
       else if (String(e.dr3_dr4_gate||"").startsWith("DIFF")) badges.push(`<span style="color:#fcd34d;">${esc(e.dr3_dr4_gate)}</span>`);
       if (e.in_ap_emission) badges.push('<span style="color:#fda4af;">em-flag</span>');
       return `<tr style="border-bottom:1px solid rgba(148,163,184,0.12);">
-        <td style="padding:8px 10px;font-family:var(--mono);color:#e2e8f0;">${esc(e.source_id)}</td>
+        <td style="padding:8px 10px;font-family:var(--mono);color:#e2e8f0;">${esc(e.source_id)}${e.alias?`<div style="font-family:var(--sans);font-size:0.71rem;color:#94a3b8;">${esc(e.alias)}</div>`:""}</td>
         <td style="padding:8px 10px;color:#cbd5e1;">${esc(labelFor(e))}</td>
         <td style="padding:8px 10px;text-align:right;font-family:var(--mono);">${fmt(e.m1_msun,2)}</td>
         <td style="padding:8px 10px;text-align:right;font-family:var(--mono);">${m2}</td>
