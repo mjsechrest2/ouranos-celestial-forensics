@@ -19,10 +19,10 @@
   },
   "updated_utc": "2026-12-18",
   "unified_registry_version": "v8.1",
-  "unified_registry_count": 842,
-  "staged_unpromoted_count": 541,
+  "unified_registry_count": 874,
+  "staged_unpromoted_count": 573,
   "unified_registry_path": "data/ouranos_v8_1_unified_registry.json",
-  "unified_batches": 84,
+  "unified_batches": 85,
   "unified_blind_recoveries": 105,
-  "unified_total_audited": 848
+  "unified_total_audited": 880
 }
