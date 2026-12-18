@@ -1,0 +1,138 @@
+{
+  "batch": "Batch 66 (High-Latitude NS-Range Supplementary NSS Sweep \u2014 gaiadr4.nss_masses_supp)",
+  "date_utc": "2026-12-17",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "hardened_vetter_version": "v6.0",
+  "baseline_active": 301,
+  "promoted": 0,
+  "query_filters": "1.4 <= m2 < 2.5, m2_lower >= 1.25, m1 <= 1.8, fluxratio <= 0.03, plx/err >= 10, |b| >= 10 deg, excluding bh_two_body_orbit, vari_eclipsing_binary, nss_multiple_orbits(_supp), and v8.0",
+  "counts": {
+    "returned": 3,
+    "novel_zero_web_hits": 1,
+    "prior_claim_or_known_star": 2,
+    "promoted": 0
+  },
+  "candidates": [
+    {
+      "source_id": "5373830443304690176",
+      "tier": "PRIOR_CLAIM_OR_KNOWN_STAR",
+      "observed": {
+        "ra_deg": 171.83432729443882,
+        "dec_deg": -47.3140009918363,
+        "gal_b_deg": 13.182,
+        "phot_g_mean_mag": 11.953581,
+        "bp_rp": 1.6867104,
+        "parallax_mas": 0.3803673383324483,
+        "parallax_error_mas": 0.021029199,
+        "ruwe": 2.5745828,
+        "radial_velocity_kms": -15.690493,
+        "rv_nb_transits": 87,
+        "nss_supp_m1_msun": 0.98450357,
+        "nss_supp_m2_msun": 1.6769958,
+        "nss_supp_m2_lower_msun": 1.535482,
+        "nss_supp_m2_upper_msun": 1.8167223,
+        "nss_supp_fluxratio": -0.18548313,
+        "nss_supp_flag": "MS",
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 18.09,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE"
+      },
+      "hypothesized": {
+        "verdict": "DEP_PRIOR_WEB_HIT",
+        "score_calibrated_probability": false
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "KNOWN_CLAIM: Listed 'undecided' on Skydex DR4 dark-companion scorecard (@rpinho, 2026-12-17)"
+      }
+    },
+    {
+      "source_id": "4363863175634546432",
+      "tier": "TIER_1_NOVEL_NS_SUPP",
+      "observed": {
+        "ra_deg": 261.7346081466446,
+        "dec_deg": -3.230308090721037,
+        "gal_b_deg": 17.131,
+        "phot_g_mean_mag": 12.624617,
+        "bp_rp": 1.769022,
+        "parallax_mas": 0.5463889034745241,
+        "parallax_error_mas": 0.012438408,
+        "ruwe": null,
+        "radial_velocity_kms": 43.89127,
+        "rv_nb_transits": 31,
+        "nss_supp_m1_msun": 1.611338,
+        "nss_supp_m2_msun": 1.5723014,
+        "nss_supp_m2_lower_msun": 1.3390902,
+        "nss_supp_m2_upper_msun": 1.8161418,
+        "nss_supp_fluxratio": -0.020811921,
+        "nss_supp_flag": "M",
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 43.93,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE"
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_ORBIT_AND_AP_CHECK",
+        "score_calibrated_probability": false
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "0 Google web hits (2026-12-17)"
+      }
+    },
+    {
+      "source_id": "1082342036450468224",
+      "tier": "PRIOR_CLAIM_OR_KNOWN_STAR",
+      "observed": {
+        "ra_deg": 115.20624805055986,
+        "dec_deg": 57.08281801085683,
+        "gal_b_deg": 29.091,
+        "phot_g_mean_mag": 5.6083407,
+        "bp_rp": 1.6085525,
+        "parallax_mas": 5.185004470174107,
+        "parallax_error_mas": 0.2350505,
+        "ruwe": 12.485044,
+        "radial_velocity_kms": -25.790174,
+        "rv_nb_transits": 57,
+        "nss_supp_m1_msun": 1.0635623,
+        "nss_supp_m2_msun": 1.4152085,
+        "nss_supp_m2_lower_msun": 1.2580644,
+        "nss_supp_m2_upper_msun": 1.5855321,
+        "nss_supp_fluxratio": 0.01504295,
+        "nss_supp_flag": "M",
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 22.06,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE"
+      },
+      "hypothesized": {
+        "verdict": "DEP_PRIOR_WEB_HIT",
+        "score_calibrated_probability": false
+      },
+      "vetting": {
+        "in_v8_0_307": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "KNOWN_STAR: 23 Lyncis (HR 2929 / HIP 37406)"
+      }
+    }
+  ]
+}

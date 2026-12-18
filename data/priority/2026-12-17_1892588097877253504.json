@@ -1,0 +1,87 @@
+{
+  "priority_freeze_date_utc": "2026-12-17",
+  "status": "CANDIDATE_STAGED_PRIORITY_FREEZE",
+  "active_promotion": false,
+  "channel": "nss_supp_massgap_astrospectrosb1",
+  "source_id": "1892588097877253504",
+  "coordinates_icrs_j2016": {
+    "ra_deg": 332.8588381893051,
+    "dec_deg": 27.964911761295628,
+    "gal_b_deg": -22.851
+  },
+  "host_properties": {
+    "spectral_type_espels": "B",
+    "g_mag": 11.137306,
+    "bp_rp": 0.069880486,
+    "parallax_mas": 0.23480112961667393,
+    "parallax_error_mas": 0.016123008,
+    "parallax_snr": 14.56,
+    "distance_pc_inv_plx": 3604.7,
+    "ag_esphs": 0.43015888,
+    "ag_gspphot": 0.3612,
+    "m_g_uncorrected": -1.647,
+    "m_g0_corrected": -2.077,
+    "bp_rp0_corrected": -0.088,
+    "teff_esphs_k": 11116.017,
+    "teff_esphs_err_k": 147.20161,
+    "logg_esphs": 2.5550926,
+    "logg_esphs_err": 0.06642455,
+    "vsini_esphs_kms": 19.470127,
+    "m1_msun": 3.3520644,
+    "m1_lower_msun": 3.2829664,
+    "m1_upper_msun": 3.4392798
+  },
+  "orbit_solution": {
+    "catalog": "gaiadr4.nss_two_body_orbit_supp",
+    "solution_type": "AstroSpectroSB1",
+    "period_d": 348.55993789178206,
+    "period_error_d": 1.1506368,
+    "eccentricity": 0.12291459457323656,
+    "eccentricity_error": 0.046970908,
+    "inclination_deg": 67.78062931128376,
+    "inclination_error_deg": 3.484478,
+    "semi_amplitude_primary_kms": 24.792462149138597,
+    "semi_amplitude_primary_error_kms": 2.7416756,
+    "rv_amplitude_source": "EPOCH_FIT",
+    "significance": 24.802553,
+    "gof": 1.142271,
+    "efficiency": 0.40164775,
+    "flags": 0,
+    "f_m_obs_msun": 0.5379,
+    "f_m_model_msun": 0.5379,
+    "f_m_ratio_obs_to_model": 1.0
+  },
+  "companion_estimate": {
+    "m2_msun": 3.019301,
+    "m2_lower_msun": 2.498541,
+    "m2_upper_msun": 3.609795,
+    "fluxratio_g": -0.024523357,
+    "fluxratio_upper_g": 0.06764019,
+    "nss_supp_flag": null,
+    "score_calibrated_probability": false
+  },
+  "red_team_checks": {
+    "in_v8_0_307": false,
+    "in_bh_two_body_orbit": false,
+    "in_vari_eclipsing_binary": false,
+    "in_nss_multiple_orbits": false,
+    "in_nss_multiple_orbits_supp": false,
+    "in_ap_emission": false,
+    "dr3_dr4_consistency": {
+      "dplx_sigma": 2.48,
+      "dpmra_sigma": 4.45,
+      "dpmdec_sigma": 0.71,
+      "dr3_ag_gspphot": 0.0,
+      "dr3_teff_gspphot": 7899.9917,
+      "dr3_logg_gspphot": 2.4802,
+      "status": "PASS"
+    },
+    "web_vet": "0 Google web hits (2026-12-17)"
+  },
+  "required_followup_before_promotion": [
+    "High-resolution blue/UV multi-epoch spectroscopy (check for B9V secondary lines, stripped/post-AGB primary, or hidden inner binary)",
+    "Cross-check epoch RVs against AstroSpectroSB1 K1 = 24.79 \u00b1 2.74 km/s",
+    "External light-curve inspection (TESS / ZTF / ASAS-SN) for ellipsoidal modulation or grazing eclipses"
+  ],
+  "public_wording_rule": "Candidate/lead only; do not claim discovery or verification without spectroscopic and imaging confirmation."
+}
