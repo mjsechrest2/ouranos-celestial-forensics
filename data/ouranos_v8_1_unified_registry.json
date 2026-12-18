@@ -5,9 +5,9 @@
   "hardened_vetter_version": "v6.0",
   "score_calibrated_probability": false,
   "counts": {
-    "total_unique_leads": 353,
+    "total_unique_leads": 354,
     "v8_0_active_archived": 301,
-    "new_staged_unique_leads": 52,
+    "new_staged_unique_leads": 53,
     "preserved_self_kills": 6,
     "blind_recoveries": 98,
     "by_status": {
@@ -17,7 +17,8 @@
       "BATCH64_VCC_STAGED": 10,
       "BATCH65_NSS_SUPP_STAGED": 13,
       "BATCH66_NS_SUPP_STAGED": 1,
-      "BATCH67_ANTIDILUTION_STAGED": 18
+      "BATCH67_ANTIDILUTION_STAGED": 18,
+      "BATCH68_NSS_SUPP_STAGED": 1
     }
   },
   "headline_novel_massgap_leads": [
@@ -2926,6 +2927,15 @@
       "m2_msun": 2.3273008,
       "fluxratio_g": 0.04823957,
       "period_d": null,
+      "score_calibrated_probability": false
+    },
+    {
+      "source_id": "2932622159553354624",
+      "registry_status": "BATCH68_NSS_SUPP_STAGED",
+      "batch": "Batch 68 (anti-dilution nss_masses_supp)",
+      "class_bucket": "TIER_1_NOVEL_NSS_SUPP_ANTIDILUTION",
+      "m2_msun": 2.3222787,
+      "fluxratio_g": 0.007997011,
       "score_calibrated_probability": false
     }
   ]

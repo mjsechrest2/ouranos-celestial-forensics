@@ -1,0 +1,96 @@
+{
+  "batch": "Batch 68 (Anti-Dilution Supplementary NSS Sweep \u2014 gaiadr4.nss_masses_supp)",
+  "date_utc": "2026-12-17",
+  "mode": "staging_only",
+  "baseline_version": "v8.0",
+  "unified_registry_version": "v8.1",
+  "hardened_vetter_version": "v6.0",
+  "promoted": 0,
+  "counts": {
+    "returned": 2,
+    "novel_zero_web_hits": 1,
+    "prior_claim_skydex": 1
+  },
+  "candidates": [
+    {
+      "source_id": "356597326269550208",
+      "tier": "PRIOR_CLAIM_SKYDEX",
+      "observed": {
+        "ra_deg": 31.320259618966613,
+        "dec_deg": 48.3512673892732,
+        "gal_b_deg": -12.726,
+        "phot_g_mean_mag": 11.25472,
+        "bp_rp": 1.1524992,
+        "parallax_mas": 0.817278375309964,
+        "parallax_error_mas": 0.023143882,
+        "ruwe": 1.5002366,
+        "radial_velocity_kms": 24.073587,
+        "rv_nb_transits": 53,
+        "m1_msun": 2.0496202,
+        "m2_msun": 2.384194,
+        "m2_lower_msun": 2.1943936,
+        "m2_upper_msun": 2.5789979,
+        "fluxratio_g": -0.027150208,
+        "nss_flag": "MS",
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 35.31,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE"
+      },
+      "hypothesized": {
+        "verdict": "DEP_PRIOR_WEB_HIT",
+        "score_calibrated_probability": false
+      },
+      "vetting": {
+        "in_v8_1_prior": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "KNOWN_CLAIM: Listed 'undecided' on Skydex DR4 dark-companion scorecard (@rpinho, 2026-12-17)"
+      }
+    },
+    {
+      "source_id": "2932622159553354624",
+      "tier": "TIER_1_NOVEL_NSS_SUPP_ANTIDILUTION",
+      "observed": {
+        "ra_deg": 105.6923412460495,
+        "dec_deg": -19.67016914480554,
+        "gal_b_deg": -6.435,
+        "phot_g_mean_mag": 11.639171,
+        "bp_rp": 1.6317854,
+        "parallax_mas": 0.3691076614631495,
+        "parallax_error_mas": 0.0075295246,
+        "ruwe": 1.0853842,
+        "radial_velocity_kms": 37.705402,
+        "rv_nb_transits": 50,
+        "m1_msun": 1.693189,
+        "m2_msun": 2.3222787,
+        "m2_lower_msun": 1.9586712,
+        "m2_upper_msun": 2.7604985,
+        "fluxratio_g": 0.007997011,
+        "nss_flag": "M",
+        "ag_gspphot": null
+      },
+      "derived": {
+        "parallax_snr": 49.02,
+        "extinction_status": "EXTINCTION_UNAVAILABLE",
+        "rv_amplitude_source": "UNAVAILABLE"
+      },
+      "hypothesized": {
+        "verdict": "STAGING_NEEDS_ORBIT_AND_AP_CHECK",
+        "score_calibrated_probability": false
+      },
+      "vetting": {
+        "in_v8_1_prior": false,
+        "in_bh_two_body_orbit": false,
+        "in_vari_eclipsing_binary": false,
+        "in_nss_multiple_orbits": false,
+        "in_nss_multiple_orbits_supp": false,
+        "web_vet": "0 Google web hits (2026-12-17)"
+      }
+    }
+  ]
+}

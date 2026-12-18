@@ -118,7 +118,14 @@
           "ag_gspphot": 1.3501,
           "ebpminrp_gspphot": 0.6773
         },
-        "ag_gspphot": 1.3501
+        "ag_gspphot": 1.3501,
+        "ap_rvs": {
+          "source_id": "5521458875975075328",
+          "teff_gspspec_calib": 3968.8062,
+          "logg_gspspec_calib": 1.0856574,
+          "mh_gspspec_calib": -0.20462444,
+          "alphafe_gspspec_calib": -0.018646985
+        }
       },
       "derived": {
         "parallax_snr": 42.75,
@@ -143,7 +150,13 @@
         "in_nss_multiple_orbits_supp": false,
         "in_ap_emission": false,
         "web_vet": "0 Google web hits (2026-12-17)",
-        "mass_function_check": "PASS_EXACT_1.000"
+        "mass_function_check": "PASS_EXACT_1.000",
+        "dr3_dr4_consistency": {
+          "dplx_sigma": 3.6,
+          "dpmra_sigma": 34.3,
+          "dpmdec_sigma": 8.87,
+          "status": "CHECK_ORBITAL_SHIFT"
+        }
       }
     },
     {
@@ -688,7 +701,14 @@
           "ag_gspphot": 1.4708,
           "ebpminrp_gspphot": 0.7395
         },
-        "ag_gspphot": 1.4708
+        "ag_gspphot": 1.4708,
+        "ap_rvs": {
+          "source_id": "6056652865283221888",
+          "teff_gspspec_calib": 4913.8247,
+          "logg_gspspec_calib": 2.0589488,
+          "mh_gspspec_calib": -0.6722591,
+          "alphafe_gspspec_calib": 0.42806944
+        }
       },
       "derived": {
         "parallax_snr": 14.51,
@@ -713,7 +733,13 @@
         "in_nss_multiple_orbits_supp": false,
         "in_ap_emission": false,
         "web_vet": "0 Google web hits (2026-12-17)",
-        "mass_function_check": "PASS_EXACT_1.000"
+        "mass_function_check": "PASS_EXACT_1.000",
+        "dr3_dr4_consistency": {
+          "dplx_sigma": 3.38,
+          "dpmra_sigma": 2.39,
+          "dpmdec_sigma": 0.08,
+          "status": "PASS"
+        }
       }
     },
     {
@@ -756,7 +782,14 @@
           "ag_gspphot": 0.2597,
           "ebpminrp_gspphot": 0.1263
         },
-        "ag_gspphot": 0.2597
+        "ag_gspphot": 0.2597,
+        "ap_rvs": {
+          "source_id": "5369309453349923456",
+          "teff_gspspec_calib": 4683.223,
+          "logg_gspspec_calib": 2.344719,
+          "mh_gspspec_calib": 0.21298698,
+          "alphafe_gspspec_calib": -0.0060976245
+        }
       },
       "derived": {
         "parallax_snr": 50.78,
@@ -781,7 +814,13 @@
         "in_nss_multiple_orbits_supp": false,
         "in_ap_emission": false,
         "web_vet": "0 Google web hits (2026-12-17)",
-        "mass_function_check": "PASS_EXACT_1.000"
+        "mass_function_check": "PASS_EXACT_1.000",
+        "dr3_dr4_consistency": {
+          "dplx_sigma": 0.76,
+          "dpmra_sigma": 10.74,
+          "dpmdec_sigma": 37.07,
+          "status": "CHECK_ORBITAL_SHIFT"
+        }
       }
     },
     {
@@ -1162,5 +1201,6 @@
         "mass_function_check": "NOT_YET_COMPUTED"
       }
     }
-  ]
+  ],
+  "tier1_audit_updated_utc": "2026-12-17"
 }
