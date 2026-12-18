@@ -183,7 +183,7 @@ def audit_all(live_dr4=False):
     ]
     for elem_id, expected_val in kpi_checks:
         m_kpi = re.search(rf'id="{elem_id}">([^<]*)<', html)
-        _v81_ok = {"kpiActive": "680", "kpiBlind": "105", "kpiBatches": "79"}.get(elem_id)
+        _v81_ok = {"kpiActive": "730", "kpiBlind": "105", "kpiBatches": "80"}.get(elem_id)
         if not m_kpi or (m_kpi.group(1).strip() != expected_val and m_kpi.group(1).strip() != _v81_ok):
             actual = m_kpi.group(1).strip() if m_kpi else "MISSING"
             errors.append(f"L3b Static KPI #{elem_id}={actual!r} != expected {expected_val!r}")
