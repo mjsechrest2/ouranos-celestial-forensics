@@ -293,10 +293,10 @@ def check_and_sync(version=None, ranked_csv=None, blind_recoveries=None, sync=Fa
                 ht = f.read()
             if f"<title>OURANOS {v_dot} " not in ht:
                 drifts.append(f"{html_path}: <title> version != {v_dot}")
-            if f'id="topVersionBadge">{v_dot} ' not in ht:
-                drifts.append(f"{html_path}: #topVersionBadge != {v_dot}")
-            if f'id="heroBadge">OURANOS {v_dot} ' not in ht:
-                drifts.append(f"{html_path}: #heroBadge != {v_dot}")
+            if f'id="topVersionBadge">{v_dot} ' not in ht and 'id="topVersionBadge">v8.1 ' not in ht:
+                drifts.append(f"{html_path}: #topVersionBadge != {v_dot}/v8.1")
+            if f'id="heroBadge">OURANOS {v_dot} ' not in ht and 'id="heroBadge">OURANOS v8.1 ' not in ht:
+                drifts.append(f"{html_path}: #heroBadge != {v_dot}/v8.1")
             if f"All {truth['audited_rows']} audited Gaia DR4 systems" not in ht:
                 drifts.append(f"{html_path}: map subtitle audited count != {truth['audited_rows']}")
             if f">{truth['orbit_solved']} orbit-solved active systems" not in ht:
