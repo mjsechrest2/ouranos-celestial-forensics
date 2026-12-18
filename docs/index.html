@@ -1977,15 +1977,15 @@ html {
         </div>
         <div style="overflow-x:auto;max-height:560px;overflow-y:auto;border:1px solid rgba(148,163,184,0.2);border-radius:10px;background:rgba(8,10,16,0.55);">
           <table style="width:100%;border-collapse:collapse;font-size:0.79rem;text-align:left;">
-            <thead style="position:sticky;top:0;background:#111524;z-index:2;">
+            <thead id="v81Thead" style="position:sticky;top:0;background:#111524;z-index:2;">
               <tr style="border-bottom:1px solid rgba(148,163,184,0.25);color:#94a3b8;font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;">
-                <th style="padding:9px 10px;">Gaia DR4 source_id</th>
-                <th style="padding:9px 10px;">Batch / Lane</th>
-                <th style="padding:9px 10px;text-align:right;">M₁ (M☉)</th>
-                <th style="padding:9px 10px;text-align:right;">M₂ [range] (M☉)</th>
-                <th style="padding:9px 10px;text-align:right;">P (d)</th>
-                <th style="padding:9px 10px;text-align:right;">e</th>
-                <th style="padding:9px 10px;text-align:right;">Flux Ratio</th>
+                <th data-sort="source_id" style="padding:9px 10px;cursor:pointer;user-select:none;">Gaia DR4 source_id</th>
+                <th data-sort="batch" style="padding:9px 10px;cursor:pointer;user-select:none;">Batch / Lane</th>
+                <th data-sort="m1_msun" style="padding:9px 10px;text-align:right;cursor:pointer;user-select:none;">M₁ (M☉)</th>
+                <th data-sort="m2_msun" style="padding:9px 10px;text-align:right;cursor:pointer;user-select:none;">M₂ [range] (M☉) ↓</th>
+                <th data-sort="period_d" style="padding:9px 10px;text-align:right;cursor:pointer;user-select:none;">P (d)</th>
+                <th data-sort="eccentricity" style="padding:9px 10px;text-align:right;cursor:pointer;user-select:none;">e</th>
+                <th data-sort="fluxratio_g" style="padding:9px 10px;text-align:right;cursor:pointer;user-select:none;">Flux Ratio</th>
                 <th style="padding:9px 10px;">Check / Web Vet</th>
               </tr>
             </thead>
@@ -3160,12 +3160,15 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 (function(){
   const tbody = document.getElementById("v81Tbody");
+  const thead = document.getElementById("v81Thead");
   const countEl = document.getElementById("v81Count");
   const searchEl = document.getElementById("v81Search");
   const chipsEl = document.getElementById("v81Chips");
   if (!tbody) return;
-  let allNew = [];
+  let allRows = [];
   let activeFilter = "ALL";
+  let sortKey = "m2_msun";
+  let sortDir = -1; // -1 desc, +1 asc
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt = (v, d=2) => (typeof v === "number" && Number.isFinite(v)) ? v.toFixed(d) : "—";
 
@@ -3174,47 +3177,86 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.registry_status === "BATCH69_HIGH_E_STAGED") return "B69 High-e";
     if (e.registry_status === "BATCH70_INVERTED_Q_STAGED") return "B70 M₂>M₁";
     if (e.registry_status === "PRIORITY_FREEZE") return "Priority Target";
-    return (e.batch || e.registry_status || "New").slice(0, 22);
+    if (e.registry_status === "V8_0_ACTIVE") return (e.batch || "Core Survey").slice(0, 22);
+    return (e.batch || e.registry_status || "Discovery").slice(0, 22);
+  }
+
+  function compareRows(a, b) {
+    const va = sortKey === "batch" ? labelFor(a) : a[sortKey];
+    const vb = sortKey === "batch" ? labelFor(b) : b[sortKey];
+    const aMissing = (va === null || va === undefined || va === "");
+    const bMissing = (vb === null || vb === undefined || vb === "");
+    // Always keep missing values at the bottom regardless of sort direction
+    if (aMissing && bMissing) return 0;
+    if (aMissing) return 1;
+    if (bMissing) return -1;
+    if (typeof va === "number" && typeof vb === "number") return (va - vb) * sortDir;
+    return String(va).localeCompare(String(vb)) * sortDir;
+  }
+
+  function updateSortHeaders() {
+    if (!thead) return;
+    thead.querySelectorAll("th[data-sort]").forEach(th => {
+      const base = th.dataset.label || th.textContent.replace(/\s*[↑↓]$/, "");
+      th.dataset.label = base;
+      th.textContent = th.dataset.sort === sortKey ? base + (sortDir === -1 ? " ↓" : " ↑") : base;
+    });
   }
 
   function render() {
     const q = (searchEl && searchEl.value || "").trim().toLowerCase();
-    const filtered = allNew.filter(e => {
+    const filtered = allRows.filter(e => {
       if (activeFilter === "EARLIER") {
         if (["V8_0_ACTIVE","BATCH69_HEAVY_BH_STAGED","BATCH69_HIGH_E_STAGED","BATCH70_INVERTED_Q_STAGED"].includes(e.registry_status)) return false;
       } else if (activeFilter !== "ALL" && e.registry_status !== activeFilter) {
         return false;
       }
       if (!q) return true;
-      return `${e.source_id} ${e.registry_status} ${e.batch || ""} ${e.class_bucket || ""} ${e.web_vet_status || ""}`.toLowerCase().includes(q);
-    });
-    countEl.textContent = `Showing ${filtered.length} of ${allNew.length}`;
+      const hay = `${e.source_id} ${e.alias || ""} ${labelFor(e)} ${e.registry_status} ${e.batch || ""} ${e.class_bucket || ""} ${e.web_vet_status || ""} ${e.dr3_dr4_gate || ""} ${e.m2_msun ?? ""}`.toLowerCase();
+      return hay.includes(q);
+    }).sort(compareRows);
+
+    countEl.textContent = `Showing ${filtered.length} of ${allRows.length}`;
     if (!filtered.length) {
       tbody.innerHTML = '<tr><td colspan="8" style="padding:14px;color:#94a3b8;text-align:center;">No matching leads.</td></tr>';
       return;
     }
     tbody.innerHTML = filtered.map(e => {
-      const m2 = e.m2_msun != null
-        ? `<strong>${fmt(e.m2_msun,2)}</strong>${(e.m2_lower_msun!=null&&e.m2_upper_msun!=null)?` <span style="color:#94a3b8;font-size:0.72rem;">[${fmt(e.m2_lower_msun,2)}–${fmt(e.m2_upper_msun,2)}]</span>`:""}`
+      const m2 = (typeof e.m2_msun === "number" && Number.isFinite(e.m2_msun))
+        ? `<strong>${fmt(e.m2_msun,2)}</strong>${(typeof e.m2_lower_msun==="number"&&typeof e.m2_upper_msun==="number")?` <span style="color:#94a3b8;font-size:0.72rem;">[${fmt(e.m2_lower_msun,2)}–${fmt(e.m2_upper_msun,2)}]</span>`:""}`
         : "—";
       const badges = [];
       if (e.web_vet_status === "ZERO_WEB_HITS") badges.push('<span style="color:#6ee7b7;">0 web hits</span>');
+      else if (e.web_vet_status === "PENDING_WEB_VET") badges.push('<span style="color:#fcd34d;">web vet pending</span>');
       if (e.dr3_dr4_gate === "PASS") badges.push('<span style="color:#7dd3fc;">DR3→DR4 PASS</span>');
       else if (String(e.dr3_dr4_gate||"").startsWith("DIFF")) badges.push(`<span style="color:#fcd34d;">${esc(e.dr3_dr4_gate)}</span>`);
       if (e.in_ap_emission) badges.push('<span style="color:#fda4af;">em-flag</span>');
+      if (typeof e.fluxratio_g === "number" && e.fluxratio_g < -0.1) badges.push('<span style="color:#fda4af;">noisy fr</span>');
+      const simbadUrl = `https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Gaia+DR3+${encodeURIComponent(e.source_id)}`;
       return `<tr style="border-bottom:1px solid rgba(148,163,184,0.12);">
-        <td style="padding:8px 10px;font-family:var(--mono);color:#e2e8f0;">${esc(e.source_id)}${e.alias?`<div style="font-family:var(--sans);font-size:0.71rem;color:#94a3b8;">${esc(e.alias)}</div>`:""}</td>
+        <td style="padding:8px 10px;font-family:var(--mono);color:#e2e8f0;"><a href="${simbadUrl}" target="_blank" rel="noopener" style="color:#c4b5fd;text-decoration:none;" title="Open in SIMBAD">${esc(e.source_id)} ↗</a>${e.alias?`<div style="font-family:var(--sans);font-size:0.71rem;color:#94a3b8;">${esc(e.alias)}</div>`:""}</td>
         <td style="padding:8px 10px;color:#cbd5e1;">${esc(labelFor(e))}</td>
         <td style="padding:8px 10px;text-align:right;font-family:var(--mono);">${fmt(e.m1_msun,2)}</td>
         <td style="padding:8px 10px;text-align:right;font-family:var(--mono);">${m2}</td>
         <td style="padding:8px 10px;text-align:right;font-family:var(--mono);">${fmt(e.period_d,1)}</td>
         <td style="padding:8px 10px;text-align:right;font-family:var(--mono);">${fmt(e.eccentricity,3)}</td>
-        <td style="padding:8px 10px;text-align:right;font-family:var(--mono);">${typeof e.fluxratio_g==="number"?(e.fluxratio_g>=0?"+":"")+e.fluxratio_g.toFixed(4):"—"}</td>
+        <td style="padding:8px 10px;text-align:right;font-family:var(--mono);">${(typeof e.fluxratio_g==="number"&&Number.isFinite(e.fluxratio_g))?(e.fluxratio_g>=0?"+":"")+e.fluxratio_g.toFixed(4):"—"}</td>
         <td style="padding:8px 10px;font-size:0.73rem;">${badges.join(" · ") || '<span style="color:#94a3b8;">DR4 audited</span>'}</td>
       </tr>`;
     }).join("");
   }
 
+  if (thead) {
+    thead.addEventListener("click", ev => {
+      const th = ev.target.closest("th[data-sort]");
+      if (!th) return;
+      const k = th.dataset.sort;
+      if (sortKey === k) sortDir = -sortDir;
+      else { sortKey = k; sortDir = (k === "source_id" || k === "batch") ? 1 : -1; }
+      updateSortHeaders();
+      render();
+    });
+  }
   if (chipsEl) {
     chipsEl.addEventListener("click", ev => {
       const btn = ev.target.closest("button[data-v81]");
@@ -3229,8 +3271,8 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("./data/ouranos_unified_registry.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(reg => {
-      allNew = (reg.entries || []).slice();
-      allNew.sort((a,b) => (b.m2_msun || 0) - (a.m2_msun || 0));
+      allRows = (reg.entries || []).slice();
+      updateSortHeaders();
       render();
     })
     .catch(err => {
