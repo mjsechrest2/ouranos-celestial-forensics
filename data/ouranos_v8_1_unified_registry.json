@@ -46,7 +46,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 883.393,
+      "eccentricity": 0.387,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1125337614021152256",
@@ -54,7 +62,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1322.311,
+      "eccentricity": 0.097,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4826616081821128192",
@@ -62,7 +78,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1819.634,
+      "eccentricity": 0.461,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6339829817223767424",
@@ -70,7 +94,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1055.256,
+      "eccentricity": 0.394,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2164887993666025600",
@@ -78,7 +110,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1746.984,
+      "eccentricity": 0.432,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6095647904111657600",
@@ -86,7 +126,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 793.272,
+      "eccentricity": 0.314,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4442951979030207488",
@@ -94,7 +142,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1356.937,
+      "eccentricity": 0.063,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2963144499253600256",
@@ -102,7 +158,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1019.886,
+      "eccentricity": 0.273,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6361801564241144832",
@@ -110,7 +174,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1739.827,
+      "eccentricity": 0.258,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2020885024507500544",
@@ -118,7 +190,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1901.071,
+      "eccentricity": 0.466,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6786599015503139456",
@@ -126,7 +206,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1539.531,
+      "eccentricity": 0.206,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2171847593032438528",
@@ -134,7 +222,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1211.322,
+      "eccentricity": 0.416,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "259745470148136576",
@@ -142,7 +238,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 930.154,
+      "eccentricity": 0.017,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2946055236704251520",
@@ -150,7 +254,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 737.328,
+      "eccentricity": 0.202,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2297086846504215680",
@@ -158,7 +270,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 953.37,
+      "eccentricity": 0.123,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "951794272105247232",
@@ -166,7 +286,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1245.832,
+      "eccentricity": 0.236,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3153895060707668608",
@@ -174,7 +302,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 882.112,
+      "eccentricity": 0.037,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2037680373842427008",
@@ -182,7 +318,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 554.036,
+      "eccentricity": 0.187,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "408290659294656896",
@@ -190,7 +334,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 967.692,
+      "eccentricity": 0.143,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3340706106353944576",
@@ -198,7 +350,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 857.46,
+      "eccentricity": 0.29,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2000643874420209280",
@@ -206,7 +366,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1167.284,
+      "eccentricity": 0.32,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2185984563776808448",
@@ -214,7 +382,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1580.366,
+      "eccentricity": 0.599,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6309533770753522304",
@@ -222,7 +398,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 973.782,
+      "eccentricity": 0.544,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5595883894650977280",
@@ -230,7 +414,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1568.495,
+      "eccentricity": 0.263,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5535060526299103360",
@@ -238,7 +430,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 498.808,
+      "eccentricity": 0.384,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2220291280766788224",
@@ -246,7 +446,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 600.531,
+      "eccentricity": 0.26,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1889775203537140992",
@@ -254,7 +462,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 121.097,
+      "eccentricity": 0.028,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6092787730773333248",
@@ -262,7 +478,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1534.435,
+      "eccentricity": 0.372,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2053851509832599424",
@@ -270,7 +494,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1479.198,
+      "eccentricity": 0.331,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1044237017880991872",
@@ -278,7 +510,15 @@
       "batch": "Batch 36 (DR4 High-e)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 667.369,
+      "eccentricity": 0.914,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2180259338015800704",
@@ -286,7 +526,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1157.45,
+      "eccentricity": 0.537,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5616598899870232704",
@@ -294,7 +542,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 545.191,
+      "eccentricity": 0.197,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6278442949174337792",
@@ -302,7 +558,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2365.947,
+      "eccentricity": 0.204,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5412755280930839296",
@@ -310,7 +574,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 867.598,
+      "eccentricity": 0.316,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "476458456068971776",
@@ -318,7 +590,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 897.299,
+      "eccentricity": 0.197,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4504239959788703744",
@@ -326,7 +606,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1358.108,
+      "eccentricity": 0.055,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2553673106208998272",
@@ -334,7 +622,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2076.784,
+      "eccentricity": 0.396,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4513406382060253440",
@@ -342,7 +638,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1314.492,
+      "eccentricity": 0.552,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "222482157791085824",
@@ -350,7 +654,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2072.028,
+      "eccentricity": 0.287,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4155593481284064640",
@@ -358,7 +670,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1251.246,
+      "eccentricity": 0.281,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5860919969987070080",
@@ -366,7 +686,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1591.033,
+      "eccentricity": 0.304,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4096527544834334976",
@@ -374,7 +702,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1768.062,
+      "eccentricity": 0.322,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6056512471390879360",
@@ -382,7 +718,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 878.267,
+      "eccentricity": 0.061,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4057199280885773184",
@@ -390,7 +734,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1065.902,
+      "eccentricity": 0.545,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1801925113535347072",
@@ -398,7 +750,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 52.424,
+      "eccentricity": 0.296,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "510201815097658368",
@@ -406,7 +766,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 656.237,
+      "eccentricity": 0.007,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5529423845581864192",
@@ -414,7 +782,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1603.202,
+      "eccentricity": 0.589,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2216400865032605184",
@@ -422,7 +798,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 479.378,
+      "eccentricity": 0.391,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2061037471150838144",
@@ -430,7 +814,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 763.45,
+      "eccentricity": 0.128,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1957170078000152064",
@@ -438,7 +830,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 10.671,
+      "eccentricity": 0.012,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4090733530927122816",
@@ -446,7 +846,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 919.012,
+      "eccentricity": 0.086,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5253757451393585792",
@@ -454,7 +862,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 537.952,
+      "eccentricity": 0.172,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5868544017937622912",
@@ -462,7 +878,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1021.463,
+      "eccentricity": 0.63,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4156457899239959936",
@@ -470,7 +894,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 689.436,
+      "eccentricity": 0.035,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5916444551230478848",
@@ -478,7 +910,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2453.513,
+      "eccentricity": 0.252,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4579065711755810560",
@@ -486,7 +926,15 @@
       "batch": "Batch 35 (DR4 Short-P)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 28.425,
+      "eccentricity": 0.013,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6431876223421233280",
@@ -494,7 +942,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1343.86,
+      "eccentricity": 0.41,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4880141987191199232",
@@ -502,7 +958,15 @@
       "batch": "Batch 36 (DR4 Halo)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1199.907,
+      "eccentricity": 0.251,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "495936545074148736",
@@ -510,7 +974,15 @@
       "batch": "Batch 36 (DR4 Halo)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1775.646,
+      "eccentricity": 0.348,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "670143614052522752",
@@ -518,7 +990,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2035.376,
+      "eccentricity": 0.336,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5318610804702212096",
@@ -526,7 +1006,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1242.311,
+      "eccentricity": 0.11,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4217109885504181376",
@@ -534,7 +1022,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1625.813,
+      "eccentricity": 0.238,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5290497804200582528",
@@ -542,7 +1038,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1038.015,
+      "eccentricity": 0.24,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4590105564411050496",
@@ -550,7 +1054,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1479.816,
+      "eccentricity": 0.472,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5728893740393030528",
@@ -558,7 +1070,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 460.866,
+      "eccentricity": 0.238,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "908925688127793792",
@@ -566,7 +1086,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1433.297,
+      "eccentricity": 0.565,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1935291823832449792",
@@ -574,7 +1102,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1393.36,
+      "eccentricity": 0.761,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3457836839541875968",
@@ -582,7 +1118,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1104.531,
+      "eccentricity": 0.119,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6222363389392306432",
@@ -590,7 +1134,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 774.844,
+      "eccentricity": 0.231,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "390400986632199296",
@@ -598,7 +1150,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 658.677,
+      "eccentricity": 0.14,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2959037101769592704",
@@ -606,7 +1166,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1027.448,
+      "eccentricity": 0.244,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1124790641345733760",
@@ -614,7 +1182,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 854.814,
+      "eccentricity": 0.324,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2924646577077200640",
@@ -622,7 +1198,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1162.727,
+      "eccentricity": 0.012,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4655671195120637824",
@@ -630,7 +1214,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1244.305,
+      "eccentricity": 0.576,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6750395293058376448",
@@ -638,7 +1230,15 @@
       "batch": "Batch 50",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 922.079,
+      "eccentricity": 0.428,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2029703485715058304",
@@ -646,7 +1246,15 @@
       "batch": "Batch 51",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 278.558,
+      "eccentricity": 0.008,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2817904235903614720",
@@ -654,7 +1262,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1991.403,
+      "eccentricity": 0.446,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6826626014757047296",
@@ -662,7 +1278,15 @@
       "batch": "Batch 37",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 764.723,
+      "eccentricity": 0.59,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1346506267733559168",
@@ -670,7 +1294,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1474.687,
+      "eccentricity": 0.249,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3204967444533513600",
@@ -678,7 +1310,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1807.448,
+      "eccentricity": 0.286,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5552767680024729088",
@@ -686,7 +1326,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 725.086,
+      "eccentricity": 0.02,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5214370157413031808",
@@ -694,7 +1342,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 259.957,
+      "eccentricity": 0.211,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4412220079278505856",
@@ -702,7 +1358,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1702.071,
+      "eccentricity": 0.1,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5416364152972856960",
@@ -710,7 +1374,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1060.367,
+      "eccentricity": 0.349,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6012744383779376640",
@@ -718,7 +1390,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 345.024,
+      "eccentricity": 0.401,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5290789243502185984",
@@ -726,7 +1406,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 980.013,
+      "eccentricity": 0.24,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4313451701382146176",
@@ -734,7 +1422,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 698.154,
+      "eccentricity": 0.533,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5122304376623078912",
@@ -742,7 +1438,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1601.86,
+      "eccentricity": 0.195,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4627361760001541504",
@@ -750,7 +1454,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 714.355,
+      "eccentricity": 0.234,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "823243942431149568",
@@ -758,7 +1470,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 670.682,
+      "eccentricity": 0.212,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6344296651932807296",
@@ -766,7 +1486,15 @@
       "batch": "Batch 37",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2071.991,
+      "eccentricity": 0.613,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3023977213442561536",
@@ -774,7 +1502,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 653.506,
+      "eccentricity": 0.429,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5545162186300848000",
@@ -782,7 +1518,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 555.708,
+      "eccentricity": 0.404,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6362128458495488512",
@@ -790,7 +1534,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1211.858,
+      "eccentricity": 0.179,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5478052665165275776",
@@ -798,7 +1550,15 @@
       "batch": "Batch 48",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 497.236,
+      "eccentricity": 0.254,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5341133510139344512",
@@ -806,7 +1566,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 883.844,
+      "eccentricity": 0.346,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1623080480600652032",
@@ -814,7 +1582,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1802.414,
+      "eccentricity": 0.106,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3318108290544104960",
@@ -822,7 +1598,15 @@
       "batch": "Batch 42",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1092.757,
+      "eccentricity": 0.245,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6744521388408107648",
@@ -830,7 +1614,15 @@
       "batch": "Batch 47",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1631.15,
+      "eccentricity": 0.59,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1968247554578133376",
@@ -838,7 +1630,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1253.58,
+      "eccentricity": 0.53,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4204510822316605184",
@@ -846,7 +1646,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 333.855,
+      "eccentricity": 0.359,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1995243416895171968",
@@ -854,7 +1662,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1602.33,
+      "eccentricity": 0.314,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4638295715945158144",
@@ -862,7 +1678,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 931.747,
+      "eccentricity": 0.664,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5307164991745607296",
@@ -870,7 +1694,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1686.443,
+      "eccentricity": 0.152,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5330813047304452992",
@@ -878,7 +1710,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1399.308,
+      "eccentricity": 0.359,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5345400027559275264",
@@ -886,7 +1726,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1303.048,
+      "eccentricity": 0.243,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4620114535264977024",
@@ -894,7 +1742,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 516.985,
+      "eccentricity": 0.248,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1293959713688877952",
@@ -902,7 +1758,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2052.162,
+      "eccentricity": 0.091,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3068987130674561664",
@@ -910,7 +1774,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1396.746,
+      "eccentricity": 0.194,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2000770451386668160",
@@ -918,7 +1790,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1445.646,
+      "eccentricity": 0.206,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5985212097245251968",
@@ -926,7 +1806,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1548.412,
+      "eccentricity": 0.626,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2922618184286613248",
@@ -934,7 +1822,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 673.549,
+      "eccentricity": 0.602,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "192035070208792832",
@@ -942,7 +1838,15 @@
       "batch": "Batch 46",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 351.609,
+      "eccentricity": 0.387,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5018939352919576832",
@@ -950,7 +1854,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 880.888,
+      "eccentricity": 0.487,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5929976618824026624",
@@ -958,7 +1870,15 @@
       "batch": "Batch 49",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2129.78,
+      "eccentricity": 0.17,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2183498220090412288",
@@ -966,7 +1886,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 119.005,
+      "eccentricity": 0.152,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6424177374282055040",
@@ -974,7 +1902,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1530.525,
+      "eccentricity": 0.035,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2173702572226785792",
@@ -982,7 +1918,15 @@
       "batch": "Batch 37",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1949.108,
+      "eccentricity": 0.279,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2436461352756899200",
@@ -990,7 +1934,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 971.886,
+      "eccentricity": 0.635,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4820419234286822272",
@@ -998,7 +1950,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 470.707,
+      "eccentricity": 0.292,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2245836341792194176",
@@ -1006,7 +1966,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 171.116,
+      "eccentricity": 0.107,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1362853497377721088",
@@ -1014,7 +1982,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2583.542,
+      "eccentricity": 0.794,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "478890438353698176",
@@ -1022,7 +1998,15 @@
       "batch": "Batch 37",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 22.699,
+      "eccentricity": 0.045,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "343331100005596800",
@@ -1030,7 +2014,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 51.278,
+      "eccentricity": 0.031,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4248854126236360448",
@@ -1038,7 +2030,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2214.95,
+      "eccentricity": 0.569,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5932829984587238016",
@@ -1046,7 +2046,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 456.035,
+      "eccentricity": 0.041,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2852194430161948544",
@@ -1054,7 +2062,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1646.324,
+      "eccentricity": 0.581,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2350600421024487680",
@@ -1062,7 +2078,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 44.549,
+      "eccentricity": 0.106,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5725673854955879296",
@@ -1070,7 +2094,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 4863.93,
+      "eccentricity": 0.81,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4171322403097263744",
@@ -1078,7 +2110,15 @@
       "batch": "Batch 37",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 844.289,
+      "eccentricity": 0.152,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4910857123687639680",
@@ -1086,7 +2126,15 @@
       "batch": "Batch 36 (DR4 Halo)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1058.406,
+      "eccentricity": 0.337,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6322657060506575872",
@@ -1094,7 +2142,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1446.139,
+      "eccentricity": 0.531,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5438991385016126464",
@@ -1102,7 +2158,15 @@
       "batch": "Batch 36 (DR4 High-e)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 887.506,
+      "eccentricity": 0.793,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5051409687931408384",
@@ -1110,7 +2174,15 @@
       "batch": "Batch 39",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 626.982,
+      "eccentricity": 0.26,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5789610009434676992",
@@ -1118,7 +2190,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1513.056,
+      "eccentricity": 0.554,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5602985537164546944",
@@ -1126,7 +2206,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1202.691,
+      "eccentricity": 0.036,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4615721505275992704",
@@ -1134,7 +2222,15 @@
       "batch": "Batch 36 (DR4 High-e)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 963.779,
+      "eccentricity": 0.716,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "897510244874198656",
@@ -1142,7 +2238,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 248.446,
+      "eccentricity": 0.317,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4685940475423449856",
@@ -1150,7 +2254,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1232.797,
+      "eccentricity": 0.165,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3892195884436704768",
@@ -1158,7 +2270,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1795.299,
+      "eccentricity": 0.135,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5612106531573025920",
@@ -1166,7 +2286,15 @@
       "batch": "Batch 35 (DR4 Orbital)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1042.737,
+      "eccentricity": 0.273,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5338637648780410496",
@@ -1174,7 +2302,15 @@
       "batch": "Batch 37",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 761.878,
+      "eccentricity": 0.017,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1832170311906012544",
@@ -1182,7 +2318,15 @@
       "batch": "Batch 35 (DR4 Orbital)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1463.002,
+      "eccentricity": 0.155,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6476435409602501632",
@@ -1190,7 +2334,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1122.162,
+      "eccentricity": 0.292,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4563645782726902016",
@@ -1198,7 +2350,15 @@
       "batch": "Batch 38",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 498.565,
+      "eccentricity": 0.421,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3615078925141325696",
@@ -1206,7 +2366,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 601.193,
+      "eccentricity": 0.481,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4254938651850468480",
@@ -1214,7 +2382,15 @@
       "batch": "Batch 37",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 994.459,
+      "eccentricity": 0.206,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5849400111764453504",
@@ -1222,7 +2398,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1451.626,
+      "eccentricity": 0.476,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1977076564239067648",
@@ -1230,7 +2414,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 62.649,
+      "eccentricity": 0.013,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6129796948571405824",
@@ -1238,7 +2430,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1957.86,
+      "eccentricity": 0.769,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4037069907448457472",
@@ -1246,7 +2446,15 @@
       "batch": "Batch 43",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 117.099,
+      "eccentricity": 0.241,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4212252999065563136",
@@ -1254,7 +2462,15 @@
       "batch": "Batch 44",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2104.184,
+      "eccentricity": 0.739,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1999133626475313536",
@@ -1262,7 +2478,15 @@
       "batch": "Batch 41",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1755.392,
+      "eccentricity": 0.79,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5907550013240849152",
@@ -1270,7 +2494,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 410.691,
+      "eccentricity": 0.203,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3535717137922819072",
@@ -1278,7 +2510,15 @@
       "batch": "Batch 36 (DR4 High-e)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 5947.827,
+      "eccentricity": 0.815,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "436829754902240256",
@@ -1286,7 +2526,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1434.62,
+      "eccentricity": 0.553,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3137643007535364992",
@@ -1294,7 +2542,15 @@
       "batch": "Batch 37",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 684.256,
+      "eccentricity": 0.433,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4311591641280907520",
@@ -1302,7 +2558,15 @@
       "batch": "Batch 45",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 437.879,
+      "eccentricity": 0.01,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1029970820150687488",
@@ -1310,7 +2574,15 @@
       "batch": "Batch 35 (DR4 Short-P)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 36.032,
+      "eccentricity": 0.024,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2116358814576850048",
@@ -1318,7 +2590,15 @@
       "batch": "Batch 36 (DR4 Halo)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1430.584,
+      "eccentricity": 0.341,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6226589839073660160",
@@ -1326,7 +2606,15 @@
       "batch": "Batch 36 (DR4 Halo)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1353.97,
+      "eccentricity": 0.238,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2966257525910278784",
@@ -1334,7 +2622,15 @@
       "batch": "Batch 36 (DR4 Halo)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1566.514,
+      "eccentricity": 0.229,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4987438623958114560",
@@ -1342,7 +2638,15 @@
       "batch": "Batch 36 (DR4 Halo)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2275.977,
+      "eccentricity": 0.216,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2834109972144324864",
@@ -1350,7 +2654,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1091.34,
+      "eccentricity": 0.549,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4286632345026454528",
@@ -1358,7 +2670,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1781.683,
+      "eccentricity": 0.113,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4116647606856739840",
@@ -1366,7 +2686,15 @@
       "batch": "Batch 40",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1136.271,
+      "eccentricity": 0.157,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5664610032864516608",
@@ -1374,7 +2702,15 @@
       "batch": "Batch 35 (DR4 Short-P)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 34.757,
+      "eccentricity": 0.01,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4082508840278345344",
@@ -1382,7 +2718,15 @@
       "batch": "Batch 35 (DR4 Orbital)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1143.511,
+      "eccentricity": 0.228,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5934672358137680000",
@@ -1390,7 +2734,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1553.53,
+      "eccentricity": 0.492,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5468674518174169984",
@@ -1398,7 +2750,15 @@
       "batch": "Batch 35 (DR4 Orbital)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1113.367,
+      "eccentricity": 0.023,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4938438063632818560",
@@ -1406,7 +2766,15 @@
       "batch": "Batch 36 (DR4 High-e)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 5760.76,
+      "eccentricity": 0.732,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2821407348669540480",
@@ -1414,7 +2782,15 @@
       "batch": "Batch 36 (DR4 High-e)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2165.798,
+      "eccentricity": 0.783,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4262419694582401920",
@@ -1422,7 +2798,15 @@
       "batch": "Batch 33 (DR4 Ellip+SB1)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 17.484,
+      "eccentricity": 0.158,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5750619883999186176",
@@ -1430,7 +2814,15 @@
       "batch": "Batch 34 (DR4 ONe-WD/NS)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 328.75,
+      "eccentricity": 0.355,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6064346972755160960",
@@ -1438,7 +2830,15 @@
       "batch": "Batch 32 (DR4 Supp)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1532.07,
+      "eccentricity": 0.417,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "173142157610494464",
@@ -1446,7 +2846,15 @@
       "batch": "Batch 35 (DR4 Orbital)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1155.187,
+      "eccentricity": 0.059,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2062567128039817088",
@@ -1454,7 +2862,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1686.89,
+      "eccentricity": 0.473,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5856118707585822848",
@@ -1462,7 +2878,15 @@
       "batch": "Batch 35 (DR4 Orbital)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 636.707,
+      "eccentricity": 0.334,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4405567896495440256",
@@ -1470,7 +2894,15 @@
       "batch": "Batch 35 (DR4 Orbital)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 662.497,
+      "eccentricity": 0.161,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5981760111771339136",
@@ -1478,7 +2910,15 @@
       "batch": "Batch 33 (DR4 LowM-Inv)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1084.96,
+      "eccentricity": 0.058,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4063274460585657728",
@@ -1486,7 +2926,15 @@
       "batch": "Batch 34 (DR4 Omitted-fM)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 393.98,
+      "eccentricity": 0.005,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3196142558050824832",
@@ -1494,7 +2942,15 @@
       "batch": "Batch 23",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 228.71,
+      "eccentricity": 0.21,
+      "fluxratio_g": null,
+      "alias": "HD 27092"
     },
     {
       "source_id": "7785921009746688",
@@ -1502,7 +2958,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1761.23,
+      "eccentricity": 0.729,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6361221709294674048",
@@ -1510,7 +2974,15 @@
       "batch": "Batch 34 (DR4 ONe-WD/NS)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 194.83,
+      "eccentricity": 0.514,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4041547767221325312",
@@ -1518,7 +2990,15 @@
       "batch": "Batch 32 (DR4 Supp)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1003.24,
+      "eccentricity": 0.471,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2027815658593547264",
@@ -1526,7 +3006,15 @@
       "batch": "Batch 33 (DR4 LowM-Inv)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1232.09,
+      "eccentricity": 0.026,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5895633132602751360",
@@ -1534,7 +3022,15 @@
       "batch": "Batch 34 (DR4 ONe-WD/NS)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1689.55,
+      "eccentricity": 0.262,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "353594628733465728",
@@ -1542,7 +3038,15 @@
       "batch": "Batch 33 (DR4 Ellip+SB1)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 39.401,
+      "eccentricity": 0.017,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5613276966008302848",
@@ -1550,7 +3054,15 @@
       "batch": "Batch 34 (DR4 ONe-WD/NS)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 506.83,
+      "eccentricity": 0.161,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6509133472366675200",
@@ -1558,7 +3070,15 @@
       "batch": "Batch 34 (DR4 ONe-WD/NS)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1563.77,
+      "eccentricity": 0.376,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2928742326620740736",
@@ -1566,7 +3086,15 @@
       "batch": "Batch 32 (DR4 Supp)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2278.06,
+      "eccentricity": 0.282,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6438289399868305664",
@@ -1574,7 +3102,15 @@
       "batch": "Batch 33 (DR4 Ellip+SB1)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 36.127,
+      "eccentricity": 0.013,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3692114626793521152",
@@ -1582,7 +3118,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1169.02,
+      "eccentricity": 0.185,
+      "fluxratio_g": null,
+      "alias": "HD 112803"
     },
     {
       "source_id": "1864820275325547392",
@@ -1590,7 +3134,15 @@
       "batch": "Batch 34 (DR4 ONe-WD/NS)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1340.72,
+      "eccentricity": 0.159,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5226674761983825792",
@@ -1598,7 +3150,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 540.7,
+      "eccentricity": 0.559,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5272116340604356736",
@@ -1606,7 +3166,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1504.36,
+      "eccentricity": 0.485,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2045202918859889664",
@@ -1614,7 +3182,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 776.69,
+      "eccentricity": 0.412,
+      "fluxratio_g": null,
+      "alias": "TYC 2655-382-1"
     },
     {
       "source_id": "5259480783040238720",
@@ -1622,7 +3198,15 @@
       "batch": "Batch 32 (DR4 Supp)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 340.05,
+      "eccentricity": 0.005,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4318788627733254016",
@@ -1630,7 +3214,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1524.31,
+      "eccentricity": 0.048,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6009567173143282816",
@@ -1638,7 +3230,15 @@
       "batch": "Batch 33 (DR4 Ellip+SB1)",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 25.695,
+      "eccentricity": 0.066,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6354333818703870720",
@@ -1646,7 +3246,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1167.41,
+      "eccentricity": 0.224,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6421088124566374912",
@@ -1654,7 +3262,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 929.32,
+      "eccentricity": 0.004,
+      "fluxratio_g": null,
+      "alias": "GALEX J185807.8-701322"
     },
     {
       "source_id": "5826524737989544448",
@@ -1662,7 +3278,15 @@
       "batch": "Batch 12",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 46.99,
+      "eccentricity": 0.032,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1644597098522570496",
@@ -1670,7 +3294,15 @@
       "batch": "Batch 25",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 649.76,
+      "eccentricity": 0.558,
+      "fluxratio_g": null,
+      "alias": "TYC 4188-01150-1"
     },
     {
       "source_id": "5835380273400727296",
@@ -1678,7 +3310,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 801.99,
+      "eccentricity": 0.15,
+      "fluxratio_g": null,
+      "alias": "HD 144506"
     },
     {
       "source_id": "6475655404885617920",
@@ -1686,7 +3326,15 @@
       "batch": "Batch 31",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 46.09,
+      "eccentricity": 0.029,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5332815704681444224",
@@ -1694,7 +3342,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 688.82,
+      "eccentricity": 0.122,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "569323105070003072",
@@ -1702,7 +3358,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 573.29,
+      "eccentricity": 0.255,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5196960593378017536",
@@ -1710,7 +3374,15 @@
       "batch": "Batch 25",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 510.24,
+      "eccentricity": 0.035,
+      "fluxratio_g": null,
+      "alias": "TIC 323242480"
     },
     {
       "source_id": "3315062231016941056",
@@ -1718,7 +3390,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 535.51,
+      "eccentricity": 0.117,
+      "fluxratio_g": null,
+      "alias": "TYC 117-748-1"
     },
     {
       "source_id": "5243792336959921920",
@@ -1726,7 +3406,15 @@
       "batch": "Batch 16",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 702.27,
+      "eccentricity": 0.006,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5323256133941587584",
@@ -1734,7 +3422,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 512.1,
+      "eccentricity": 0.005,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5813236315296173824",
@@ -1742,7 +3438,15 @@
       "batch": "Batch 25",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1200.92,
+      "eccentricity": 0.269,
+      "fluxratio_g": null,
+      "alias": "TIC 293661809"
     },
     {
       "source_id": "544894602402169984",
@@ -1750,7 +3454,15 @@
       "batch": "Batch 25",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 915.02,
+      "eccentricity": 0.465,
+      "fluxratio_g": null,
+      "alias": "TYC 4338-01549-1"
     },
     {
       "source_id": "1998019134002320384",
@@ -1758,7 +3470,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1291.79,
+      "eccentricity": 0.317,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6704912963785653120",
@@ -1766,7 +3486,15 @@
       "batch": "Batch 25",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 948.22,
+      "eccentricity": 0.237,
+      "fluxratio_g": null,
+      "alias": "TIC 304368797"
     },
     {
       "source_id": "5249726023273495936",
@@ -1774,7 +3502,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 947.61,
+      "eccentricity": 0.218,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6687541573416724608",
@@ -1782,7 +3518,15 @@
       "batch": "Batch 12",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1267.16,
+      "eccentricity": 0.794,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1748573755634891136",
@@ -1790,7 +3534,15 @@
       "batch": "Batch 14",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 950.38,
+      "eccentricity": 0.452,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3416706995764557568",
@@ -1798,7 +3550,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 728.37,
+      "eccentricity": 0.542,
+      "fluxratio_g": null,
+      "alias": "TYC 1848-703-1"
     },
     {
       "source_id": "3659456004712247552",
@@ -1806,7 +3566,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 821.36,
+      "eccentricity": 0.264,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "350365844119482368",
@@ -1814,7 +3582,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 531.1,
+      "eccentricity": 0.149,
+      "fluxratio_g": null,
+      "alias": "TYC 3279-429-1"
     },
     {
       "source_id": "5240942780798156544",
@@ -1822,7 +3598,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 323.94,
+      "eccentricity": 0.68,
+      "fluxratio_g": null,
+      "alias": "HD 308227"
     },
     {
       "source_id": "4174982883464796800",
@@ -1830,7 +3614,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 997.0,
+      "eccentricity": 0.247,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5725852280779100800",
@@ -1838,7 +3630,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 263.62,
+      "eccentricity": 0.301,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1765282312286903168",
@@ -1846,7 +3646,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 922.58,
+      "eccentricity": 0.562,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4850049251588903936",
@@ -1854,7 +3662,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 468.37,
+      "eccentricity": 0.304,
+      "fluxratio_g": null,
+      "alias": "TYC 7572-1359-1"
     },
     {
       "source_id": "4201219395570443392",
@@ -1862,7 +3678,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 560.97,
+      "eccentricity": 0.263,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5970530795192956032",
@@ -1870,7 +3694,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 530.62,
+      "eccentricity": 0.061,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6063846690642560896",
@@ -1878,7 +3710,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 747.16,
+      "eccentricity": 0.124,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4097602897229964544",
@@ -1886,7 +3726,15 @@
       "batch": "Batch 10",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 568.98,
+      "eccentricity": 0.275,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3056409026894392448",
@@ -1894,7 +3742,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 556.58,
+      "eccentricity": 0.123,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1980745870743978752",
@@ -1902,7 +3758,15 @@
       "batch": "Batch 1-9",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 725.25,
+      "eccentricity": 0.441,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4161042729638132096",
@@ -1910,7 +3774,15 @@
       "batch": "Batch 10",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 900.57,
+      "eccentricity": 0.141,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2689993989498603776",
@@ -1918,7 +3790,15 @@
       "batch": "Batch 11",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 722.4,
+      "eccentricity": 0.529,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6005058106005676032",
@@ -1926,7 +3806,15 @@
       "batch": "Batch 11",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 797.53,
+      "eccentricity": 0.05,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "866472238510163968",
@@ -1934,7 +3822,15 @@
       "batch": "Batch 11",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 741.49,
+      "eccentricity": 0.319,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2130489321403881344",
@@ -1942,7 +3838,15 @@
       "batch": "Batch 11",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 213.49,
+      "eccentricity": 0.128,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2168647601873537536",
@@ -1950,7 +3854,15 @@
       "batch": "Batch 11",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 250.6,
+      "eccentricity": 0.687,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3082412751767070720",
@@ -1958,7 +3870,15 @@
       "batch": "Batch 15",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 456.05,
+      "eccentricity": 0.146,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4260079998213893760",
@@ -1966,7 +3886,15 @@
       "batch": "Batch 1-9",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 525.77,
+      "eccentricity": 0.247,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4280005691525039104",
@@ -1974,7 +3902,15 @@
       "batch": "Batch 10",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 945.18,
+      "eccentricity": 0.107,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4647703137431604224",
@@ -1982,7 +3918,15 @@
       "batch": "Batch 22",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 679.03,
+      "eccentricity": 0.0,
+      "fluxratio_g": null,
+      "alias": "TYC 8865-01164-1"
     },
     {
       "source_id": "3485844866738133120",
@@ -1990,7 +3934,15 @@
       "batch": "Batch 22",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 688.32,
+      "eccentricity": 0.018,
+      "fluxratio_g": null,
+      "alias": "TIC 403835756"
     },
     {
       "source_id": "3730807884084054528",
@@ -1998,7 +3950,15 @@
       "batch": "Batch 22",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 591.59,
+      "eccentricity": 0.028,
+      "fluxratio_g": null,
+      "alias": "TIC 422338631"
     },
     {
       "source_id": "1422252341029035392",
@@ -2006,7 +3966,15 @@
       "batch": "Batch 22",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 386.43,
+      "eccentricity": 0.097,
+      "fluxratio_g": null,
+      "alias": "TIC 320525838"
     },
     {
       "source_id": "1458175761028190592",
@@ -2014,7 +3982,15 @@
       "batch": "Batch 23",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 914.99,
+      "eccentricity": 0.414,
+      "fluxratio_g": null,
+      "alias": "TIC 165764725"
     },
     {
       "source_id": "6444184014843562368",
@@ -2022,7 +3998,15 @@
       "batch": "Batch 27",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1094.19,
+      "eccentricity": 0.295,
+      "fluxratio_g": null,
+      "alias": "TYC 8788-00041-1"
     },
     {
       "source_id": "3244042915256734720",
@@ -2030,7 +4014,15 @@
       "batch": "Batch 22",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 117.9,
+      "eccentricity": 0.0,
+      "fluxratio_g": null,
+      "alias": "TIC 38402806"
     },
     {
       "source_id": "6651368912175372416",
@@ -2038,7 +4030,15 @@
       "batch": "Batch 30",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 760.38,
+      "eccentricity": 0.063,
+      "fluxratio_g": null,
+      "alias": "TYC 8758-02459-1"
     },
     {
       "source_id": "6856149585593861632",
@@ -2046,7 +4046,15 @@
       "batch": "Batch 22",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 601.46,
+      "eccentricity": 0.583,
+      "fluxratio_g": null,
+      "alias": "TIC 271635246"
     },
     {
       "source_id": "1161271681240440064",
@@ -2054,7 +4062,15 @@
       "batch": "Batch 23",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 283.13,
+      "eccentricity": 0.388,
+      "fluxratio_g": null,
+      "alias": "TYC 0918-01257-1"
     },
     {
       "source_id": "1121964174907557248",
@@ -2062,7 +4078,15 @@
       "batch": "Batch 19",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 2.63,
+      "eccentricity": 0.013,
+      "fluxratio_g": null,
+      "alias": "TIC 102927231"
     },
     {
       "source_id": "1634493097763159680",
@@ -2070,7 +4094,15 @@
       "batch": "Batch 18",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 0.38,
+      "eccentricity": 0.059,
+      "fluxratio_g": null,
+      "alias": "TIC 219092860"
     },
     {
       "source_id": "4787876988639117056",
@@ -2078,7 +4110,15 @@
       "batch": "Batch 20",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1.0,
+      "eccentricity": 0.073,
+      "fluxratio_g": null,
+      "alias": "HIP 20967"
     },
     {
       "source_id": "4830115311936020224",
@@ -2086,7 +4126,15 @@
       "batch": "Batch 27",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 754.86,
+      "eccentricity": 0.187,
+      "fluxratio_g": null,
+      "alias": "TIC 219220411"
     },
     {
       "source_id": "6371268909112212864",
@@ -2094,7 +4142,15 @@
       "batch": "Batch 19",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1.13,
+      "eccentricity": 0.533,
+      "fluxratio_g": null,
+      "alias": "TYC 9330-00372-1"
     },
     {
       "source_id": "105966536934532224",
@@ -2102,7 +4158,15 @@
       "batch": "Batch 18",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1.06,
+      "eccentricity": 0.52,
+      "fluxratio_g": null,
+      "alias": "TYC 1769-00911-1"
     },
     {
       "source_id": "831609885893131520",
@@ -2110,7 +4174,15 @@
       "batch": "Batch 20",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 20.08,
+      "eccentricity": 0.731,
+      "fluxratio_g": null,
+      "alias": "TIC 252797065"
     },
     {
       "source_id": "4964637982612460032",
@@ -2118,7 +4190,15 @@
       "batch": "Batch 29",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "HD 13410"
     },
     {
       "source_id": "1955406426990651776",
@@ -2126,7 +4206,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 479.67,
+      "eccentricity": 0.257,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4509011462269157888",
@@ -2134,7 +4222,15 @@
       "batch": "Batch 10",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1070.26,
+      "eccentricity": 0.297,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6708561757541017856",
@@ -2142,7 +4238,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 847.76,
+      "eccentricity": 0.178,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5325643246709449856",
@@ -2150,7 +4254,15 @@
       "batch": "Batch 10",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 595.5,
+      "eccentricity": 0.222,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5839182174066052224",
@@ -2158,7 +4270,15 @@
       "batch": "Batch 1-9",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 337.14,
+      "eccentricity": 0.65,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1334956997595864960",
@@ -2166,7 +4286,15 @@
       "batch": "Batch 16",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 769.85,
+      "eccentricity": 0.227,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4950010114277787776",
@@ -2174,7 +4302,15 @@
       "batch": "Batch 27",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TYC 7554-00289-1"
     },
     {
       "source_id": "1260782225197846144",
@@ -2182,7 +4318,15 @@
       "batch": "Batch 12",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 802.87,
+      "eccentricity": 0.716,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1124895232389190784",
@@ -2190,7 +4334,15 @@
       "batch": "Batch 17",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2652513768411804544",
@@ -2198,7 +4350,15 @@
       "batch": "Batch 18",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 2052838048"
     },
     {
       "source_id": "5095517180995429760",
@@ -2206,7 +4366,15 @@
       "batch": "Batch 18",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 461715504"
     },
     {
       "source_id": "6646462410253708800",
@@ -2214,7 +4382,15 @@
       "batch": "Batch 17",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5843766042361427840",
@@ -2222,7 +4398,15 @@
       "batch": "Batch 10",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1008.18,
+      "eccentricity": 0.083,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2231278532962626176",
@@ -2230,7 +4414,15 @@
       "batch": "Batch 10",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 696.0,
+      "eccentricity": 0.151,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2076368064858958592",
@@ -2238,7 +4430,15 @@
       "batch": "Batch 11",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 891.92,
+      "eccentricity": 0.535,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5541388898616068224",
@@ -2246,7 +4446,15 @@
       "batch": "Batch 10",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 850.05,
+      "eccentricity": 0.479,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2207907760480934400",
@@ -2254,7 +4462,15 @@
       "batch": "Batch 1-9",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 597.52,
+      "eccentricity": 0.027,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2044743322999192576",
@@ -2262,7 +4478,15 @@
       "batch": "Batch 16",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 242.35,
+      "eccentricity": 0.243,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5336190896173400064",
@@ -2270,7 +4494,15 @@
       "batch": "Batch 12",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1173.2,
+      "eccentricity": 0.795,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5329908767714982400",
@@ -2278,7 +4510,15 @@
       "batch": "Batch 16",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 711.22,
+      "eccentricity": 0.084,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "2114826232807272832",
@@ -2286,7 +4526,15 @@
       "batch": "Batch 12",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 731.69,
+      "eccentricity": 0.642,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6442437788516644992",
@@ -2294,7 +4542,15 @@
       "batch": "Batch 24",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 351337730"
     },
     {
       "source_id": "5083574869809828352",
@@ -2302,7 +4558,15 @@
       "batch": "Batch 19",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TYC 6448-01041-1"
     },
     {
       "source_id": "6688998288885395968",
@@ -2310,7 +4574,15 @@
       "batch": "Batch 19",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 143290305"
     },
     {
       "source_id": "6037767138131854592",
@@ -2318,7 +4590,15 @@
       "batch": "Batch 12",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 808.11,
+      "eccentricity": 0.737,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6753112289370768128",
@@ -2326,7 +4606,15 @@
       "batch": "Batch 17",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "6419235791070877312",
@@ -2334,7 +4622,15 @@
       "batch": "Batch 22",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 304335490"
     },
     {
       "source_id": "4600723410759259264",
@@ -2342,7 +4638,15 @@
       "batch": "Batch 12",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1636.49,
+      "eccentricity": 0.788,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5272322121078374656",
@@ -2350,7 +4654,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 1023.82,
+      "eccentricity": 0.093,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5223278954677103872",
@@ -2358,7 +4670,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 998.3,
+      "eccentricity": 0.229,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "4093046319258618240",
@@ -2366,7 +4686,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 712.73,
+      "eccentricity": 0.341,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1354967761326977152",
@@ -2374,7 +4702,15 @@
       "batch": "Batch 16",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 688.0,
+      "eccentricity": 0.144,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "5866932443117002368",
@@ -2382,7 +4718,15 @@
       "batch": "Batch 12",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 703.64,
+      "eccentricity": 0.677,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3474333220512732672",
@@ -2390,7 +4734,15 @@
       "batch": "Batch 24",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 99060859"
     },
     {
       "source_id": "1673069639318411520",
@@ -2398,7 +4750,15 @@
       "batch": "Batch 24",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 154011692"
     },
     {
       "source_id": "803150397496629504",
@@ -2406,7 +4766,15 @@
       "batch": "Batch 21",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TYC 2993-01067-1"
     },
     {
       "source_id": "1121443762310292096",
@@ -2414,7 +4782,15 @@
       "batch": "Batch 16",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": 536.18,
+      "eccentricity": 0.38,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "1080565569256845568",
@@ -2422,7 +4798,15 @@
       "batch": "Batch 13",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": 0.538,
+      "fluxratio_g": null,
+      "alias": null
     },
     {
       "source_id": "3567243705406999296",
@@ -2430,7 +4814,15 @@
       "batch": "Batch 18",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TYC 6097-01168-1"
     },
     {
       "source_id": "2289558318591369728",
@@ -2438,7 +4830,15 @@
       "batch": "Batch 21",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 237231937"
     },
     {
       "source_id": "6116768904005921024",
@@ -2446,7 +4846,15 @@
       "batch": "Batch 21",
       "class_bucket": "",
       "orbit_solved": false,
-      "score_calibrated_probability": false
+      "score_calibrated_probability": false,
+      "m1_msun": null,
+      "m2_msun": null,
+      "m2_lower_msun": null,
+      "m2_upper_msun": null,
+      "period_d": null,
+      "eccentricity": null,
+      "fluxratio_g": null,
+      "alias": "TIC 179953832"
     },
     {
       "source_id": "3232591299792476672",

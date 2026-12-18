@@ -1944,7 +1944,7 @@ html {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a href="data/ouranos_unified_registry.json" download class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;">Download v8.1 JSON (416) ↓</a>
-          <a href="#catalog-section" class="btn btn-ghost" style="padding:8px 14px;font-size:0.82rem;">Baseline Catalog (301)</a>
+          <a href="#catalog-section" class="btn btn-ghost" style="padding:8px 14px;font-size:0.82rem;">Detailed Forensics Drawer ↓</a>
         </div>
       </div>
 
@@ -1964,18 +1964,19 @@ html {
       <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
           <div style="display:flex;flex-wrap:wrap;gap:6px;" id="v81Chips" role="group" aria-label="Filter new v8.1 discoveries">
-            <button type="button" class="chip active" data-v81="ALL_NEW">All New (115)</button>
+            <button type="button" class="chip active" data-v81="ALL">All 416 Leads</button>
             <button type="button" class="chip" data-v81="BATCH69_HEAVY_BH_STAGED">Heavy BH-Range (19)</button>
             <button type="button" class="chip" data-v81="BATCH69_HIGH_E_STAGED">High-e Natal Kick (29)</button>
             <button type="button" class="chip" data-v81="BATCH70_INVERTED_Q_STAGED">Inverted-q M₂&gt;M₁ (14)</button>
-            <button type="button" class="chip" data-v81="EARLIER">Earlier Batches 52–68 (53)</button>
+            <button type="button" class="chip" data-v81="EARLIER">Batches 52–68 (53)</button>
+            <button type="button" class="chip" data-v81="V8_0_ACTIVE">Core Survey B1–51 (301)</button>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <input id="v81Search" type="search" placeholder="Filter Gaia DR4 ID or lane..." aria-label="Search new v8.1 leads" style="background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;border-radius:8px;padding:6px 10px;font-size:0.8rem;min-width:210px;" />
+            <input id="v81Search" type="search" placeholder="Search all 416 Gaia DR4 IDs, aliases, or lanes..." aria-label="Search new v8.1 leads" style="background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;border-radius:8px;padding:6px 10px;font-size:0.8rem;min-width:210px;" />
             <span id="v81Count" style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">Loading v8.1…</span>
           </div>
         </div>
-        <div style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid rgba(148,163,184,0.2);border-radius:10px;background:rgba(8,10,16,0.55);">
+        <div style="overflow-x:auto;max-height:560px;overflow-y:auto;border:1px solid rgba(148,163,184,0.2);border-radius:10px;background:rgba(8,10,16,0.55);">
           <table style="width:100%;border-collapse:collapse;font-size:0.79rem;text-align:left;">
             <thead style="position:sticky;top:0;background:#111524;z-index:2;">
               <tr style="border-bottom:1px solid rgba(148,163,184,0.25);color:#94a3b8;font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;">
@@ -2097,7 +2098,7 @@ html {
     <div class="section-head">
       <div>
         <div class="section-kicker">Single-Source Audited Registry · Click Any Row for Forensics Drawer</div>
-        <h2 class="section-title">Baseline Forensics Catalog (301 Active + 6 Self-Kills)</h2>
+        <h2 class="section-title">Legacy Forensics Drawer (Batches 1–51 · 301 Active + 6 Self-Kills)</h2>
       </div>
     </div>
     <div class="catalog-card">
@@ -3165,7 +3166,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const chipsEl = document.getElementById("v81Chips");
   if (!tbody) return;
   let allNew = [];
-  let activeFilter = "ALL_NEW";
+  let activeFilter = "ALL";
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt = (v, d=2) => (typeof v === "number" && Number.isFinite(v)) ? v.toFixed(d) : "—";
 
@@ -3181,8 +3182,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const q = (searchEl && searchEl.value || "").trim().toLowerCase();
     const filtered = allNew.filter(e => {
       if (activeFilter === "EARLIER") {
-        if (["BATCH69_HEAVY_BH_STAGED","BATCH69_HIGH_E_STAGED","BATCH70_INVERTED_Q_STAGED"].includes(e.registry_status)) return false;
-      } else if (activeFilter !== "ALL_NEW" && e.registry_status !== activeFilter) {
+        if (["V8_0_ACTIVE","BATCH69_HEAVY_BH_STAGED","BATCH69_HIGH_E_STAGED","BATCH70_INVERTED_Q_STAGED"].includes(e.registry_status)) return false;
+      } else if (activeFilter !== "ALL" && e.registry_status !== activeFilter) {
         return false;
       }
       if (!q) return true;
@@ -3229,7 +3230,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("./data/ouranos_unified_registry.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(reg => {
-      allNew = (reg.entries || []).filter(e => e.registry_status !== "V8_0_ACTIVE");
+      allNew = (reg.entries || []).slice();
       allNew.sort((a,b) => (b.m2_msun || 0) - (a.m2_msun || 0));
       render();
     })
