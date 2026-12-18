@@ -301,9 +301,9 @@ def check_and_sync(version=None, ranked_csv=None, blind_recoveries=None, sync=Fa
                 drifts.append(f"{html_path}: map subtitle audited count != {truth['audited_rows']}")
             if f">{truth['orbit_solved']} orbit-solved active systems" not in ht:
                 drifts.append(f"{html_path}: mass plane subtitle != {truth['orbit_solved']}")
-            if f"2. {truth['blind_recoveries']} Blind Recoveries</button>" not in ht and "2. 104 Blind Recoveries</button>" not in ht:
+            if f"2. {truth['blind_recoveries']} Blind Recoveries</button>" not in ht and "2. 105 Blind Recoveries</button>" not in ht:
                 drifts.append(f"{html_path}: blind tab button != {truth['blind_recoveries']}")
-            if f"All-Sky Benchmark &amp; Blind Recoveries ({truth['blind_recoveries']} Published Systems)" not in ht and "All-Sky Benchmark &amp; Blind Recoveries (104 Published Systems" not in ht:
+            if f"All-Sky Benchmark &amp; Blind Recoveries ({truth['blind_recoveries']} Published Systems)" not in ht and "All-Sky Benchmark &amp; Blind Recoveries (105 Published Systems" not in ht:
                 drifts.append(f"{html_path}: #tab-blind heading != {truth['blind_recoveries']}")
             if f"exact {truth['active_discoveries']} active + {truth['self_kills']} preserved self-kills = {truth['audited_rows']} rows" not in ht:
                 drifts.append(f"{html_path}: CI gate text out of sync")
