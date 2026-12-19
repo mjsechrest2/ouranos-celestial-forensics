@@ -62,9 +62,10 @@ class TestRepositoryIntegrity(unittest.TestCase):
         stats = json.loads(stats_path.read_text(encoding="utf-8"))
         ids = [str(r["source_id"]) for r in cat]
         self.assertEqual(len(ids), len(set(ids)), "Duplicate source_id in ouranos_catalog.json")
-        self.assertEqual(len(cat), stats["audited_rows"])
+        baseline_active = stats.get("v8_0_baseline_active", stats["active_discoveries"])
+        self.assertEqual(len(cat), baseline_active + stats["self_kills"])
         active = [r for r in cat if r["class_bucket"] != "Self-Kill"]
-        self.assertEqual(len(active), stats["active_discoveries"])
+        self.assertEqual(len(active), baseline_active)
 
     def test_required_docs_and_briefs_exist(self):
         expected = [

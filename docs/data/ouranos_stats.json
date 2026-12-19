@@ -1,11 +1,11 @@
 {
-  "portal_version": "v8.0",
-  "engine_version": "v4.0",
-  "catalog_version": "v8.0",
+  "portal_version": "v8.1",
+  "engine_version": "v6.0",
+  "catalog_version": "v8.1",
   "gaia_epoch": "Gaia DR4 (66-Month)",
-  "batches": 51,
-  "active_discoveries": 301,
-  "audited_rows": 307,
+  "batches": 99,
+  "active_discoveries": 1460,
+  "audited_rows": 1466,
   "self_kills": 6,
   "orbit_solved": 283,
   "unsolved_dr3": 18,
@@ -37,6 +37,22 @@
   "dr4_batch49_new": 10,
   "dr4_batch50_new": 10,
   "dr4_batch51_new": 10,
-  "blind_recoveries": 98,
-  "generated_utc": "2026-12-16T15:31:15Z"
+  "blind_recoveries": 105,
+  "generated_utc": "2026-12-19T15:36:00Z",
+  "v8_0_baseline_active": 301,
+  "new_candidates": 1159,
+  "fluxratio_total_rows": 1140,
+  "fluxratio_unconstrained_neg": 297,
+  "fluxratio_min": -0.261,
+  "dr3_dr4_gate_counts": {
+    "PRE_SCHEMA": 353,
+    "PASS": 250,
+    "NO_DR3_ORBIT": 771,
+    "DIFF": 86
+  },
+  "web_vet_status_counts": {
+    "PRE_SCHEMA_AUDIT": 353,
+    "ZERO_WEB_HITS": 1102,
+    "WEB_HIT_NON_BINARY": 5
+  }
 }

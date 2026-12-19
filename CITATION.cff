@@ -8,9 +8,9 @@ authors:
 repository-code: "https://github.com/mjsechrest2/ouranos-celestial-forensics"
 url: "https://mjsechrest2.github.io/ouranos-celestial-forensics/"
 license: MIT
-version: "v8.0-catalog-v6.0-vetter"
-date-released: "2026-12-17"
-abstract: "Software and reproducible triage pipeline for Gaia DR3/DR4 dark-companion and compact-remnant forensics. Ranking scores are heuristic triage indices rather than calibrated probabilities. Original source code and documentation are released under the MIT License; external survey data (ESA Gaia DR3/DR4, 2MASS, AllWISE, ASAS-SN, VSX) remain subject to their respective data providers' terms and attribution requirements."
+version: "v8.1-catalog-v6.0-vetter"
+date-released: "2026-12-19"
+abstract: "Software and reproducible triage pipeline for Gaia DR3/DR4 dark-companion and compact-remnant forensics (Unified Registry v8.1: 1,460 unique unconfirmed archival candidates across Batches 1–99, 105 blind recoveries, 6 preserved zero-score controls). Ranking scores are heuristic triage indices rather than calibrated probabilities. Original source code and documentation are released under the MIT License; external survey data (ESA Gaia DR3/DR4, 2MASS, AllWISE, ASAS-SN, VSX) remain subject to their respective data providers' terms and attribution requirements."
 keywords:
   - astronomy
   - gaia-dr3
@@ -26,3 +26,7 @@ references:
     title: "Gaia Data Release 3 (Gaia Collaboration, Vallenari et al. 2023) and Gaia Data Release 4 (ESA Gaia Archive)"
     url: "https://gea.esac.esa.int/archive/"
     notes: "This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). External survey catalogs retain their respective licenses and are not redistributed under the MIT code license."
+  - type: article
+    title: "Gaia DR4 Black Hole Binary Catalog Reference (arXiv:2612.04279v1)"
+    url: "https://arxiv.org/abs/2612.04279"
+    notes: "Used strictly for blind-recovery verification and published black-hole mass comparisons (e.g., Gaia BH1, BH3, BH16, BH18)."

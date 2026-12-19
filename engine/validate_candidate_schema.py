@@ -173,8 +173,10 @@ def run_validation(root: pathlib.Path = REPO_ROOT) -> dict[str, Any]:
         return {"ok": False, "records_checked": 0, "errors": errors}
 
     version = json.loads(version_path.read_text(encoding="utf-8"))
-    if version.get("catalog_version") != "v8.0":
-        errors.append(f"VERSION.json catalog_version expected 'v8.0', got {version.get('catalog_version')!r}")
+    if version.get("catalog_version") not in ("v8.0", "v8.1"):
+        errors.append(f"VERSION.json catalog_version expected 'v8.0' or 'v8.1', got {version.get('catalog_version')!r}")
+    if version.get("unified_registry_version") not in (None, "v8.1"):
+        errors.append(f"VERSION.json unified_registry_version expected 'v8.1', got {version.get('unified_registry_version')!r}")
     if version.get("hardened_vetter_version") != "v6.0":
         errors.append(f"VERSION.json hardened_vetter_version expected 'v6.0', got {version.get('hardened_vetter_version')!r}")
     if version.get("schema_version") != "ouranos_candidate_v1":
@@ -211,7 +213,7 @@ def main() -> int:
         for err in res["errors"]:
             print(f"  [FAIL] {err}")
         return 1
-    print("=== SCHEMA VALIDATION PASSED (VERSION.json + Draft 2020-12 + 10 Follow-Up Records) ===")
+    print(f"=== SCHEMA VALIDATION PASSED (VERSION.json + Draft 2020-12 + {res['records_checked']} Follow-Up Records) ===")
     return 0
 
 
