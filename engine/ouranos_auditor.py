@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OURANOS Independent Multi-Layer Catalog, Portal & Live-DR4 Auditor (v8.1)
+OURANOS Independent Multi-Layer Catalog, Portal & Live-DR4 Auditor (v8.2)
 Verifies parity across VERSION.json, unified registry JSON copies, stats.json,
 portal HTML/JS (node --check), README.md, and optional live ESA Gaia DR4 TAP.
 """
@@ -41,7 +41,7 @@ def audit_all(live_dr4=False):
 
     version_path = "VERSION.json"
     stats_path = "docs/data/ouranos_stats.json"
-    reg_data_path = "data/ouranos_v8_1_unified_registry.json"
+    reg_data_path = "data/ouranos_v8_2_unified_registry.json"
     reg_docs_path = "docs/data/ouranos_unified_registry.json"
     cat_json_path = "docs/data/ouranos_catalog.json"
     html_path = "docs/index.html"
@@ -66,7 +66,7 @@ def audit_all(live_dr4=False):
     sids = [str(e.get("source_id", "")) for e in entries]
     l1_errs = []
     if not reg_identical:
-        l1_errs.append("L1 data/ouranos_v8_1_unified_registry.json != docs/data/ouranos_unified_registry.json")
+        l1_errs.append("L1 data/ouranos_v8_2_unified_registry.json != docs/data/ouranos_unified_registry.json")
     if len(sids) != len(set(sids)):
         l1_errs.append(f"L1 Duplicate source_ids in unified registry ({len(sids)} vs {len(set(sids))})")
     for sid in sids:
@@ -182,12 +182,12 @@ def audit_all(live_dr4=False):
         readme = f.read()
     expected_n = f"{stats['active_discoveries']:,}"
     if expected_n not in readme or "ouid=" in readme or "1830611754174228096" in readme:
-        l4_errs.append("L4 README.md out of sync with v8.1 count, contains ouid, or has corrupted source_id")
+        l4_errs.append("L4 README.md out of sync with v8.2 count, contains ouid, or has corrupted source_id")
     if l4_errs:
         errors.extend(l4_errs)
         print(f"  [FAIL] Layer 4 (Docs Parity): {len(l4_errs)} issue(s)")
     else:
-        print(f"  [PASS] Layer 4 (Docs Parity): README.md synchronized to v8.1 ({expected_n} candidates)")
+        print(f"  [PASS] Layer 4 (Docs Parity): README.md synchronized to v8.2 ({expected_n} candidates)")
 
     # --- Layer 5: Optional Live Gaia DR4 Check ---
     if live_dr4:
