@@ -4,15 +4,15 @@
   "total_pending_remaining_catalog": 0,
   "counts": {
     "total_new_from_query": 42,
-    "prior_literature_excluded": 2,
-    "novel_candidates": 40,
-    "zero_web_verified_novel": 40,
+    "prior_literature_excluded": 3,
+    "novel_candidates": 39,
+    "zero_web_verified_novel": 39,
     "web_hit_non_binary": 0,
     "pending_web_vet_novel": 0,
     "dr3_dr4_gate": {
       "PASS": 14,
       "DIFF": 2,
-      "NO_DR3_ORBIT": 24
+      "NO_DR3_ORBIT": 23
     },
     "fluxratio_unconstrained_neg": 0
   },
@@ -30,6 +30,13 @@
       "url": "https://www.stelledoppie.it/index2.php?iddoppia=10716&menu=29",
       "m2_lower": 1.7769157,
       "period": 1885.6165463580044
+    },
+    {
+      "source_id": "3020481281863813888",
+      "reason": "ESA Gaia DR4 nss_multiple_orbits collision (hierarchical triple/multiple system; caught in 2026-12-22 red-team audit)",
+      "url": "https://gea.esac.esa.int/archive/",
+      "m2_lower": 1.7847016,
+      "period": 1242.1656530209066
     }
   ],
   "novel_candidates": [
@@ -211,37 +218,6 @@
       "phot_g_mean_mag": 12.7455845,
       "bp_rp": 1.3658104,
       "dist_pc": 2122.8,
-      "gof": null,
-      "tuwe": null,
-      "fluxratio_unconstrained_neg": false,
-      "dr3_dr4_gate": "NO_DR3_ORBIT",
-      "score_calibrated_probability": false,
-      "web_vet_status": "ZERO_WEB_HITS",
-      "batch": "BATCH174_FLUX010"
-    },
-    {
-      "source_id": "3020481281863813888",
-      "m1": 5.0692,
-      "m2": 1.8542147,
-      "m2_lower": 1.7847016,
-      "m2_upper": 1.9231887,
-      "fluxratio": 0.057104904,
-      "flag": "M",
-      "combination_method": "ORBITAL_SB1_M1",
-      "period": 1242.1656530209066,
-      "eccentricity": 0.2272085131820588,
-      "inclination": 97.69781067135456,
-      "semi_amplitude_primary": null,
-      "significance": 40.491863,
-      "ra": 94.94204295692425,
-      "dec": -4.509907016549416,
-      "l": 213.35931556600778,
-      "b": -9.094738111799469,
-      "parallax": 1.1181316759667141,
-      "parallax_error": 0.0149298785,
-      "phot_g_mean_mag": 9.132931,
-      "bp_rp": 0.29349995,
-      "dist_pc": 894.3,
       "gof": null,
       "tuwe": null,
       "fluxratio_unconstrained_neg": false,
