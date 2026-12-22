@@ -3,9 +3,9 @@
   "engine_version": "v6.0",
   "catalog_version": "v8.2",
   "gaia_epoch": "Gaia DR4 (66-Month)",
-  "batches": 175,
-  "active_discoveries": 4632,
-  "audited_rows": 4638,
+  "batches": 176,
+  "active_discoveries": 4675,
+  "audited_rows": 4681,
   "self_kills": 6,
   "orbit_solved": 283,
   "unsolved_dr3": 18,
@@ -40,20 +40,20 @@
   "blind_recoveries": 105,
   "generated_utc": "2026-12-21T13:46:56Z",
   "v8_0_baseline_active": 301,
-  "new_candidates": 4331,
-  "fluxratio_total_rows": 4312,
+  "new_candidates": 4374,
+  "fluxratio_total_rows": 4355,
   "fluxratio_unconstrained_neg": 884,
   "fluxratio_min": -0.261,
   "dr3_dr4_gate_counts": {
     "PRE_SCHEMA": 353,
-    "PASS": 1149,
-    "NO_DR3_ORBIT": 2772,
-    "DIFF": 358
+    "PASS": 1168,
+    "NO_DR3_ORBIT": 2793,
+    "DIFF": 361
   },
   "web_vet_status_counts": {
     "PRE_SCHEMA_AUDIT": 353,
-    "ZERO_WEB_HITS": 4237,
-    "WEB_HIT_NON_BINARY": 42
+    "ZERO_WEB_HITS": 4278,
+    "WEB_HIT_NON_BINARY": 44
   },
-  "updated_utc": "2026-12-22T19:22:38Z"
+  "updated_utc": "2026-12-22T19:51:47Z"
 }
