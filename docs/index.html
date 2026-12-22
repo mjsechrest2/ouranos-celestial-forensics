@@ -9,11 +9,11 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23080a0d' stroke='%23c9a24b' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2305070a' stroke='%237ba1c7' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='10' r='2.2' fill='%23edf0f4'/%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="OURANOS v8.2 — Gaia DR4 Dark-Companion Candidate Portal" />
-<meta property="og:description" content="4,505 unique unconfirmed archival dark-companion candidates across 166 Gaia DR4 batches, 105 blind recoveries, reproducible vetting engine v6.0." />
+<meta property="og:description" content="4,505 unique unconfirmed archival dark-companion candidates across 172 Gaia DR4 batches, 105 blind recoveries, reproducible vetting engine v6.0." />
 <meta property="og:url" content="https://mjsechrest2.github.io/ouranos-celestial-forensics/" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="OURANOS v8.2 — Gaia DR4 Dark-Companion Candidate Portal" />
-<meta name="twitter:description" content="4,505 unique unconfirmed archival dark-companion candidates across 166 Gaia DR4 batches, 105 blind recoveries." />
+<meta name="twitter:description" content="4,505 unique unconfirmed archival dark-companion candidates across 172 Gaia DR4 batches, 105 blind recoveries." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;768&family=Inter:wght@400;500;600;768&display=swap" rel="stylesheet" />
@@ -131,7 +131,7 @@ button {
 .brand > span:nth-child(2) {
   font-family: var(--sans);
   font-size: 0.92rem;
-  font-weight: 768;
+  font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--ink);
 }
@@ -163,7 +163,7 @@ button {
 
 .pill-live {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--accent-soft);
@@ -405,7 +405,7 @@ button {
 
 .t-label {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -438,6 +438,7 @@ button {
 /* Section Headers */
 .section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
@@ -448,7 +449,7 @@ button {
 
 .section-kicker {
   font-family: var(--mono);
-  font-size: 0.69rem;
+  font-size: 0.70rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -517,7 +518,7 @@ button {
   display: inline-block;
   align-self: flex-start;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -555,7 +556,7 @@ button {
 
 .spot-foot {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   color: var(--ink-muted);
   border-top: 1px solid var(--border);
   padding-top: 8px;
@@ -640,7 +641,7 @@ button {
 .cutout-fov {
   position: absolute;
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.70rem;
   font-weight: 500;
   letter-spacing: 0.03em;
   background: rgba(8, 10, 13, 0.82);
@@ -653,7 +654,7 @@ button {
 
 .cutout-badge-tl { top: 10px; left: 10px; color: var(--ink); }
 .cutout-badge-tr { top: 10px; right: 10px; color: var(--accent-soft); border-color: var(--accent-border); }
-.cutout-fov { bottom: 8px; right: 10px; color: var(--ink-secondary); font-size: 0.68rem; }
+.cutout-fov { bottom: 8px; right: 10px; color: var(--ink-secondary); font-size: 0.70rem; }
 
 .apex-body {
   padding: 16px 18px 18px;
@@ -701,7 +702,7 @@ button {
 
 .am-k {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -721,7 +722,7 @@ button {
   display: inline-flex;
   align-items: center;
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.70rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -797,7 +798,7 @@ button {
   flex-wrap: wrap;
   gap: 10px 14px;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   color: var(--ink-secondary);
 }
 
@@ -928,7 +929,7 @@ button {
 
 .chip {
   font-family: var(--mono);
-  font-size: 0.69rem;
+  font-size: 0.70rem;
   font-weight: 500;
   color: var(--ink-secondary);
   background: var(--surface-plot);
@@ -974,7 +975,7 @@ table.cat-table thead {
 
 table.cat-table th {
   font-family: var(--mono);
-  font-size: 0.67rem;
+  font-size: 0.70rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1025,7 +1026,7 @@ table.cat-table tbody tr:hover {
 
 .cell-sub {
   font-family: var(--mono);
-  font-size: 0.69rem;
+  font-size: 0.70rem;
   color: var(--ink-muted);
   margin-top: 2px;
 }
@@ -1270,7 +1271,7 @@ table.cat-table tbody tr:hover {
 
 .survey-btn {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.70rem;
   font-weight: 500;
   padding: 4px 9px;
   border-radius: 4px;
@@ -1287,7 +1288,7 @@ table.cat-table tbody tr:hover {
 
 .reticle-toggle {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   color: var(--ink-muted);
   display: inline-flex;
   align-items: center;
@@ -1324,7 +1325,7 @@ table.cat-table tbody tr:hover {
   justify-content: space-between;
   gap: 8px;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
   margin-bottom: 10px;
@@ -1350,7 +1351,7 @@ table.cat-table tbody tr:hover {
 .diag-k,
 .tele-k {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -1492,7 +1493,7 @@ html {
 
 /* Atmospheric observatory backdrop plate behind hero starfield */
 .hero {
-  background: #07680c;
+  background: #080a0d;
 }
 
 .hero-backdrop-img {
@@ -1655,7 +1656,7 @@ html {
   bottom: 8px;
   z-index: 2;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(237, 240, 244, 0.86);
@@ -1720,7 +1721,7 @@ html {
 .queue-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .q-chip {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   font-weight: 500;
   color: var(--ink-secondary);
   background: var(--surface-plot);
@@ -1733,7 +1734,7 @@ html {
 .q-chip.active { color: #090b0f; background: var(--accent); border-color: var(--accent); font-weight: 600; }
 .q-hemi {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   padding: 2px 6px;
   border-radius: 3px;
   border: 1px solid var(--border-strong);
@@ -1744,7 +1745,7 @@ html {
 .q-links { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .q-link {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   padding: 3px 7px;
   border-radius: 3px;
   border: 1px solid var(--border-strong);
@@ -1755,7 +1756,7 @@ html {
 .q-link:hover { color: var(--accent-soft); border-color: var(--accent-border); }
 .q-copy {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   padding: 3px 8px;
   border-radius: 3px;
   border: 1px solid var(--accent-border);
@@ -1784,7 +1785,7 @@ section[id] { scroll-margin-top: 76px; }
 }
 .obs-title {
   font-size: 1.65rem;
-  font-weight: 768;
+  font-weight: 700;
   color: var(--ink);
   margin: 4px 0 0;
   letter-spacing: -0.015em;
@@ -1880,7 +1881,7 @@ section[id] { scroll-margin-top: 76px; }
   padding: 2px 6px;
   border-radius: 999px;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.70rem;
   border: 1px solid var(--border);
   margin: 1px 3px 1px 0;
   white-space: nowrap;
@@ -1889,7 +1890,7 @@ section[id] { scroll-margin-top: 76px; }
 .obs-pill-pass { color: var(--steel-soft); border-color: var(--steel-border); background: var(--steel-bg); }
 .obs-pill-warn { color: var(--accent-soft); border-color: var(--accent-border); background: var(--accent-bg); }
 .obs-pill-muted { color: var(--ink-muted); border-color: var(--border); background: rgba(255,255,255,0.03); }
-.obs-pill-alert { color: #fca5a5; border-color: rgba(253,071,165,0.35); background: rgba(239,68,68,0.09); }
+.obs-pill-alert { color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); background: rgba(239,68,68,0.09); }
 .obs-pager {
   display: flex;
   flex-wrap: wrap;
@@ -1908,6 +1909,112 @@ section[id] { scroll-margin-top: 76px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .einstein-spin, .einstein-pulse, .hero-anim { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* === Mobile-First Responsiveness & Touch Polish (2026-12-22 Audit) === */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+.drawer:not(.open) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.drawer.open {
+  visibility: visible;
+  pointer-events: auto;
+}
+.obs-table-wrap {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.obs-scroll-hint {
+  display: none;
+  font-family: var(--mono);
+  font-size: 0.70rem;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+@media (max-width: 860px) {
+  .topbar-inner {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 16px 8px;
+  }
+  .brand {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 0.72rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topnav {
+    display: flex !important;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+  .pill-live { display: none; }
+  section[id] { scroll-margin-top: 104px; }
+  .obs-panel { padding: 16px 14px; border-radius: 12px; }
+  .obs-title { font-size: 1.32rem; line-height: 1.25; }
+  .obs-toolbar { flex-direction: column; align-items: stretch; }
+  .obs-search-row { width: 100%; }
+  .obs-search { min-width: 0; width: 100%; flex: 1 1 100%; min-height: 40px; }
+  .obs-chips { gap: 6px; }
+  .obs-chips .chip,
+  .obs-btn-mini,
+  .q-chip,
+  .btn-sm {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .obs-scroll-hint { display: block; }
+  .obs-pager { justify-content: center; text-align: center; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .section-head > div { max-width: 100%; }
+}
+@media (max-width: 580px) {
+  .hero-inner { padding: 34px 16px 32px; }
+  .hero-actions .btn {
+    min-height: 42px;
+    justify-content: center;
+    text-align: center;
+    flex: 1 1 calc(50% - 6px);
+  }
+  .hero-actions .btn-primary {
+    flex: 1 1 100%;
+  }
+  .hero-downloads {
+    font-size: 0.72rem;
+    line-height: 1.7;
+    word-break: break-word;
+  }
+  .obs-title-meta { display: block; margin-top: 2px; font-size: 0.80rem; }
+  .drawer { width: 100vw; }
 }
 
 </style>
@@ -1929,7 +2036,7 @@ section[id] { scroll-margin-top: 76px; }
       <a href="#visualizations">Sky &amp; Mass Plane</a>
       <a href="#unified-registry">Candidates (4,505)</a>
       <a href="#science-hub">Science &amp; Audits</a>
-      <span class="pill-live" id="topVersionBadge">v8.2 · Gaia DR4 · 3,372 Candidates</span>
+      <span class="pill-live" id="topVersionBadge">v8.2 · Gaia DR4 · 4,505 Candidates</span>
     </nav>
   </div>
 </header>
@@ -1940,10 +2047,10 @@ section[id] { scroll-margin-top: 76px; }
   <canvas id="heroStarfield" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
-      <div class="hero-badge hero-anim hero-anim-d1" id="heroBadge">OURANOS v8.2 · Gaia DR4 · Engine v6.0 · 166 Batches</div>
+      <div class="hero-badge hero-anim hero-anim-d1" id="heroBadge">OURANOS v8.2 · Gaia DR4 · Engine v6.0 · 172 Batches</div>
       <h1 class="hero-anim hero-anim-d2">Hunting <span>Hidden Compact Remnants</span> Across the Gaia DR4 Sky</h1>
       <p class="hero-lead hero-anim hero-anim-d3">
-        An open <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census with <strong>4,505 unique unconfirmed archival candidates</strong> (Batches 1–166, deduplicated across the sky) and <strong>105 blind recoveries</strong> — including Gaia BH1, BH2, BH3, BH12, BH16, BH18, and BH26 recovered automatically at the top of our inverted mass-ratio (<code class="mono">M₂ &gt; M₁</code>) sweep.
+        An open <strong>Gaia DR4 Epoch (66-month)</strong> all-sky census with <strong>4,505 unique unconfirmed archival candidates</strong> (Batches 1–172, deduplicated across the sky) and <strong>105 blind recoveries</strong> — including Gaia BH1, BH2, BH3, BH12, BH16, BH18, and BH26 recovered automatically at the top of our inverted mass-ratio (<code class="mono">M₂ &gt; M₁</code>) sweep.
       </p>
       <div class="hero-actions hero-anim hero-anim-d4">
         <a href="#unified-registry" class="btn btn-primary">Explore All 4,505 Candidates</a>
@@ -2001,7 +2108,7 @@ section[id] { scroll-margin-top: 76px; }
     <div class="t-card t-accent-teal">
       <div class="t-label">Unique Unconfirmed Candidates</div>
       <div class="t-val" id="kpiActive">4505</div>
-      <div class="t-meta" id="kpiActiveSub">301 Baseline + 4,204 New (Batches 52–166)</div>
+      <div class="t-meta" id="kpiActiveSub">301 Baseline + 4,204 New (Batches 52–172)</div>
     </div>
     <div class="t-card t-accent-violet">
       <div class="t-label">Gaia RVS-Measured (Core B1–51)</div>
@@ -2071,13 +2178,13 @@ section[id] { scroll-margin-top: 76px; }
     </div>
   </section>
 
-  <!-- Unified Registry v8.2 (3,372 Unique Candidates) -->
+  <!-- Unified Registry v8.2 (4,505 Unique Candidates) -->
   <section id="unified-registry" class="reveal-on-scroll" aria-label="Unified OURANOS v8.2 Registry" style="margin-bottom:32px;">
     <div class="obs-panel">
       <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;">
         <div>
-          <div class="obs-kicker">Unified Registry v8.2 · Deduplicated Archive (Updated 2026-12-21)</div>
-          <h2 class="obs-title">4,505 Unique Unconfirmed Candidates <span class="obs-title-meta">· Batches 1–166 · 105 Blind Recoveries</span></h2>
+          <div class="obs-kicker">Unified Registry v8.2 · Deduplicated Archive (Updated 2026-12-22)</div>
+          <h2 class="obs-title">4,505 Unique Unconfirmed Candidates <span class="obs-title-meta">· Batches 1–172 · 105 Blind Recoveries</span></h2>
           <div class="obs-sub">
             Zero-web-hit headline leads:
             <code class="mono">5934600855467974016</code> (7.14 M☉, DR3→DR4 PASS),
@@ -2090,7 +2197,7 @@ section[id] { scroll-margin-top: 76px; }
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="data/ouranos_unified_registry.json" download class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;">Download v8.2 JSON (3,372) ↓</a>
+          <a href="data/ouranos_unified_registry.json" download class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;">Download v8.2 JSON (4,505) ↓</a>
         </div>
       </div>
 
@@ -2145,7 +2252,8 @@ section[id] { scroll-margin-top: 76px; }
             <span id="v81Count" aria-live="polite" style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">Loading v8.2…</span>
           </div>
         </div>
-        <div class="obs-table-wrap">
+        <div class="obs-scroll-hint">Swipe table horizontally to view all columns →</div>
+      <div class="obs-table-wrap">
           <table class="obs-table" id="v81Table">
             <thead id="v81Thead">
               <tr>
@@ -2444,7 +2552,7 @@ section[id] { scroll-margin-top: 76px; }
 <aside class="drawer" id="forensicsDrawer" aria-hidden="true" aria-label="Candidate forensics drawer">
   <div class="drawer-header">
     <div>
-      <div style="font-family:var(--mono);font-size:0.68rem;letter-spacing:0.06em;color:var(--accent-soft);margin-bottom:4px;" id="drawerKicker">GAIA DR4 EPOCH FORENSICS</div>
+      <div style="font-family:var(--mono);font-size: 0.70rem;letter-spacing:0.06em;color:var(--accent-soft);margin-bottom:4px;" id="drawerKicker">GAIA DR4 EPOCH FORENSICS</div>
       <div style="font-size:1.15rem;font-weight:600;line-height:1.25;color:var(--ink);" id="drawerTitle">—</div>
       <div style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);margin-top:4px;" id="drawerSubtitle">—</div>
     </div>
@@ -2458,7 +2566,7 @@ section[id] { scroll-margin-top: 76px; }
 <footer>
   <div class="footer-inner">
     <div><strong>OURANOS v8.2 · Gaia DR4 Portal</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Research by Michael Sechrest</div>
-    <div style="font-family:var(--mono);">Unified Registry v8.2: 4,505 Unique Candidates (Batches 1–166) + 6 Preserved Controls · 105 Blind Recoveries · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/VERSION.json" target="_blank" rel="noopener">VERSION.json</a> · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/schemas/ouranos_candidate_v1.schema.json" target="_blank" rel="noopener">ouranos_candidate_v1</a> · score_calibrated_probability: false · 2026-12-20</div>
+    <div style="font-family:var(--mono);">Unified Registry v8.2: 4,505 Unique Candidates (Batches 1–172) + 6 Preserved Controls · 105 Blind Recoveries · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/VERSION.json" target="_blank" rel="noopener">VERSION.json</a> · <a href="https://github.com/mjsechrest2/ouranos-celestial-forensics/blob/main/schemas/ouranos_candidate_v1.schema.json" target="_blank" rel="noopener">ouranos_candidate_v1</a> · score_calibrated_probability: false · 2026-12-22</div>
     <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:6px;">Acknowledgments: This work uses data from the European Space Agency (ESA) mission <em>Gaia</em> (<a href="https://www.cosmos.esa.int/gaia" target="_blank" rel="noopener">cosmos.esa.int/gaia</a>), processed by the Gaia Data Processing and Analysis Consortium (DPAC).</div>
   </div>
 </footer>
@@ -2594,7 +2702,9 @@ function renderStats() {
   const s = STATS_DATA;
   document.getElementById("heroBadge").textContent =
     "OURANOS " + s.portal_version + " · Gaia DR4 Epoch · Engine " + s.engine_version + " · " + s.batches + " Batches";
-  document.getElementById("topVersionBadge").textContent = s.portal_version + " · Gaia DR4 · Engine " + s.engine_version;
+  document.getElementById("topVersionBadge").textContent = s.portal_version + " · Gaia DR4 · " + Number(s.active_discoveries).toLocaleString() + " Candidates";
+  const dlBtn = document.querySelector("#unified-registry a[download]");
+  if (dlBtn) dlBtn.textContent = "Download " + s.portal_version + " JSON (" + Number(s.active_discoveries).toLocaleString() + ") ↓";
   document.getElementById("kpiActive").textContent = String(s.active_discoveries);
   document.getElementById("kpiActiveSub").textContent = (s.v8_0_baseline_active || 301) + " Baseline + " + (s.new_candidates || (s.active_discoveries - 301)) + " New (Batches 52–" + s.batches + ")";
   document.getElementById("kpiRvs").textContent = s.rvs_confirmed + " / " + (s.v8_0_baseline_active || 301);
