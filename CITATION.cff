@@ -10,7 +10,7 @@ url: "https://mjsechrest2.github.io/ouranos-celestial-forensics/"
 license: MIT
 version: "v8.2-catalog-v6.0-vetter"
 date-released: "2026-12-21"
-abstract: "Software and reproducible triage pipeline for Gaia DR3/DR4 dark-companion and compact-remnant forensics (Unified Registry v8.2: 4,505 unique unconfirmed archival candidates across Batches 1–166, 105 blind recoveries, 6 preserved zero-score controls). Ranking scores are heuristic triage indices rather than calibrated probabilities. Original source code and documentation are released under the MIT License; external survey data (ESA Gaia DR3/DR4, 2MASS, AllWISE, ASAS-SN, VSX) remain subject to their respective data providers' terms and attribution requirements."
+abstract: "Software and reproducible triage pipeline for Gaia DR3/DR4 dark-companion and compact-remnant forensics (Unified Registry v8.2: 4,549 unique unconfirmed archival candidates across Batches 1–166, 105 blind recoveries, 6 preserved zero-score controls). Ranking scores are heuristic triage indices rather than calibrated probabilities. Original source code and documentation are released under the MIT License; external survey data (ESA Gaia DR3/DR4, 2MASS, AllWISE, ASAS-SN, VSX) remain subject to their respective data providers' terms and attribution requirements."
 keywords:
   - astronomy
   - gaia-dr3
