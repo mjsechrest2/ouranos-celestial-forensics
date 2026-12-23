@@ -1,7 +1,7 @@
 # OURANOS v8.2 — Gaia DR4 Epoch & Hardened Vetter `v6.0` All-Sky Dark-Companion Forensics
 
 **Live Interactive Portal:** [https://mjsechrest2.github.io/ouranos-celestial-forensics/](https://mjsechrest2.github.io/ouranos-celestial-forensics/)  
-**Unified Registry (`v8.2`, 5,365 unique candidates):** [`data/ouranos_v8_2_unified_registry.json`](data/ouranos_v8_2_unified_registry.json) · [`docs/data/ouranos_unified_registry.json`](docs/data/ouranos_unified_registry.json)  
+**Unified Registry (`v8.2`, 5,407 unique candidates):** [`data/ouranos_v8_2_unified_registry.json`](data/ouranos_v8_2_unified_registry.json) · [`docs/data/ouranos_unified_registry.json`](docs/data/ouranos_unified_registry.json)  
 **Core Survey Baseline CSV (`v8.0`, 301 rows):** [`data/ouranos_v8_0_master_301_active_catalog.csv`](data/ouranos_v8_0_master_301_active_catalog.csv) · [`docs/ouranos_v8_0_ranked_index.csv`](docs/ouranos_v8_0_ranked_index.csv)  
 **Canonical Version & Schema:** [`VERSION.json`](VERSION.json) · [`schemas/ouranos_candidate_v1.schema.json`](schemas/ouranos_candidate_v1.schema.json) · [`docs/data/ouranos_followup_targets_v1.json`](docs/data/ouranos_followup_targets_v1.json)  
 **Astronomer Follow-Up Briefs:** [Gaia DR4 Closure Brief (Batches 1–62)](docs/researcher_brief_dr4_closure_20261216.md) · [Ch J14 Exoplanet Brief (`G 82-48`)](docs/researcher_brief_ch_j14_20261216.md) · [v5.0 → v6.0 Migration Report](docs/migration_report_v5_to_v6.md)  
@@ -13,9 +13,9 @@ Research by **Michael Sechrest**. Original code and documentation are licensed u
 > **Scientific Status Disclaimer:** Every system in this repository is an **unconfirmed archival candidate**, not a confirmed compact object or exoplanet. OURANOS ranking scores are heuristic triage indices, not calibrated posterior probabilities (`score_calibrated_probability: false`). Ground-based high-resolution spectroscopy, UV/blue SED checks, and phase-folded light curves are required to rule out hidden luminous companions, active mass-transferring Algols, or inner hierarchical triples.
 
 ## Unified Registry Summary (`v8.2` · Batches 1–166 · Updated 2026-12-21)
-- **5,365 Unique Unconfirmed Archival Candidates** (`301` Core Survey `v8.0` baseline + **`4,708`** new candidates from Batches 52–166; **5,371 total audited** including `6` preserved zero-score controls/self-kills).
-  - **907 / 5,045** entries with `nss_masses.fluxratio` have negative point estimates (`f_G < 0`, min `−0.2610`), reflecting unconstrained posterior fits consistent with zero secondary flux (not negative luminosity).
-  - **Web-vet scope:** `4,958` `ZERO_WEB_HITS`, `37` `WEB_HIT_NON_BINARY`, `353` `PRE_SCHEMA_AUDIT` (`0` pending).
+- **5,407 Unique Unconfirmed Archival Candidates** (`301` Core Survey `v8.0` baseline + **`4,708`** new candidates from Batches 52–166; **5,413 total audited** including `6` preserved zero-score controls/self-kills).
+  - **911 / 5,087** entries with `nss_masses.fluxratio` have negative point estimates (`f_G < 0`, min `−0.2610`), reflecting unconstrained posterior fits consistent with zero secondary flux (not negative luminosity).
+  - **Web-vet scope:** `5,000` `ZERO_WEB_HITS`, `37` `WEB_HIT_NON_BINARY`, `353` `PRE_SCHEMA_AUDIT` (`0` pending).
   - **DR3→DR4 consistency gate:** `1035` `PASS`, `351` `DIFF` (period difference >5%), `2,689` `NO_DR3_ORBIT`, `353` `PRE_SCHEMA`.
 - **105 Blind Published Recoveries** (strictly excluded from novel counts; see [`data/ouranos_blind_recoveries_roster.json`](data/ouranos_blind_recoveries_roster.json)), including **7/7 published black holes** recovered at the top of the inverted-$q$ query:
   - `Gaia BH3` (`4318565066420528000` · DR4 `31.11 (+0.62/−0.60) M☉`)
@@ -45,7 +45,7 @@ Research by **Michael Sechrest**. Original code and documentation are licensed u
 1. **Unconfirmed archival candidates:** No entry has been spectroscopically confirmed by this project; all scores are heuristic triage indices (`score_calibrated_probability: false`).
 2. **Removed contamination (`2026-12-19` audit):** `V2012 Cyg` (`2053893497434322048`), flagged as a literature hit in Batch 71 and accidentally re-ingested in Batch 98, has been removed from `v8.2` (`1,461 → 3,372`).
 3. **Baseline overlaps retained for continuity:** `6037767138131854592` appears in both the frozen `v8.0` baseline and the blind-recovery roster (El-Badry 2024); 4 `PRE_SCHEMA_AUDIT` baseline rows (`3082412753717070720`, `5369309453519923456`, `5750619884708186176`, `6687541573416724958`) have external catalog mentions; `4107479230476640768` carries a `WEB_HIT_NON_BINARY` mention.
-4. **Negative flux ratios:** `907 / 5,045` `nss_masses.fluxratio` values are negative (`min −0.2610`), indicating unconstrained posterior fits consistent with zero secondary light rather than physical negative luminosity.
+4. **Negative flux ratios:** `911 / 5,087` `nss_masses.fluxratio` values are negative (`min −0.2610`), indicating unconstrained posterior fits consistent with zero secondary light rather than physical negative luminosity.
 5. **Web-vet scope:** `353` earlier B1–B68 rows carry `PRE_SCHEMA_AUDIT` and were not re-queried under the B69+ web-vet protocol.
 
 ## Hardened Vetter `v6.0` & Schema Governance
