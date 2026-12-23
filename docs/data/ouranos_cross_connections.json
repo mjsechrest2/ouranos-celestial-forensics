@@ -1,0 +1,253 @@
+{
+  "schema_version": "ouranos_cross_connections_v1.0",
+  "generated_utc": "2026-12-23T20:00:40Z",
+  "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
+  "total_active_candidates": 5051,
+  "mass_tiers_m2_lower": {
+    "unclassified_no_m2_lower": 354,
+    "bh_range_ge_3p0": 250,
+    "sub_chandrasekhar_lt_1p4": 823,
+    "heavy_compact_ns_1p4_to_2p0": 2732,
+    "mass_gap_2p0_to_3p0": 892
+  },
+  "eccentricity_period_distribution": [
+    {
+      "period_bin": "P < 30 d",
+      "count": 18,
+      "median_e": 0.07,
+      "high_e_ge_0p5_count": 4,
+      "high_e_ge_0p5_pct": 22.2
+    },
+    {
+      "period_bin": "30\u2013180 d",
+      "count": 231,
+      "median_e": 0.052,
+      "high_e_ge_0p5_count": 9,
+      "high_e_ge_0p5_pct": 3.9
+    },
+    {
+      "period_bin": "180\u2013500 d",
+      "count": 845,
+      "median_e": 0.23,
+      "high_e_ge_0p5_count": 56,
+      "high_e_ge_0p5_pct": 6.6
+    },
+    {
+      "period_bin": "500\u20131000 d",
+      "count": 1505,
+      "median_e": 0.266,
+      "high_e_ge_0p5_count": 220,
+      "high_e_ge_0p5_pct": 14.6
+    },
+    {
+      "period_bin": "P >= 1000 d",
+      "count": 2382,
+      "median_e": 0.331,
+      "high_e_ge_0p5_count": 541,
+      "high_e_ge_0p5_pct": 22.7
+    }
+  ],
+  "high_ecc_heavy_kick_candidates": {
+    "criteria": "m2_lower_msun >= 2.0 AND eccentricity >= 0.6",
+    "count": 98,
+    "top_10": [
+      {
+        "source_id": "465894382713876736",
+        "batch": "BATCH155_FLUX010",
+        "m2_lower_msun": 5.14,
+        "period_d": 1074.4,
+        "eccentricity": 0.655,
+        "dist_pc": 2317.5,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "518527729455336064",
+        "batch": "Batch 71 (widened M\u2082>M\u2081 deep sweep)",
+        "m2_lower_msun": 4.933,
+        "period_d": 6190.5,
+        "eccentricity": 0.749,
+        "dist_pc": null,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "5329798026283063680",
+        "batch": "Batch 77 (Long-period P\u22651500d)",
+        "m2_lower_msun": 4.427,
+        "period_d": 2085.1,
+        "eccentricity": 0.676,
+        "dist_pc": null,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "5862235020263899008",
+        "batch": "Batch 77 (Long-period P\u22651500d)",
+        "m2_lower_msun": 4.247,
+        "period_d": 2758.7,
+        "eccentricity": 0.69,
+        "dist_pc": null,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "2016017654009520512",
+        "batch": "BATCH156_FLUX010",
+        "m2_lower_msun": 4.063,
+        "period_d": 3173.4,
+        "eccentricity": 0.804,
+        "dist_pc": 3365.7,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "5862429496337774080",
+        "batch": "Batch 71 (widened M\u2082>M\u2081 deep sweep)",
+        "m2_lower_msun": 3.906,
+        "period_d": 796.6,
+        "eccentricity": 0.602,
+        "dist_pc": null,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "509754176428537472",
+        "batch": "BATCH156_FLUX010",
+        "m2_lower_msun": 3.71,
+        "period_d": 2822.2,
+        "eccentricity": 0.691,
+        "dist_pc": 4616.0,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "3355682622956493312",
+        "batch": "BATCH156_FLUX010",
+        "m2_lower_msun": 3.417,
+        "period_d": 1650.1,
+        "eccentricity": 0.677,
+        "dist_pc": 4075.2,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "2006211595150161920",
+        "batch": "Batch 78 (High-e \u2265 0.55)",
+        "m2_lower_msun": 3.253,
+        "period_d": 553.1,
+        "eccentricity": 0.622,
+        "dist_pc": null,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      },
+      {
+        "source_id": "2170160529869669248",
+        "batch": "Batch 77 (Long-period P\u22651500d)",
+        "m2_lower_msun": 3.251,
+        "period_d": 1992.7,
+        "eccentricity": 0.621,
+        "dist_pc": null,
+        "dr3_dr4_gate": "NO_DR3_ORBIT"
+      }
+    ]
+  },
+  "galactic_height_halo_analysis": {
+    "mapped_with_dist_and_b": 4046,
+    "thick_disk_or_halo_ge_500pc": 325,
+    "halo_ge_1000pc": 88,
+    "top_10_highest_z": [
+      {
+        "source_id": "3749864688336487680",
+        "batch": "BATCH153_HIGH_LAT",
+        "z_pc": 4202.0,
+        "dist_pc": 6799.7,
+        "gal_b_deg": 38.17,
+        "m2_lower_msun": 1.364,
+        "eccentricity": 0.524
+      },
+      {
+        "source_id": "1215146475395228160",
+        "batch": "BATCH152_HIGH_LAT",
+        "z_pc": 3166.5,
+        "dist_pc": 3759.4,
+        "gal_b_deg": 57.38,
+        "m2_lower_msun": 1.395,
+        "eccentricity": 0.199
+      },
+      {
+        "source_id": "3147719619287329024",
+        "batch": "BATCH152_HIGH_LAT",
+        "z_pc": 3117.7,
+        "dist_pc": 8496.7,
+        "gal_b_deg": 21.53,
+        "m2_lower_msun": 1.478,
+        "eccentricity": 0.149
+      },
+      {
+        "source_id": "6599028447837586432",
+        "batch": "BATCH152_HIGH_LAT",
+        "z_pc": 2623.4,
+        "dist_pc": 3197.0,
+        "gal_b_deg": -55.14,
+        "m2_lower_msun": 1.431,
+        "eccentricity": 0.412
+      },
+      {
+        "source_id": "774927896812124032",
+        "batch": "BATCH154_HIGH_LAT",
+        "z_pc": 2543.4,
+        "dist_pc": 2865.8,
+        "gal_b_deg": 62.56,
+        "m2_lower_msun": 1.199,
+        "eccentricity": 0.27
+      },
+      {
+        "source_id": "5182746626745738240",
+        "batch": "BATCH153_HIGH_LAT",
+        "z_pc": 2499.0,
+        "dist_pc": 3220.7,
+        "gal_b_deg": -50.89,
+        "m2_lower_msun": 1.308,
+        "eccentricity": 0.152
+      },
+      {
+        "source_id": "6156833664607459328",
+        "batch": "BATCH153_HIGH_LAT",
+        "z_pc": 2339.8,
+        "dist_pc": 5334.0,
+        "gal_b_deg": 26.02,
+        "m2_lower_msun": 1.38,
+        "eccentricity": 0.203
+      },
+      {
+        "source_id": "282605553840138368",
+        "batch": "BATCH136_OUTER_PLANE",
+        "z_pc": 2292.2,
+        "dist_pc": 10243.5,
+        "gal_b_deg": 12.93,
+        "m2_lower_msun": 1.395,
+        "eccentricity": 0.266
+      },
+      {
+        "source_id": "6800361362032186880",
+        "batch": "BATCH152_HIGH_LAT",
+        "z_pc": 2226.2,
+        "dist_pc": 3992.8,
+        "gal_b_deg": -33.89,
+        "m2_lower_msun": 1.408,
+        "eccentricity": 0.337
+      },
+      {
+        "source_id": "4140101912161492480",
+        "batch": "BATCH154_HIGH_LAT",
+        "z_pc": 2174.1,
+        "dist_pc": 7685.8,
+        "gal_b_deg": 16.43,
+        "m2_lower_msun": 1.006,
+        "eccentricity": 0.367
+      }
+    ]
+  },
+  "internal_close_pairs_60arcsec": {
+    "total_pairs_le_60arcsec": 0,
+    "parallax_consistent_pairs_le_3sigma": 0,
+    "pairs": []
+  },
+  "honesty_and_coverage": {
+    "fluxratio_g_negative": 887,
+    "fluxratio_g_total": 4731,
+    "missing_ra_dec_rows": 1003
+  }
+}

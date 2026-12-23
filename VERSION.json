@@ -17,18 +17,18 @@
     "audited_rows": 307,
     "blind_recoveries": 98
   },
-  "updated_utc": "2026-12-22",
+  "updated_utc": "2026-12-23",
   "unified_registry_version": "v8.2",
-  "unified_registry_count": 5009,
-  "staged_unpromoted_count": 4708,
+  "unified_registry_count": 5051,
+  "staged_unpromoted_count": 4750,
   "unified_registry_path": "data/ouranos_v8_2_unified_registry.json",
-  "unified_batches": 185,
+  "unified_batches": 186,
   "unified_blind_recoveries": 105,
-  "unified_total_audited": 5015,
-  "fluxratio_total_rows": 4689,
-  "fluxratio_unconstrained_neg": 884,
+  "unified_total_audited": 5057,
+  "fluxratio_total_rows": 4731,
+  "fluxratio_unconstrained_neg": 887,
   "fluxratio_min": -0.261,
-  "batches": 185,
-  "active_discoveries": 5009,
-  "audited_rows": 5015
+  "batches": 186,
+  "active_discoveries": 5051,
+  "audited_rows": 5057
 }
