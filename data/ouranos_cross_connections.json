@@ -1,12 +1,12 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-24T20:46:07Z",
+  "generated_utc": "2026-12-24T21:39:16Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 7277,
+  "total_active_candidates": 7320,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
-    "sub_chandrasekhar_lt_1p4": 2295,
+    "sub_chandrasekhar_lt_1p4": 2338,
     "heavy_compact_ns_1p4_to_2p0": 3486,
     "mass_gap_2p0_to_3p0": 892
   },
@@ -20,30 +20,30 @@
     },
     {
       "period_bin": "30\u2013180 d",
-      "count": 380,
+      "count": 382,
       "median_e": 0.106,
-      "high_e_ge_0p5_count": 20,
-      "high_e_ge_0p5_pct": 5.3
+      "high_e_ge_0p5_count": 21,
+      "high_e_ge_0p5_pct": 5.5
     },
     {
       "period_bin": "180\u2013500 d",
-      "count": 1263,
-      "median_e": 0.246,
+      "count": 1272,
+      "median_e": 0.247,
       "high_e_ge_0p5_count": 110,
-      "high_e_ge_0p5_pct": 8.7
+      "high_e_ge_0p5_pct": 8.6
     },
     {
       "period_bin": "500\u20131000 d",
-      "count": 2095,
+      "count": 2111,
       "median_e": 0.274,
-      "high_e_ge_0p5_count": 331,
-      "high_e_ge_0p5_pct": 15.8
+      "high_e_ge_0p5_count": 336,
+      "high_e_ge_0p5_pct": 15.9
     },
     {
       "period_bin": "P >= 1000 d",
-      "count": 3445,
+      "count": 3461,
       "median_e": 0.334,
-      "high_e_ge_0p5_count": 787,
+      "high_e_ge_0p5_count": 790,
       "high_e_ge_0p5_pct": 22.8
     }
   ],
@@ -144,9 +144,9 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 7231,
-    "thick_disk_or_halo_ge_500pc": 610,
-    "halo_ge_1000pc": 160,
+    "mapped_with_dist_and_b": 7273,
+    "thick_disk_or_halo_ge_500pc": 614,
+    "halo_ge_1000pc": 161,
     "top_10_highest_z": [
       {
         "source_id": "6542380955939214592",
@@ -212,6 +212,15 @@
         "eccentricity": 0.149
       },
       {
+        "source_id": "3965225240594752128",
+        "batch": "BATCH242_FLUX010",
+        "z_pc": 3071.3,
+        "dist_pc": 3452.0,
+        "gal_b_deg": 62.84,
+        "m2_lower_msun": 1.279,
+        "eccentricity": 0.407
+      },
+      {
         "source_id": "2157629185387238656",
         "batch": "BATCH220_FLUX010",
         "z_pc": 2837.7,
@@ -228,15 +237,6 @@
         "gal_b_deg": -24.08,
         "m2_lower_msun": null,
         "eccentricity": 0.013
-      },
-      {
-        "source_id": "5812207516008504064",
-        "batch": "BATCH192_FLUX010",
-        "z_pc": 2672.1,
-        "dist_pc": 8199.6,
-        "gal_b_deg": -19.02,
-        "m2_lower_msun": 1.51,
-        "eccentricity": 0.291
       }
     ]
   },
@@ -296,8 +296,8 @@
     ]
   },
   "honesty_and_coverage": {
-    "fluxratio_g_negative": 1097,
-    "fluxratio_g_total": 6957,
+    "fluxratio_g_negative": 1103,
+    "fluxratio_g_total": 7000,
     "missing_ra_dec_rows": 1
   }
 }
