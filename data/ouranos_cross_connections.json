@@ -1,12 +1,12 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-24T13:11:02Z",
+  "generated_utc": "2026-12-24T13:27:11Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 6612,
+  "total_active_candidates": 6654,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
-    "sub_chandrasekhar_lt_1p4": 1630,
+    "sub_chandrasekhar_lt_1p4": 1672,
     "heavy_compact_ns_1p4_to_2p0": 3486,
     "mass_gap_2p0_to_3p0": 892
   },
@@ -20,30 +20,30 @@
     },
     {
       "period_bin": "30\u2013180 d",
-      "count": 328,
+      "count": 331,
       "median_e": 0.091,
       "high_e_ge_0p5_count": 16,
-      "high_e_ge_0p5_pct": 4.9
+      "high_e_ge_0p5_pct": 4.8
     },
     {
       "period_bin": "180\u2013500 d",
-      "count": 1119,
-      "median_e": 0.238,
-      "high_e_ge_0p5_count": 91,
-      "high_e_ge_0p5_pct": 8.1
+      "count": 1132,
+      "median_e": 0.239,
+      "high_e_ge_0p5_count": 93,
+      "high_e_ge_0p5_pct": 8.2
     },
     {
       "period_bin": "500\u20131000 d",
-      "count": 1932,
+      "count": 1940,
       "median_e": 0.273,
       "high_e_ge_0p5_count": 305,
-      "high_e_ge_0p5_pct": 15.8
+      "high_e_ge_0p5_pct": 15.7
     },
     {
       "period_bin": "P >= 1000 d",
-      "count": 3140,
+      "count": 3158,
       "median_e": 0.333,
-      "high_e_ge_0p5_count": 718,
+      "high_e_ge_0p5_count": 723,
       "high_e_ge_0p5_pct": 22.9
     }
   ],
@@ -144,9 +144,9 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 6575,
-    "thick_disk_or_halo_ge_500pc": 545,
-    "halo_ge_1000pc": 142,
+    "mapped_with_dist_and_b": 6617,
+    "thick_disk_or_halo_ge_500pc": 550,
+    "halo_ge_1000pc": 143,
     "top_10_highest_z": [
       {
         "source_id": "3749864688336487680",
@@ -282,8 +282,8 @@
     ]
   },
   "honesty_and_coverage": {
-    "fluxratio_g_negative": 998,
-    "fluxratio_g_total": 6292,
+    "fluxratio_g_negative": 1004,
+    "fluxratio_g_total": 6334,
     "missing_ra_dec_rows": 1
   }
 }
