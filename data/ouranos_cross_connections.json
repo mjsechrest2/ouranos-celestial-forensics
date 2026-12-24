@@ -1,12 +1,12 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-24T16:55:47Z",
+  "generated_utc": "2026-12-24T17:20:44Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 6967,
+  "total_active_candidates": 7011,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
-    "sub_chandrasekhar_lt_1p4": 1985,
+    "sub_chandrasekhar_lt_1p4": 2029,
     "heavy_compact_ns_1p4_to_2p0": 3486,
     "mass_gap_2p0_to_3p0": 892
   },
@@ -20,30 +20,30 @@
     },
     {
       "period_bin": "30\u2013180 d",
-      "count": 357,
-      "median_e": 0.103,
+      "count": 360,
+      "median_e": 0.1,
       "high_e_ge_0p5_count": 17,
-      "high_e_ge_0p5_pct": 4.8
+      "high_e_ge_0p5_pct": 4.7
     },
     {
       "period_bin": "180\u2013500 d",
-      "count": 1203,
+      "count": 1211,
       "median_e": 0.244,
-      "high_e_ge_0p5_count": 102,
+      "high_e_ge_0p5_count": 103,
       "high_e_ge_0p5_pct": 8.5
     },
     {
       "period_bin": "500\u20131000 d",
-      "count": 2016,
+      "count": 2024,
       "median_e": 0.274,
       "high_e_ge_0p5_count": 321,
       "high_e_ge_0p5_pct": 15.9
     },
     {
       "period_bin": "P >= 1000 d",
-      "count": 3298,
+      "count": 3323,
       "median_e": 0.333,
-      "high_e_ge_0p5_count": 749,
+      "high_e_ge_0p5_count": 754,
       "high_e_ge_0p5_pct": 22.7
     }
   ],
@@ -144,9 +144,9 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 6924,
-    "thick_disk_or_halo_ge_500pc": 583,
-    "halo_ge_1000pc": 153,
+    "mapped_with_dist_and_b": 6968,
+    "thick_disk_or_halo_ge_500pc": 586,
+    "halo_ge_1000pc": 154,
     "top_10_highest_z": [
       {
         "source_id": "6542380955939214592",
@@ -296,8 +296,8 @@
     ]
   },
   "honesty_and_coverage": {
-    "fluxratio_g_negative": 1054,
-    "fluxratio_g_total": 6647,
+    "fluxratio_g_negative": 1061,
+    "fluxratio_g_total": 6691,
     "missing_ra_dec_rows": 1
   }
 }
