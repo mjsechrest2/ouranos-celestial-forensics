@@ -40,7 +40,7 @@
   "blind_recoveries": 105,
   "generated_utc": "2026-12-21T13:46:56Z",
   "v8_0_baseline_active": 301,
-  "new_candidates": 4708,
+  "new_candidates": 5550,
   "fluxratio_total_rows": 5531,
   "fluxratio_unconstrained_neg": 929,
   "fluxratio_min": -0.261,
@@ -55,5 +55,5 @@
     "ZERO_WEB_HITS": 5439,
     "WEB_HIT_NON_BINARY": 59
   },
-  "updated_utc": "2026-12-23T04:08:08Z"
+  "updated_utc": "2026-12-24T01:35:25Z"
 }
