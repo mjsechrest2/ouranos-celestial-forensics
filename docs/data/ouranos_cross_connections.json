@@ -1,12 +1,12 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-24T02:34:49Z",
+  "generated_utc": "2026-12-24T02:46:24Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 5975,
+  "total_active_candidates": 6015,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
-    "sub_chandrasekhar_lt_1p4": 993,
+    "sub_chandrasekhar_lt_1p4": 1033,
     "heavy_compact_ns_1p4_to_2p0": 3486,
     "mass_gap_2p0_to_3p0": 892
   },
@@ -20,31 +20,31 @@
     },
     {
       "period_bin": "30\u2013180 d",
-      "count": 291,
-      "median_e": 0.075,
-      "high_e_ge_0p5_count": 14,
-      "high_e_ge_0p5_pct": 4.8
+      "count": 292,
+      "median_e": 0.077,
+      "high_e_ge_0p5_count": 15,
+      "high_e_ge_0p5_pct": 5.1
     },
     {
       "period_bin": "180\u2013500 d",
-      "count": 1002,
+      "count": 1008,
       "median_e": 0.241,
       "high_e_ge_0p5_count": 80,
-      "high_e_ge_0p5_pct": 8.0
+      "high_e_ge_0p5_pct": 7.9
     },
     {
       "period_bin": "500\u20131000 d",
-      "count": 1763,
+      "count": 1778,
       "median_e": 0.273,
       "high_e_ge_0p5_count": 277,
-      "high_e_ge_0p5_pct": 15.7
+      "high_e_ge_0p5_pct": 15.6
     },
     {
       "period_bin": "P >= 1000 d",
-      "count": 2828,
+      "count": 2846,
       "median_e": 0.331,
-      "high_e_ge_0p5_count": 646,
-      "high_e_ge_0p5_pct": 22.8
+      "high_e_ge_0p5_count": 647,
+      "high_e_ge_0p5_pct": 22.7
     }
   ],
   "high_ecc_heavy_kick_candidates": {
@@ -144,9 +144,9 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 5949,
-    "thick_disk_or_halo_ge_500pc": 473,
-    "halo_ge_1000pc": 131,
+    "mapped_with_dist_and_b": 5987,
+    "thick_disk_or_halo_ge_500pc": 476,
+    "halo_ge_1000pc": 132,
     "top_10_highest_z": [
       {
         "source_id": "3749864688336487680",
@@ -241,13 +241,20 @@
     ]
   },
   "internal_close_pairs_60arcsec": {
-    "total_pairs_le_60arcsec": 2,
+    "total_pairs_le_60arcsec": 3,
     "parallax_consistent_pairs_le_3sigma": 0,
     "pairs": [
       {
         "source_a": "5543313494947009920",
         "source_b": "5543312017478266112",
         "sep_arcsec": 46.34,
+        "parallax_sigma_diff": null,
+        "comoving_candidate": false
+      },
+      {
+        "source_a": "5530407977215416576",
+        "source_b": "5530407801106471808",
+        "sep_arcsec": 50.19,
         "parallax_sigma_diff": null,
         "comoving_candidate": false
       },
@@ -261,8 +268,8 @@
     ]
   },
   "honesty_and_coverage": {
-    "fluxratio_g_negative": 934,
-    "fluxratio_g_total": 5655,
+    "fluxratio_g_negative": 937,
+    "fluxratio_g_total": 5695,
     "missing_ra_dec_rows": 1
   }
 }
