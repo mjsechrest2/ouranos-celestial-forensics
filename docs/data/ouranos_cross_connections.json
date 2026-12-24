@@ -1,12 +1,12 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-24T12:43:28Z",
+  "generated_utc": "2026-12-24T12:55:28Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 6525,
+  "total_active_candidates": 6569,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
-    "sub_chandrasekhar_lt_1p4": 1543,
+    "sub_chandrasekhar_lt_1p4": 1587,
     "heavy_compact_ns_1p4_to_2p0": 3486,
     "mass_gap_2p0_to_3p0": 892
   },
@@ -27,23 +27,23 @@
     },
     {
       "period_bin": "180\u2013500 d",
-      "count": 1098,
+      "count": 1112,
       "median_e": 0.238,
-      "high_e_ge_0p5_count": 87,
-      "high_e_ge_0p5_pct": 7.9
+      "high_e_ge_0p5_count": 89,
+      "high_e_ge_0p5_pct": 8.0
     },
     {
       "period_bin": "500\u20131000 d",
-      "count": 1910,
-      "median_e": 0.271,
-      "high_e_ge_0p5_count": 302,
+      "count": 1920,
+      "median_e": 0.272,
+      "high_e_ge_0p5_count": 304,
       "high_e_ge_0p5_pct": 15.8
     },
     {
       "period_bin": "P >= 1000 d",
-      "count": 3098,
+      "count": 3118,
       "median_e": 0.333,
-      "high_e_ge_0p5_count": 708,
+      "high_e_ge_0p5_count": 714,
       "high_e_ge_0p5_pct": 22.9
     }
   ],
@@ -144,8 +144,8 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 6488,
-    "thick_disk_or_halo_ge_500pc": 534,
+    "mapped_with_dist_and_b": 6532,
+    "thick_disk_or_halo_ge_500pc": 537,
     "halo_ge_1000pc": 142,
     "top_10_highest_z": [
       {
@@ -241,9 +241,16 @@
     ]
   },
   "internal_close_pairs_60arcsec": {
-    "total_pairs_le_60arcsec": 4,
+    "total_pairs_le_60arcsec": 5,
     "parallax_consistent_pairs_le_3sigma": 0,
     "pairs": [
+      {
+        "source_a": "2008221124439116672",
+        "source_b": "2008221502396236544",
+        "sep_arcsec": 13.03,
+        "parallax_sigma_diff": null,
+        "comoving_candidate": false
+      },
       {
         "source_a": "5543313494947009920",
         "source_b": "5543312017478266112",
@@ -275,8 +282,8 @@
     ]
   },
   "honesty_and_coverage": {
-    "fluxratio_g_negative": 990,
-    "fluxratio_g_total": 6205,
+    "fluxratio_g_negative": 994,
+    "fluxratio_g_total": 6249,
     "missing_ra_dec_rows": 1
   }
 }
