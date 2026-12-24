@@ -1,7 +1,7 @@
 # OURANOS v8.2 — Gaia DR4 Epoch & Hardened Vetter `v6.0` All-Sky Dark-Companion Forensics
 
 **Live Interactive Portal:** [https://mjsechrest2.github.io/ouranos-celestial-forensics/](https://mjsechrest2.github.io/ouranos-celestial-forensics/)  
-**Unified Registry (`v8.2`, 7,095 unique candidates):** [`data/ouranos_v8_2_unified_registry.json`](data/ouranos_v8_2_unified_registry.json) · [`docs/data/ouranos_unified_registry.json`](docs/data/ouranos_unified_registry.json)  
+**Unified Registry (`v8.2`, 7,132 unique candidates):** [`data/ouranos_v8_2_unified_registry.json`](data/ouranos_v8_2_unified_registry.json) · [`docs/data/ouranos_unified_registry.json`](docs/data/ouranos_unified_registry.json)  
 **Core Survey Baseline CSV (`v8.0`, 301 rows):** [`data/ouranos_v8_0_master_301_active_catalog.csv`](data/ouranos_v8_0_master_301_active_catalog.csv) · [`docs/ouranos_v8_0_ranked_index.csv`](docs/ouranos_v8_0_ranked_index.csv)  
 **Canonical Version & Schema:** [`VERSION.json`](VERSION.json) · [`schemas/ouranos_candidate_v1.schema.json`](schemas/ouranos_candidate_v1.schema.json) · [`docs/data/ouranos_followup_targets_v1.json`](docs/data/ouranos_followup_targets_v1.json)  
 **Astronomer Follow-Up Briefs:** [Gaia DR4 Closure Brief (Batches 1–62)](docs/researcher_brief_dr4_closure_20261216.md) · [Ch J14 Exoplanet Brief (`G 82-48`)](docs/researcher_brief_ch_j14_20261216.md) · [v5.0 → v6.0 Migration Report](docs/migration_report_v5_to_v6.md)  
@@ -13,8 +13,8 @@ Research by **Michael Sechrest**. Original code and documentation are licensed u
 > **Scientific Status Disclaimer:** Every system in this repository is an **unconfirmed archival candidate**, not a confirmed compact object or exoplanet. OURANOS ranking scores are heuristic triage indices, not calibrated posterior probabilities (`score_calibrated_probability: false`). Ground-based high-resolution spectroscopy, UV/blue SED checks, and phase-folded light curves are required to rule out hidden luminous companions, active mass-transferring Algols, or inner hierarchical triples.
 
 ## Unified Registry Summary (`v8.2` · Batches 1–234 · Updated 2026-12-24)
-- **7,095 Unique Unconfirmed Archival Candidates** (`301` Core Survey `v8.0` baseline + **`6,794`** new candidates from Batches 52–234; **7,101 total audited** including `6` preserved zero-score controls/self-kills).
-  - **1,072 / 6,775** entries with `nss_masses.fluxratio` have negative point estimates (`f_G < 0`, min `−0.2610`), reflecting unconstrained posterior fits consistent with zero secondary flux (not negative luminosity).
+- **7,132 Unique Unconfirmed Archival Candidates** (`301` Core Survey `v8.0` baseline + **`6,831`** new candidates from Batches 52–234; **7,138 total audited** including `6` preserved zero-score controls/self-kills).
+  - **1,081 / 6,812** entries with `nss_masses.fluxratio` have negative point estimates (`f_G < 0`, min `−0.2610`), reflecting unconstrained posterior fits consistent with zero secondary flux (not negative luminosity).
   - **Web-vet scope:** `6,576` `ZERO_WEB_HITS`, `82` `WEB_HIT_NON_BINARY`, `353` `PRE_SCHEMA_AUDIT` (`0` pending).
   - **DR3→DR4 consistency gate:** `1,789` `PASS`, `578` `DIFF` (period difference >5%), `4,291` `NO_DR3_ORBIT`, `353` `PRE_SCHEMA`.
 - **105 Blind Published Recoveries** (strictly excluded from novel counts; see [`data/ouranos_blind_recoveries_roster.json`](data/ouranos_blind_recoveries_roster.json)), including **7/7 published black holes** recovered at the top of the inverted-$q$ query:
