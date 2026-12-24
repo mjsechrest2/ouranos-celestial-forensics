@@ -1,13 +1,13 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-23T23:51:01Z",
+  "generated_utc": "2026-12-24T00:26:05Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 5616,
+  "total_active_candidates": 5659,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
     "sub_chandrasekhar_lt_1p4": 823,
-    "heavy_compact_ns_1p4_to_2p0": 3297,
+    "heavy_compact_ns_1p4_to_2p0": 3340,
     "mass_gap_2p0_to_3p0": 892
   },
   "eccentricity_period_distribution": [
@@ -20,31 +20,31 @@
     },
     {
       "period_bin": "30\u2013180 d",
-      "count": 268,
-      "median_e": 0.07,
+      "count": 269,
+      "median_e": 0.069,
       "high_e_ge_0p5_count": 13,
-      "high_e_ge_0p5_pct": 4.9
+      "high_e_ge_0p5_pct": 4.8
     },
     {
       "period_bin": "180\u2013500 d",
-      "count": 945,
-      "median_e": 0.236,
-      "high_e_ge_0p5_count": 71,
-      "high_e_ge_0p5_pct": 7.5
+      "count": 952,
+      "median_e": 0.237,
+      "high_e_ge_0p5_count": 72,
+      "high_e_ge_0p5_pct": 7.6
     },
     {
       "period_bin": "500\u20131000 d",
-      "count": 1659,
+      "count": 1670,
       "median_e": 0.273,
-      "high_e_ge_0p5_count": 257,
+      "high_e_ge_0p5_count": 259,
       "high_e_ge_0p5_pct": 15.5
     },
     {
       "period_bin": "P >= 1000 d",
-      "count": 2654,
-      "median_e": 0.334,
-      "high_e_ge_0p5_count": 615,
-      "high_e_ge_0p5_pct": 23.2
+      "count": 2678,
+      "median_e": 0.333,
+      "high_e_ge_0p5_count": 618,
+      "high_e_ge_0p5_pct": 23.1
     }
   ],
   "high_ecc_heavy_kick_candidates": {
@@ -144,9 +144,9 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 4590,
-    "thick_disk_or_halo_ge_500pc": 369,
-    "halo_ge_1000pc": 103,
+    "mapped_with_dist_and_b": 4633,
+    "thick_disk_or_halo_ge_500pc": 373,
+    "halo_ge_1000pc": 104,
     "top_10_highest_z": [
       {
         "source_id": "3749864688336487680",
@@ -246,8 +246,8 @@
     "pairs": []
   },
   "honesty_and_coverage": {
-    "fluxratio_g_negative": 918,
-    "fluxratio_g_total": 5296,
+    "fluxratio_g_negative": 919,
+    "fluxratio_g_total": 5339,
     "missing_ra_dec_rows": 1003
   }
 }
