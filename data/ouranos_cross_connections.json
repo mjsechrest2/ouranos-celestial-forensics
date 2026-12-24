@@ -1,12 +1,12 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-24T12:55:28Z",
+  "generated_utc": "2026-12-24T13:11:02Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 6569,
+  "total_active_candidates": 6612,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
-    "sub_chandrasekhar_lt_1p4": 1587,
+    "sub_chandrasekhar_lt_1p4": 1630,
     "heavy_compact_ns_1p4_to_2p0": 3486,
     "mass_gap_2p0_to_3p0": 892
   },
@@ -20,30 +20,30 @@
     },
     {
       "period_bin": "30\u2013180 d",
-      "count": 326,
+      "count": 328,
       "median_e": 0.091,
       "high_e_ge_0p5_count": 16,
       "high_e_ge_0p5_pct": 4.9
     },
     {
       "period_bin": "180\u2013500 d",
-      "count": 1112,
+      "count": 1119,
       "median_e": 0.238,
-      "high_e_ge_0p5_count": 89,
-      "high_e_ge_0p5_pct": 8.0
+      "high_e_ge_0p5_count": 91,
+      "high_e_ge_0p5_pct": 8.1
     },
     {
       "period_bin": "500\u20131000 d",
-      "count": 1920,
-      "median_e": 0.272,
-      "high_e_ge_0p5_count": 304,
+      "count": 1932,
+      "median_e": 0.273,
+      "high_e_ge_0p5_count": 305,
       "high_e_ge_0p5_pct": 15.8
     },
     {
       "period_bin": "P >= 1000 d",
-      "count": 3118,
+      "count": 3140,
       "median_e": 0.333,
-      "high_e_ge_0p5_count": 714,
+      "high_e_ge_0p5_count": 718,
       "high_e_ge_0p5_pct": 22.9
     }
   ],
@@ -144,8 +144,8 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 6532,
-    "thick_disk_or_halo_ge_500pc": 537,
+    "mapped_with_dist_and_b": 6575,
+    "thick_disk_or_halo_ge_500pc": 545,
     "halo_ge_1000pc": 142,
     "top_10_highest_z": [
       {
@@ -282,8 +282,8 @@
     ]
   },
   "honesty_and_coverage": {
-    "fluxratio_g_negative": 994,
-    "fluxratio_g_total": 6249,
+    "fluxratio_g_negative": 998,
+    "fluxratio_g_total": 6292,
     "missing_ra_dec_rows": 1
   }
 }
