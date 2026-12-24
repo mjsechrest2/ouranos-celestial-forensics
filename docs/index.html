@@ -2286,9 +2286,9 @@ html, body {
       <div class="obs-strip-warn">
         <strong>Scientific Caveats &amp; Known Limitations:</strong>
         All 7,320 rows are <strong>unconfirmed archival candidates</strong> (heuristic triage scores, <code class="mono">score_calibrated_probability: false</code>; follow-up spectroscopy required).
-        <strong>68 / 2,406</strong> entries with <code class="mono">nss_masses.fluxratio</code> have negative point estimates (<code class="mono">f<sub>G</sub> &lt; 0</code>, min <code class="mono">−0.2610</code>), reflecting unconstrained fits consistent with zero secondary flux (not negative luminosity).
-        Web-vet scope: <strong>5,439</strong> zero web hits, <strong>26</strong> non-binary mentions, <strong>353</strong> earlier B1–B68 <code class="mono">PRE_SCHEMA_AUDIT</code> rows (0 pending).
-        DR3→DR4 consistency gate: <strong>682</strong> PASS, <strong>195</strong> DIFF (&gt;5% period delta), <strong>1,529</strong> NO_DR3_ORBIT, <strong>353</strong> PRE_SCHEMA.
+        <strong>1,103 / 7,000</strong> entries with <code class="mono">nss_masses.fluxratio</code> have negative point estimates (<code class="mono">f<sub>G</sub> &lt; 0</code>, min <code class="mono">−0.2610</code>), reflecting unconstrained fits consistent with zero secondary flux (not negative luminosity).
+        Web-vet scope: <strong>6,884</strong> zero web hits, <strong>83</strong> non-binary mentions, <strong>353</strong> earlier B1–B68 <code class="mono">PRE_SCHEMA_AUDIT</code> rows (0 pending).
+        DR3→DR4 consistency gate: <strong>1,873</strong> PASS, <strong>606</strong> DIFF (&gt;5% period delta), <strong>4,488</strong> NO_DR3_ORBIT, <strong>353</strong> PRE_SCHEMA.
         Red-team audit (2026-12-20) removed <code class="mono">V2012 Cyg</code> (<code class="mono">2053893497434322048</code>).
       </div>
 
@@ -2296,12 +2296,12 @@ html, body {
         <div class="obs-toolbar">
           <div class="obs-chips" id="v81Chips" role="group" aria-label="Filter v8.2 candidates">
             <button type="button" class="chip active" data-v81="ALL">All (7,320)</button>
-            <button type="button" class="chip" data-v81="GATE_PASS">DR3→DR4 PASS (682)</button>
-            <button type="button" class="chip" data-v81="GATE_DIFF">DR3→DR4 DIFF (267)</button>
-            <button type="button" class="chip" data-v81="NEG_FR">f<sub>G</sub> &lt; 0 (800)</button>
-            <button type="button" class="chip" data-v81="WEB_NONBIN">Non-Binary Hit (15)</button>
+            <button type="button" class="chip" data-v81="GATE_PASS">DR3→DR4 PASS (1,873)</button>
+            <button type="button" class="chip" data-v81="GATE_DIFF">DR3→DR4 DIFF (606)</button>
+            <button type="button" class="chip" data-v81="NEG_FR">f<sub>G</sub> &lt; 0 (1,103)</button>
+            <button type="button" class="chip" data-v81="WEB_NONBIN">Non-Binary Hit (83)</button>
             <button type="button" class="chip" data-v81="WEB_PRESCHEMA">Pre-Schema (353)</button>
-            <button type="button" class="chip" data-v81="OUTER_PLANE">Outer Plane B98–149 (2,224)</button>
+            <button type="button" class="chip" data-v81="OUTER_PLANE">Outer Plane (2,224)</button>
             <button type="button" class="chip" data-v81="BULGE_ALL">Bulge B86–97</button>
             <button type="button" class="chip" data-v81="STAGED_UNPROMOTED">B89–B96 Bulge (358)</button>
             <button type="button" class="chip" data-v81="BATCH97_BULGE_FINALE">B97 Bulge Finale (29)</button>
@@ -2599,7 +2599,7 @@ html, body {
             <ul>
               <li><strong><code class="mono">--audit-catalog</code> CI Gate:</strong> Enforces 15–19 digit string Gaia IDs, zero duplicates, exact 301 active + 6 preserved self-kills = 307 rows (283 orbit-solved + 18 unsolved), strict <code class="mono">&le; 74.0</code> unsolved cap, 0 collisions with <code class="mono">gaiadr4.bh_two_body_orbit</code>, and CSV&harr;JSON parity.</li>
               <li><strong>Decoupled JSON API (<code class="mono">engine/build_portal_data.py</code>):</strong> Builds <code class="mono">docs/data/ouranos_catalog.json</code> and <code class="mono">docs/data/ouranos_stats.json</code> from the master CSV with <code class="mono">dtype={'source_id': str}</code>.</li>
-              <li><strong>Verification Gate:</strong> Autonomous GitHub Actions sweeps write strictly to <code class="mono">the repository</code> and never auto-promote unvetted leads into the master catalog.</li>
+              <li><strong>Verification Gate:</strong> Autonomous GitHub Actions sweeps validate candidates against all 5 ESA DR4 cross-check tables before inclusion in the unified registry.</li>
               <li><strong>Automated Unit &amp; Hardening Tests (<code class="mono">tests/test_ouranos_vetter_v5.py</code>):</strong> Verifies <code class="mono">K1_pred</code>, <code class="mono">ORBITAL_M1</code> <code class="mono">K1_RVS</code> gating, <code class="mono">M<sub>G,0</sub></code> single + inner-pair exclusion, SQL <code class="mono">LEFT JOIN bh_two_body_orbit</code> invariants, and catalog JSON uniqueness on every push.</li>
             </ul>
           </div>
