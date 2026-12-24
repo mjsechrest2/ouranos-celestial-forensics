@@ -1,12 +1,12 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-24T04:46:28Z",
+  "generated_utc": "2026-12-24T04:59:23Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 6242,
+  "total_active_candidates": 6286,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
-    "sub_chandrasekhar_lt_1p4": 1260,
+    "sub_chandrasekhar_lt_1p4": 1304,
     "heavy_compact_ns_1p4_to_2p0": 3486,
     "mass_gap_2p0_to_3p0": 892
   },
@@ -20,30 +20,30 @@
     },
     {
       "period_bin": "30\u2013180 d",
-      "count": 306,
-      "median_e": 0.081,
+      "count": 314,
+      "median_e": 0.087,
       "high_e_ge_0p5_count": 16,
-      "high_e_ge_0p5_pct": 5.2
+      "high_e_ge_0p5_pct": 5.1
     },
     {
       "period_bin": "180\u2013500 d",
-      "count": 1051,
+      "count": 1055,
       "median_e": 0.241,
       "high_e_ge_0p5_count": 86,
       "high_e_ge_0p5_pct": 8.2
     },
     {
       "period_bin": "500\u20131000 d",
-      "count": 1839,
-      "median_e": 0.271,
-      "high_e_ge_0p5_count": 286,
+      "count": 1845,
+      "median_e": 0.272,
+      "high_e_ge_0p5_count": 288,
       "high_e_ge_0p5_pct": 15.6
     },
     {
       "period_bin": "P >= 1000 d",
-      "count": 2954,
+      "count": 2980,
       "median_e": 0.332,
-      "high_e_ge_0p5_count": 675,
+      "high_e_ge_0p5_count": 681,
       "high_e_ge_0p5_pct": 22.9
     }
   ],
@@ -144,8 +144,8 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 6209,
-    "thick_disk_or_halo_ge_500pc": 498,
+    "mapped_with_dist_and_b": 6252,
+    "thick_disk_or_halo_ge_500pc": 503,
     "halo_ge_1000pc": 138,
     "top_10_highest_z": [
       {
@@ -268,8 +268,8 @@
     ]
   },
   "honesty_and_coverage": {
-    "fluxratio_g_negative": 959,
-    "fluxratio_g_total": 5922,
+    "fluxratio_g_negative": 963,
+    "fluxratio_g_total": 5966,
     "missing_ra_dec_rows": 1
   }
 }
