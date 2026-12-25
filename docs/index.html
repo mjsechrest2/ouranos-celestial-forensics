@@ -2086,6 +2086,75 @@ html, body {
 .thesis-list { margin: 8px 0 12px 20px; padding: 0; color: #d6dce6; font-size: 0.92rem; }
 .thesis-list li { margin-bottom: 6px; }
 
+
+/* === Portal Polish: Thesis Jump Bar, Figure Lightbox & Back-to-Top === */
+.thesis-jump {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: -10px 0 22px 0;
+}
+.thesis-jump a {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--accent-soft);
+  text-decoration: none; padding: 6px 11px; border-radius: 999px;
+  border: 1px solid rgba(201,162,75,0.28); background: rgba(201,162,75,0.06);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.thesis-jump a:hover {
+  background: rgba(201,162,75,0.16); border-color: rgba(201,162,75,0.55);
+}
+.thesis-fig { position: relative; }
+.thesis-fig img {
+  cursor: zoom-in; transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.thesis-fig img:hover { opacity: 0.94; }
+.thesis-fig::after {
+  content: "Click to zoom";
+  position: absolute; top: 22px; right: 22px;
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink);
+  background: rgba(8,10,13,0.78); border: 1px solid rgba(255,255,255,0.16);
+  padding: 4px 8px; border-radius: 999px; pointer-events: none;
+  opacity: 0.8;
+}
+.img-lightbox {
+  position: fixed; inset: 0; z-index: 9999; display: none;
+  align-items: center; justify-content: center; flex-direction: column;
+  padding: 20px; background: rgba(4,6,9,0.92); backdrop-filter: blur(8px);
+}
+.img-lightbox.open { display: flex; }
+.img-lightbox img {
+  max-width: min(96vw, 1280px); max-height: 82vh; width: auto; height: auto;
+  border-radius: 10px; border: 1px solid rgba(201,162,75,0.35);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+}
+.img-lightbox-cap {
+  max-width: 820px; margin-top: 12px; font-size: 0.84rem;
+  color: var(--ink-muted); text-align: center; line-height: 1.5;
+}
+.img-lightbox-close {
+  position: fixed; top: 18px; right: 22px; width: 40px; height: 40px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(20,24,32,0.88); color: var(--ink); font-size: 1.4rem;
+  line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.img-lightbox-close:hover { border-color: var(--accent); color: var(--accent-soft); }
+.back-to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 800;
+  font-family: var(--mono); font-size: 0.74rem; padding: 9px 13px;
+  border-radius: 999px; border: 1px solid rgba(201,162,75,0.38);
+  background: rgba(14,17,22,0.92); color: var(--accent-soft);
+  cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.18s ease;
+  backdrop-filter: blur(6px);
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-to-top:hover { background: rgba(201,162,75,0.16); }
+@media (max-width: 640px) {
+  .thesis-banner { padding: 18px 16px; }
+  .thesis-fig { padding: 10px; }
+  .thesis-fig::after { top: 16px; right: 16px; font-size: 0.6rem; }
+  .thesis-table th, .thesis-table td { padding: 7px 8px; font-size: 0.78rem; }
+  .back-to-top { right: 12px; bottom: 12px; padding: 8px 11px; }
+}
+
 </style>
 <meta property="og:image" content="https://mjsechrest2.github.io/ouranos-celestial-forensics/plates/galactic_bulge_evidence_plate.jpg" />
 <meta name="twitter:image" content="https://mjsechrest2.github.io/ouranos-celestial-forensics/plates/galactic_bulge_evidence_plate.jpg" />
@@ -2627,9 +2696,16 @@ html, body {
               <span>Updated: <strong>2026-12-24</strong></span>
             </div>
           </div>
+          <nav class="thesis-jump" aria-label="Thesis sections">
+            <a href="#thesis-abstract">1. Abstract</a>
+            <a href="#thesis-methodology">2. Methodology</a>
+            <a href="#thesis-population">3. Figures &amp; Tiers</a>
+            <a href="#thesis-audit">4. Red-Team Audit</a>
+            <a href="#thesis-followup">5. Follow-Up</a>
+          </nav>
 
           <section class="thesis-section">
-            <h3>1. Abstract</h3>
+            <h3 id="thesis-abstract">1. Abstract</h3>
             <p>
               We present <strong>OURANOS v8.2</strong>, an open, reproducible archival triage census of <strong>7,463 unique unconfirmed dark-companion candidates</strong> (7,469 audited rows including 6 preserved zero-score controls) mined across 245 screening batches from the ESA <em>Gaia</em> DR4 66-month epoch astrometric, spectroscopic, and mass catalogs. Rather than claiming confirmed detections, this catalog isolates high-priority targets where luminous-star orbital motion implies a massive, optically faint companion—providing a vetted queue for ground-based radial-velocity (RV) spectroscopy, UV/blue spectral energy distribution (SED) screening, and time-series photometry.
             </p>
@@ -2642,7 +2718,7 @@ html, body {
           </section>
 
           <section class="thesis-section">
-            <h3>2. Methodology &amp; Multi-Table Vetting Gate</h3>
+            <h3 id="thesis-methodology">2. Methodology &amp; Multi-Table Vetting Gate</h3>
             <p>
               All post-baseline runs execute through hardened vetter <strong><code>engine/ouranos_bh_vetter_v6.py</code></strong> and enforce the Draft 2020-12 contract (<code>schemas/ouranos_candidate_v1.schema.json</code>), separating observed quantities, derived values, and hypothesized interpretations with explicit nulls and string <code>source_id</code> keys.
             </p>
@@ -2655,7 +2731,7 @@ html, body {
           </section>
 
           <section class="thesis-section">
-            <h3>3. Population Synthesis (Live Batch 242 Figures)</h3>
+            <h3 id="thesis-population">3. Population Synthesis (Live Batch 245 Figures)</h3>
             <p>
               Across the <strong>7,463</strong> active unconfirmed archival candidates, <strong>7,109</strong> carry lower-bound secondary mass estimates (<code>m2_lower</code>) from Gaia DR4 posterior tables, spanning sub-Chandrasekhar white-dwarf regimes through neutron-star, mass-gap, and stellar-mass black-hole tiers.
             </p>
@@ -2675,12 +2751,12 @@ html, body {
             </div>
 
             <figure class="thesis-fig">
-              <img src="assets/thesis/fig1_mass_distribution.png" alt="Distribution of companion lower-bound mass m2_lower across OURANOS v8.2 active candidates" loading="lazy" />
-              <figcaption><strong>Figure 1.</strong> Lower-bound companion mass (<code>m2_lower</code>) distribution across the live Batch 242 registry (<code>7,463</code> active unconfirmed candidates). Vertical markers separate sub-Chandrasekhar (&lt;1.4 M☉), NS (1.4–2.0 M☉), mass-gap (2.0–3.0 M☉), and BH-range (≥3.0 M☉) tiers.</figcaption>
+              <img src="assets/thesis/fig1_mass_distribution.png?v=245" alt="Distribution of companion lower-bound mass m2_lower across OURANOS v8.2 active candidates" loading="lazy" />
+              <figcaption><strong>Figure 1.</strong> Lower-bound companion mass (<code>m2_lower</code>) distribution across the live Batch 245 registry (<code>7,463</code> active unconfirmed candidates). Vertical markers separate sub-Chandrasekhar (&lt;1.4 M☉), NS (1.4–2.0 M☉), mass-gap (2.0–3.0 M☉), and BH-range (≥3.0 M☉) tiers.</figcaption>
             </figure>
 
             <figure class="thesis-fig">
-              <img src="assets/thesis/fig2_period_eccentricity.png" alt="Orbital period versus eccentricity plane for OURANOS v8.2 candidates" loading="lazy" />
+              <img src="assets/thesis/fig2_period_eccentricity.png?v=245" alt="Orbital period versus eccentricity plane for OURANOS v8.2 candidates" loading="lazy" />
               <figcaption><strong>Figure 2.</strong> Orbital period versus eccentricity for orbit-solved archival candidates. The <strong>98</strong> heavy-kick candidates (<code>m2_lower ≥ 2.0 M☉</code> and <code>e ≥ 0.6</code>) represent prime targets for natal-kick versus dynamical-capture spectroscopy.</figcaption>
             </figure>
 
@@ -2698,7 +2774,7 @@ html, body {
             </div>
 
             <figure class="thesis-fig">
-              <img src="assets/thesis/fig3_galactic_height_sky.png" alt="Galactic vertical height |z| and all-sky distribution of OURANOS v8.2 candidates" loading="lazy" />
+              <img src="assets/thesis/fig3_galactic_height_sky.png?v=245" alt="Galactic vertical height |z| and all-sky distribution of OURANOS v8.2 candidates" loading="lazy" />
               <figcaption><strong>Figure 3.</strong> Galactic vertical height <code>|z|</code> and sky distribution for <strong>7,413 / 7,463</strong> (99.4%) distance-mapped candidates: <strong>627</strong> lie at <code>|z| ≥ 500 pc</code> (thick disk/halo) and <strong>169</strong> at <code>|z| ≥ 1,000 pc</code> (high halo).</figcaption>
             </figure>
 
@@ -2721,12 +2797,12 @@ html, body {
           </section>
 
           <section class="thesis-section">
-            <h3>4. Red-Team Audit &amp; Honest Caveats</h3>
+            <h3 id="thesis-audit">4. Red-Team Audit &amp; Honest Caveats</h3>
             <div class="thesis-callout">
               <strong>Important Scientific Disclaimer:</strong> Every entry in OURANOS v8.2 is an <strong>unconfirmed archival candidate</strong>. Ranking scores are heuristic triage indices (<code>score_calibrated_probability: false</code>), not calibrated posterior probabilities of compact-object nature.
             </div>
             <figure class="thesis-fig">
-              <img src="assets/thesis/fig4_fluxratio_audit.png" alt="Distribution of Gaia DR4 nss_masses fluxratio_g showing 1,103 negative posterior point estimates" loading="lazy" />
+              <img src="assets/thesis/fig4_fluxratio_audit.png?v=245" alt="Distribution of Gaia DR4 nss_masses fluxratio_g showing 1,103 negative posterior point estimates" loading="lazy" />
               <figcaption><strong>Figure 4.</strong> Audit of <code>nss_masses.fluxratio_g</code> across <strong>7,143</strong> populated rows: <strong>1,110 (15.8%)</strong> carry negative point estimates (<code>min = -0.2610</code>). These reflect unconstrained posterior fits overlapping zero secondary light rather than unphysical negative luminosity, and are explicitly flagged rather than clipped.</figcaption>
             </figure>
             <ul class="thesis-list">
@@ -2738,7 +2814,7 @@ html, body {
           </section>
 
           <section class="thesis-section">
-            <h3>5. Follow-Up Prioritization &amp; Acknowledgments</h3>
+            <h3 id="thesis-followup">5. Follow-Up Prioritization &amp; Acknowledgments</h3>
             <p>
               Recommended spectroscopic triage prioritizes: (1) high-mass-ratio <code>m2_lower ≥ 3.0 M☉</code> leads with <code>PASS</code> DR3→DR4 consistency and <code>ZERO_WEB_HITS</code>, (2) high-eccentricity heavy-kick candidates (<code>m2_lower ≥ 2.0 M☉, e ≥ 0.6</code>, <code>n = 98</code>), and (3) high-<code>|z|</code> halo outliers (<code>|z| ≥ 1,000 pc</code>, <code>n = 169</code>). High-resolution multi-epoch RVs paired with UV/blue photometry (<em>GALEX</em>/<em>Swift</em>/<em>NUV</em>) provide the decisive test against stripped stars and hidden main-sequence companions.
             </p>
@@ -2767,6 +2843,14 @@ html, body {
 </aside>
 
 <div class="chart-tooltip" id="chartTooltip"></div>
+
+
+<div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Figure zoom view">
+  <button type="button" class="img-lightbox-close" id="imgLightboxClose" aria-label="Close zoom">&times;</button>
+  <img id="imgLightboxSrc" src="" alt="" />
+  <div class="img-lightbox-cap" id="imgLightboxCap"></div>
+</div>
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑ Top</button>
 
 <footer>
   <div class="footer-inner">
@@ -3891,6 +3975,40 @@ document.addEventListener("DOMContentLoaded", () => {
       countEl.textContent = "Load failed";
       tbody.innerHTML = `<tr><td colspan="8" style="padding:16px;color:#fca5a5;text-align:center;">Could not load ouranos_unified_registry.json (${esc(err.message)}).</td></tr>`;
     });
+})();
+
+(function() {
+  const lb = document.getElementById("imgLightbox");
+  const lbImg = document.getElementById("imgLightboxSrc");
+  const lbCap = document.getElementById("imgLightboxCap");
+  const lbClose = document.getElementById("imgLightboxClose");
+  function closeLb() {
+    if (!lb) return;
+    lb.classList.remove("open");
+    if (lbImg) lbImg.src = "";
+  }
+  document.querySelectorAll(".thesis-fig img").forEach(img => {
+    img.addEventListener("click", () => {
+      if (!lb || !lbImg) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      const fig = img.closest("figure");
+      const cap = fig ? fig.querySelector("figcaption") : null;
+      if (lbCap) lbCap.textContent = cap ? cap.textContent : img.alt;
+      lb.classList.add("open");
+    });
+  });
+  if (lbClose) lbClose.addEventListener("click", closeLb);
+  if (lb) lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+
+  const btt = document.getElementById("backToTop");
+  if (btt) {
+    window.addEventListener("scroll", () => {
+      btt.classList.toggle("visible", window.scrollY > 520);
+    }, { passive: true });
+    btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
 })();
 </script>
 
