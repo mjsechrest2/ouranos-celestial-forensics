@@ -1,12 +1,12 @@
 {
   "schema_version": "ouranos_cross_connections_v1.0",
-  "generated_utc": "2026-12-25T01:20:02Z",
+  "generated_utc": "2026-12-25T01:41:08Z",
   "status_note": "All candidates are UNCONFIRMED archival leads pending follow-up spectroscopy.",
-  "total_active_candidates": 7507,
+  "total_active_candidates": 7551,
   "mass_tiers_m2_lower": {
     "unclassified_no_m2_lower": 354,
     "bh_range_ge_3p0": 250,
-    "sub_chandrasekhar_lt_1p4": 2525,
+    "sub_chandrasekhar_lt_1p4": 2569,
     "heavy_compact_ns_1p4_to_2p0": 3486,
     "mass_gap_2p0_to_3p0": 892
   },
@@ -144,8 +144,8 @@
     ]
   },
   "galactic_height_halo_analysis": {
-    "mapped_with_dist_and_b": 7457,
-    "thick_disk_or_halo_ge_500pc": 632,
+    "mapped_with_dist_and_b": 7501,
+    "thick_disk_or_halo_ge_500pc": 637,
     "halo_ge_1000pc": 170,
     "top_10_highest_z": [
       {
