@@ -2852,6 +2852,51 @@ html, body {
 </div>
 <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑ Top</button>
 
+
+<section id="exotics38-vetting" style="max-width:1360px;margin:28px auto 12px;padding:0 18px;">
+  <div style="border:1px solid rgba(148,163,184,0.22);border-radius:14px;background:rgba(15,23,42,0.58);padding:20px 22px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;">
+      <div>
+        <div style="font-family:var(--mono,monospace);font-size:0.70rem;letter-spacing:0.08em;color:#7dd3fc;text-transform:uppercase;">Live ESA Gaia DR4/DR3 TAP Audit · 2026-12-31</div>
+        <h2 style="margin:4px 0 4px;font-size:1.30rem;color:#f8fafc;">38-Target Exotics Shortlist Vetting Dossier</h2>
+        <p style="margin:0;font-size:0.86rem;color:#94a3b8;max-width:780px;">
+          Re-audited against live <code style="font-size:0.80rem;">gaiadr4.nss_masses</code> (38/38), <code style="font-size:0.80rem;">bh_two_body_orbit</code> (0/38), <code style="font-size:0.80rem;">vari_eclipsing_binary</code> (0/38), <code style="font-size:0.80rem;">nss_multiple_orbits</code> (0/38), and <code style="font-size:0.80rem;">gaiadr3.nss_two_body_orbit</code> (22/38). All surviving entries remain <strong>unconfirmed archival candidates</strong>.
+        </p>
+      </div>
+      <div id="ex38-filters" style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" data-tier="ALL" class="ex38-btn active" style="cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid #38bdf8;background:rgba(56,189,248,0.18);color:#f8fafc;font-family:var(--mono,monospace);font-size:0.72rem;">All (38)</button>
+        <button type="button" data-tier="TIER_1_DARK_PRIORITY" class="ex38-btn" style="cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.12);color:#a7f3d0;font-family:var(--mono,monospace);font-size:0.72rem;">Tier 1 Priority (5)</button>
+        <button type="button" data-tier="TIER_2_WATCHLIST" class="ex38-btn" style="cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid rgba(251,191,36,0.4);background:rgba(245,158,11,0.10);color:#fde68a;font-family:var(--mono,monospace);font-size:0.72rem;">Tier 2 Watchlist (22)</button>
+        <button type="button" data-tier="FLAGGED" class="ex38-btn" style="cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid rgba(248,113,113,0.45);background:rgba(239,68,68,0.12);color:#fecaca;font-family:var(--mono,monospace);font-size:0.72rem;">Flagged / Downgraded (11)</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table style="width:100%;border-collapse:collapse;font-family:var(--mono,monospace);font-size:0.74rem;min-width:860px;">
+        <thead>
+          <tr style="text-align:left;color:#94a3b8;border-bottom:1px solid rgba(148,163,184,0.25);">
+            <th style="padding:8px 6px;">Gaia DR4 ID</th>
+            <th style="padding:8px 6px;">Group</th>
+            <th style="padding:8px 6px;">Vetting Tier</th>
+            <th style="padding:8px 6px;text-align:right;">M1 / M2 (M&#9737;)</th>
+            <th style="padding:8px 6px;text-align:right;">q</th>
+            <th style="padding:8px 6px;text-align:right;">fG [lo, hi]</th>
+            <th style="padding:8px 6px;text-align:right;">P (d) / e</th>
+            <th style="padding:8px 6px;text-align:right;">DR3&#8594;DR4 dP</th>
+            <th style="padding:8px 6px;">Flags &amp; Notes</th>
+          </tr>
+        </thead>
+        <tbody id="ex38-tbody">
+          <tr><td colspan="9" style="padding:14px 6px;color:#94a3b8;">Loading live-vetted Exotics-38 dossier…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px;font-size:0.76rem;color:#94a3b8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+      <span>Archive caveat: <code style="font-size:0.74rem;">gaiadr4.gaia_source</code> returned HTTP 503 during this pass; RUWE/IPD/BP-RP &amp; SIMBAD/VizieR cone checks are queued for the next cycle.</span>
+      <a href="researcher_brief_exotics38_vetting_20261231.md" style="color:#7dd3fc;text-decoration:none;">Read full vetting brief &#8594;</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="footer-inner">
     <div><strong>OURANOS v8.2 · Gaia DR4 Portal</strong> · All-Sky Dark-Companion &amp; Compact-Remnant Forensics · Pelagos Research</div>
@@ -4009,6 +4054,59 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
     btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
+})();
+</script>
+
+
+<script>
+(function(){
+  const tbody = document.getElementById('ex38-tbody');
+  const btns = document.querySelectorAll('#ex38-filters .ex38-btn');
+  if (!tbody) return;
+  let allRows = [];
+  function badgeStyle(tier){
+    if (tier === 'TIER_1_DARK_PRIORITY') return 'color:#6ee7b7;border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.14);';
+    if (tier === 'TIER_2_WATCHLIST') return 'color:#fde68a;border:1px solid rgba(251,191,36,0.35);background:rgba(245,158,11,0.10);';
+    return 'color:#fca5a5;border:1px solid rgba(248,113,113,0.45);background:rgba(239,68,68,0.14);';
+  }
+  function fmt(v, d){ return (v === null || v === undefined || Number.isNaN(v)) ? '—' : Number(v).toFixed(d); }
+  function render(filterTier){
+    const rows = allRows.filter(r => {
+      if (filterTier === 'ALL') return true;
+      if (filterTier === 'FLAGGED') return String(r.vetting_tier || '').startsWith('FLAGGED_');
+      return r.vetting_tier === filterTier;
+    });
+    if (!rows.length){
+      tbody.innerHTML = '<tr><td colspan="9" style="padding:12px 6px;color:#94a3b8;">No matching candidates.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r => {
+      const fg = `${fmt(r.fluxratio_g,4)} [${fmt(r.fluxratio_lower,3)}, ${fmt(r.fluxratio_upper,3)}]`;
+      const dp = r.dr3_dr4_period_diff_pct === null || r.dr3_dr4_period_diff_pct === undefined ? 'NO_DR3' : `${fmt(r.dr3_dr4_period_diff_pct,2)}%`;
+      const flagTxt = (r.flags && r.flags.length) ? r.flags.join(', ') : 'none';
+      const simbadUrl = `https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=${encodeURIComponent(fmt(r.ra_deg,5)+' '+fmt(r.dec_deg,5))}&Radius=10&Radius.unit=arcsec`;
+      return `<tr style="border-bottom:1px solid rgba(148,163,184,0.12);color:#e2e8f0;">
+        <td style="padding:7px 6px;white-space:nowrap;"><a href="${simbadUrl}" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">${r.source_id}</a></td>
+        <td style="padding:7px 6px;white-space:nowrap;color:#cbd5e1;">${r.shortlist_category}</td>
+        <td style="padding:7px 6px;white-space:nowrap;"><span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:0.68rem;${badgeStyle(r.vetting_tier)}">${r.vetting_tier}</span></td>
+        <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${fmt(r.m1_msun,2)} / ${fmt(r.m2_msun,2)}</td>
+        <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${fmt(r.mass_ratio_q,3)}</td>
+        <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${fg}</td>
+        <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${fmt(r.period_d_dr4,1)} / ${fmt(r.eccentricity_dr4,3)}</td>
+        <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${dp}</td>
+        <td style="padding:7px 6px;color:#94a3b8;font-size:0.68rem;">${flagTxt}</td>
+      </tr>`;
+    }).join('');
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    render(b.getAttribute('data-tier'));
+  }));
+  fetch('data/ouranos_exotics_38_vetted.json')
+    .then(r => r.json())
+    .then(d => { allRows = d.candidates || []; render('ALL'); })
+    .catch(() => { tbody.innerHTML = '<tr><td colspan="9" style="padding:12px 6px;color:#fca5a5;">Could not load data/ouranos_exotics_38_vetted.json</td></tr>'; });
 })();
 </script>
 
