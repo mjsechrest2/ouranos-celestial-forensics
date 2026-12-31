@@ -31,6 +31,16 @@ Research by **Pelagos Research**. Original code and documentation are licensed u
 - Live ESA Gaia DR4/DR3 TAP audit (`gaiadr4.nss_masses` `38/38`, `bh_two_body_orbit` `0/38`, `vari_eclipsing_binary` `0/38`, `nss_multiple_orbits` `0/38`, `gaiadr3.nss_two_body_orbit` `22/38`) + top-12 web check (`0/12` prior claims): see [Exotics-38 Vetting Brief](docs/researcher_brief_exotics38_vetting_20261231.md) · [`data/exotics_38_vetting_audit_20261231.json`](data/exotics_38_vetting_audit_20261231.json).
 - **Outcome:** **`5` Tier-1 Dark Priority** (`5818874988883127552` `q=1.21`, `471785905309371520` `q=0.975`, `5862730831259845504` `fG_up=+0.0162`, `2067310631656421248`, `2222137468167120896` `P=32.05 d`), **`22` Tier-2 Watchlist** (incl. `6450739165730115840` at `|z|=3,432 pc`), and **`11` Flagged / Downgraded** (`1` strictly negative `fluxratio` CI: `3030994537177832064`; `7` luminous secondary `fG_lower > 0.02`; `3` DR3→DR4 `dP > 20%`). All surviving entries remain **unconfirmed archival candidates**.
 
+## Scalable Multi-Archive Vetting Pipeline (`engine/ouranos_archive_pipeline.py`)
+- Zero-dependency, resumable, chunked CLI engine scaling from shortlist batches to the full `7,596`-candidate registry with exponential backoff, DR4→DR3 `gaia_source` fallback (explicitly tagged), per-archive UTC provenance timestamps, and atomic JSON checkpointing (`data/vetting_checkpoint_v1.json`).
+- **Quick Commands:**
+  ```bash
+  python3 engine/run_vetting_batch.py --source tier1 --chunk-size 6 --retry-missing
+  python3 engine/run_vetting_batch.py --source exotics38 --chunk-size 12 --retry-missing
+  python3 engine/run_vetting_batch.py --source registry --offset 0 --limit 100 --chunk-size 25 --skip-cones
+  ```
+- **Latest Live Checkpoint (2026-12-31):** **`38 / 38`** shortlist targets checkpointed (`37 / 38` enriched with live ESA `gaiadr3.gaia_source` `RUWE`, `IPD`, `G`, `BP-RP`, `Teff`, `log g` via explicit `DR3_FALLBACK`; `1755822492203795328` absent in DR3). `10/37` show `RUWE > 1.4` (`5/37` `> 2.0`), `0/37` show `ipd_frac_multi_peak >= 5`. See `docs/data/ouranos_vetting_summary.json`.
+
 ## Core Survey Baseline (`v8.0` · Batches 1–51)
 - **301 Active Candidates** (`283` orbit-solved — **94.0%** — + `18` unsolved; Gaia DR4 Batch 31–51 IDs cross-checked against `gaiadr4.bh_two_body_orbit`, `gaiadr4.vari_eclipsing_binary`, `gaiadr4.nss_multiple_orbits`, and `gaiadr4.nss_multiple_orbits_supp`):
   - **7** Double-Compact WD Candidates

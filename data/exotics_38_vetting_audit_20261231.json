@@ -62,7 +62,46 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot"
+      "m1_ref": "IsocLum_A0phot",
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:36Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:37Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:37Z"
+      },
+      "ruwe": 1.3224,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 13.6124,
+      "bp_rp": 4.4092,
+      "teff_gspphot": 5928.078,
+      "logg_gspphot": 1.9249,
+      "mh_gspphot": -0.139,
+      "ag_gspphot": 6.4167,
+      "parallax": 0.5069,
+      "parallax_over_error": 12.1879,
+      "rv_nb_transits": 26.0,
+      "radial_velocity": -18.462,
+      "radial_velocity_error": 3.7422,
+      "astrometric_excess_noise_sig": 151.4906,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5818874988883127552",
@@ -99,7 +138,42 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:38Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:39Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:39Z"
+      },
+      "ruwe": 1.1603,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 9.4928,
+      "bp_rp": 0.7364,
+      "parallax": 0.4748,
+      "parallax_over_error": 29.2424,
+      "rv_nb_transits": 29.0,
+      "radial_velocity": -6.9898,
+      "radial_velocity_error": 6.0872,
+      "astrometric_excess_noise_sig": 21.663,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "471785905309371520",
@@ -107,6 +181,7 @@
       "vetting_tier": "TIER_1_DARK_PRIORITY",
       "verdict": "Surviving Tier-1 unconfirmed dark-companion candidate: DR3->DR4 period stable (<=5%), high q or tight P, fG consistent with zero.",
       "flags": [
+        "HIGH_RUWE_GT_1P4",
         "HIGH_Q_DARK_TENSION"
       ],
       "ra_deg": 64.743735,
@@ -136,7 +211,42 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:39Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:40Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:40Z"
+      },
+      "ruwe": 1.6832,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.0248,
+      "bp_rp": 1.6537,
+      "parallax": 0.2022,
+      "parallax_over_error": 9.414,
+      "rv_nb_transits": 30.0,
+      "radial_velocity": -22.1935,
+      "radial_velocity_error": 3.4799,
+      "astrometric_excess_noise_sig": 52.1852,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5862730831259845504",
@@ -174,7 +284,42 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:41Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:41Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:41Z"
+      },
+      "ruwe": 1.1733,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 13.3736,
+      "bp_rp": 2.6851,
+      "parallax": 0.2079,
+      "parallax_over_error": 15.5906,
+      "rv_nb_transits": 22.0,
+      "radial_velocity": -99.7676,
+      "radial_velocity_error": 5.6763,
+      "astrometric_excess_noise_sig": 2.8808,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "2222137468167120896",
@@ -205,13 +350,52 @@
       "dr3_solution_type": "SB1",
       "dr3_period_d": 32.031,
       "dr3_gof": 1.74,
-      "dr3_dr4_period_diff_pct": 0.05,
+      "dr3_dr4_period_diff_pct": 0.04,
       "dr4_bh_two_body_orbit_match": false,
       "dr4_vari_eclipsing_binary_match": false,
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:41Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:42Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:42Z"
+      },
+      "ruwe": 1.0724,
+      "ipd_frac_multi_peak": 1.0,
+      "phot_g_mean_mag": 10.2647,
+      "bp_rp": 1.487,
+      "teff_gspphot": 6093.0317,
+      "logg_gspphot": 2.367,
+      "mh_gspphot": -0.1594,
+      "ag_gspphot": 1.5247,
+      "parallax": 0.7007,
+      "parallax_over_error": 56.896,
+      "rv_nb_transits": 15.0,
+      "radial_velocity": -44.7733,
+      "radial_velocity_error": 9.3803,
+      "astrometric_excess_noise_sig": 10.6122,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "4307308180152872960",
@@ -234,7 +418,7 @@
       "m2_msun": 6.837,
       "m2_lower_msun": 5.97,
       "m2_upper_msun": 7.868,
-      "mass_ratio_q": 0.681,
+      "mass_ratio_q": 0.682,
       "fluxratio_g": 0.009,
       "fluxratio_lower": -0.0473,
       "fluxratio_upper": 0.0725,
@@ -248,7 +432,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot"
+      "m1_ref": "IsocLum_A0phot",
+      "ruwe": 1.2943,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.1582,
+      "bp_rp": 4.0805,
+      "teff_gspphot": 6458.5835,
+      "logg_gspphot": 1.1709,
+      "mh_gspphot": -0.4775,
+      "ag_gspphot": 6.1243,
+      "parallax": 0.2976,
+      "parallax_over_error": 5.1051,
+      "rv_nb_transits": 14.0,
+      "radial_velocity": 40.171,
+      "radial_velocity_error": 4.7031,
+      "astrometric_excess_noise_sig": 277.7796,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5525164161434702464",
@@ -285,7 +486,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.1435,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.6449,
+      "bp_rp": 3.8335,
+      "teff_gspphot": 6675.8896,
+      "logg_gspphot": 1.2897,
+      "mh_gspphot": -0.0813,
+      "ag_gspphot": 5.8554,
+      "parallax": 0.3715,
+      "parallax_over_error": 10.9672,
+      "rv_nb_transits": 25.0,
+      "radial_velocity": 31.8506,
+      "radial_velocity_error": 4.5188,
+      "astrometric_excess_noise_sig": 181.7475,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5941240290791846400",
@@ -322,7 +540,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot"
+      "m1_ref": "IsocLum_A0phot",
+      "ruwe": 1.1819,
+      "ipd_frac_multi_peak": 4.0,
+      "phot_g_mean_mag": 10.2734,
+      "bp_rp": 3.1202,
+      "parallax": 0.1561,
+      "parallax_over_error": 3.5905,
+      "rv_nb_transits": 13.0,
+      "radial_velocity": -35.8973,
+      "radial_velocity_error": 4.8169,
+      "astrometric_excess_noise_sig": 107.9798,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "448511752412516352",
@@ -360,7 +591,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.2555,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.7222,
+      "bp_rp": 3.5443,
+      "parallax": 0.5751,
+      "parallax_over_error": 14.3011,
+      "rv_nb_transits": 18.0,
+      "radial_velocity": -32.9897,
+      "radial_velocity_error": 3.6189,
+      "astrometric_excess_noise_sig": 116.1032,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "2061181129214934272",
@@ -384,7 +628,7 @@
       "m2_msun": 4.956,
       "m2_lower_msun": 4.273,
       "m2_upper_msun": 5.786,
-      "mass_ratio_q": 0.594,
+      "mass_ratio_q": 0.595,
       "fluxratio_g": -0.0114,
       "fluxratio_lower": -0.0596,
       "fluxratio_upper": 0.0457,
@@ -398,7 +642,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.0788,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 11.4279,
+      "bp_rp": 3.4493,
+      "teff_gspphot": 6606.5815,
+      "logg_gspphot": 1.0959,
+      "mh_gspphot": -1.4609,
+      "ag_gspphot": 5.1944,
+      "parallax": 0.4479,
+      "parallax_over_error": 15.838,
+      "rv_nb_transits": 24.0,
+      "radial_velocity": 1.7862,
+      "radial_velocity_error": 3.8626,
+      "astrometric_excess_noise_sig": 181.5791,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "2028234778735181312",
@@ -435,7 +696,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot"
+      "m1_ref": "IsocLum_A0phot",
+      "ruwe": 1.3663,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 10.6417,
+      "bp_rp": 1.3406,
+      "parallax": 0.1317,
+      "parallax_over_error": 7.049,
+      "rv_nb_transits": 17.0,
+      "radial_velocity": 22.902,
+      "radial_velocity_error": 3.0694,
+      "astrometric_excess_noise_sig": 33.1931,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5943613998968096512",
@@ -470,7 +744,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.1182,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 13.5878,
+      "bp_rp": 3.8262,
+      "parallax": 0.4581,
+      "parallax_over_error": 12.4365,
+      "rv_nb_transits": 17.0,
+      "radial_velocity": -11.1322,
+      "radial_velocity_error": 5.5731,
+      "astrometric_excess_noise_sig": 53.1307,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5540087076846238336",
@@ -507,14 +794,33 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.2603,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.68,
+      "bp_rp": 2.9909,
+      "teff_gspphot": 4761.426,
+      "logg_gspphot": 1.3455,
+      "mh_gspphot": -0.0392,
+      "ag_gspphot": 3.2933,
+      "parallax": 0.1906,
+      "parallax_over_error": 8.5734,
+      "rv_nb_transits": 21.0,
+      "radial_velocity": 99.5957,
+      "radial_velocity_error": 3.5834,
+      "astrometric_excess_noise_sig": 58.1303,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5618770023018250752",
       "shortlist_category": "GOLD_BH",
       "vetting_tier": "TIER_2_WATCHLIST",
       "verdict": "Surviving Tier-2 watchlist unconfirmed candidate: no disqualifying DR4 flag; requires RV/SED/light-curve vetting.",
-      "flags": [],
+      "flags": [
+        "EXTREME_RUWE_GT_2P0"
+      ],
       "ra_deg": 112.48584838978633,
       "dec_deg": -22.565929355482083,
       "dist_pc": 1819.7,
@@ -542,7 +848,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0map_MHspec"
+      "m1_ref": "IsocLum_A0map_MHspec",
+      "ruwe": 2.8339,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 8.7386,
+      "bp_rp": 1.2499,
+      "teff_gspphot": 6092.5366,
+      "logg_gspphot": 1.4775,
+      "mh_gspphot": -0.7621,
+      "ag_gspphot": 1.1069,
+      "parallax": 0.544,
+      "parallax_over_error": 13.0287,
+      "rv_nb_transits": 15.0,
+      "radial_velocity": 40.2921,
+      "radial_velocity_error": 2.1671,
+      "astrometric_excess_noise_sig": 206.1715,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5395145541358213760",
@@ -577,7 +900,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "ruwe": 1.373,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 9.7456,
+      "bp_rp": 0.5024,
+      "parallax": 0.2874,
+      "parallax_over_error": 13.3175,
+      "rv_nb_transits": 31.0,
+      "radial_velocity": 138.2278,
+      "radial_velocity_error": 2.8748,
+      "astrometric_excess_noise_sig": 46.6564,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "3045080792956665344",
@@ -585,6 +921,7 @@
       "vetting_tier": "TIER_2_WATCHLIST",
       "verdict": "Surviving Tier-2 watchlist unconfirmed candidate: no disqualifying DR4 flag; requires RV/SED/light-curve vetting.",
       "flags": [
+        "HIGH_RUWE_GT_1P4",
         "MASSIVE_PRIMARY_M1_GE_5"
       ],
       "ra_deg": 108.04052387740144,
@@ -614,7 +951,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.5716,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 9.0923,
+      "bp_rp": 2.0797,
+      "parallax": 0.2732,
+      "parallax_over_error": 11.2622,
+      "rv_nb_transits": 18.0,
+      "radial_velocity": 59.3009,
+      "radial_velocity_error": 2.8261,
+      "astrometric_excess_noise_sig": 66.9029,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "250758916797893376",
@@ -652,7 +1002,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.1458,
+      "ipd_frac_multi_peak": 3.0,
+      "phot_g_mean_mag": 12.407,
+      "bp_rp": 3.6681,
+      "parallax": 0.6329,
+      "parallax_over_error": 16.2072,
+      "rv_nb_transits": 25.0,
+      "radial_velocity": -45.7332,
+      "radial_velocity_error": 3.3447,
+      "astrometric_excess_noise_sig": 131.9255,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5602235738966342656",
@@ -687,7 +1050,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHspec"
+      "m1_ref": "IsocLum_A0phot_MHspec",
+      "ruwe": 1.2308,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 13.3432,
+      "bp_rp": 1.8896,
+      "parallax": 0.1682,
+      "parallax_over_error": 13.4058,
+      "rv_nb_transits": 29.0,
+      "radial_velocity": 95.7291,
+      "radial_velocity_error": 3.018,
+      "astrometric_excess_noise_sig": 4.4175,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5309116040768282880",
@@ -696,6 +1072,7 @@
       "verdict": "Surviving Tier-2 watchlist unconfirmed candidate: no disqualifying DR4 flag; requires RV/SED/light-curve vetting.",
       "flags": [
         "MARGINAL_POSITIVE_FLUX",
+        "HIGH_RUWE_GT_1P4",
         "HIGH_Q_DARK_TENSION"
       ],
       "ra_deg": 143.713758,
@@ -725,7 +1102,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_LIA_M1",
-      "m1_ref": "IsocLum_A0map_MHspec"
+      "m1_ref": "IsocLum_A0map_MHspec",
+      "ruwe": 1.4615,
+      "ipd_frac_multi_peak": 1.0,
+      "phot_g_mean_mag": 10.0088,
+      "bp_rp": 1.2982,
+      "parallax": 0.6598,
+      "parallax_over_error": 37.5095,
+      "rv_nb_transits": 23.0,
+      "radial_velocity": 8.6631,
+      "radial_velocity_error": 4.1363,
+      "astrometric_excess_noise_sig": 37.143,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "3327053161236043648",
@@ -762,7 +1152,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 0.9241,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 10.9118,
+      "bp_rp": 1.8735,
+      "parallax": 0.228,
+      "parallax_over_error": 13.0164,
+      "rv_nb_transits": 14.0,
+      "radial_velocity": 46.3208,
+      "radial_velocity_error": 2.725,
+      "astrometric_excess_noise_sig": 8.9066,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "3126943002754564096",
@@ -797,7 +1200,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHspec"
+      "m1_ref": "IsocLum_A0phot_MHspec",
+      "ruwe": 1.3892,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 11.831,
+      "bp_rp": 2.2289,
+      "teff_gspphot": 4600.311,
+      "logg_gspphot": 1.5573,
+      "mh_gspphot": -0.2415,
+      "ag_gspphot": 1.824,
+      "parallax": 0.3531,
+      "parallax_over_error": 18.5495,
+      "rv_nb_transits": 13.0,
+      "radial_velocity": 40.7314,
+      "radial_velocity_error": 2.0037,
+      "astrometric_excess_noise_sig": 34.6349,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "4309373342172061440",
@@ -805,7 +1225,8 @@
       "vetting_tier": "TIER_2_WATCHLIST",
       "verdict": "Surviving Tier-2 watchlist unconfirmed candidate: no disqualifying DR4 flag; requires RV/SED/light-curve vetting.",
       "flags": [
-        "MARGINAL_POSITIVE_FLUX"
+        "MARGINAL_POSITIVE_FLUX",
+        "EXTREME_RUWE_GT_2P0"
       ],
       "ra_deg": 288.293903,
       "dec_deg": 10.551371,
@@ -834,7 +1255,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0map_MHspec"
+      "m1_ref": "IsocLum_A0map_MHspec",
+      "ruwe": 2.0386,
+      "ipd_frac_multi_peak": 2.0,
+      "phot_g_mean_mag": 11.9459,
+      "bp_rp": 2.7254,
+      "parallax": 0.5361,
+      "parallax_over_error": 12.6157,
+      "rv_nb_transits": 14.0,
+      "radial_velocity": 12.1122,
+      "radial_velocity_error": 3.5791,
+      "astrometric_excess_noise_sig": 145.641,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "1863493641520560128",
@@ -843,6 +1277,7 @@
       "verdict": "Surviving Tier-2 watchlist unconfirmed candidate: no disqualifying DR4 flag; requires RV/SED/light-curve vetting.",
       "flags": [
         "MARGINAL_POSITIVE_FLUX",
+        "EXTREME_RUWE_GT_2P0",
         "HIGH_Q_DARK_TENSION"
       ],
       "ra_deg": 307.703113,
@@ -872,7 +1307,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0map_MHspec"
+      "m1_ref": "IsocLum_A0map_MHspec",
+      "ruwe": 3.571,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.4536,
+      "bp_rp": 1.7023,
+      "parallax": 0.3173,
+      "parallax_over_error": 8.1138,
+      "rv_nb_transits": 24.0,
+      "radial_velocity": 2.3395,
+      "radial_velocity_error": 2.2644,
+      "astrometric_excess_noise_sig": 230.6769,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "6450739165730115840",
@@ -911,7 +1359,42 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:43Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:43Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:43Z"
+      },
+      "ruwe": 1.3252,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 11.9312,
+      "bp_rp": 1.3529,
+      "parallax": 0.2228,
+      "parallax_over_error": 14.608,
+      "rv_nb_transits": 37.0,
+      "radial_velocity": -10.2972,
+      "radial_velocity_error": 1.6009,
+      "astrometric_excess_noise_sig": 25.8175,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "4520575781983051776",
@@ -948,7 +1431,21 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "ruwe": 1.0538,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 6.9946,
+      "bp_rp": 0.1884,
+      "teff_gspphot": 7587.935,
+      "logg_gspphot": 2.6194,
+      "mh_gspphot": -1.8551,
+      "ag_gspphot": 0.0001,
+      "parallax": 1.651,
+      "parallax_over_error": 54.9197,
+      "astrometric_excess_noise_sig": 76.5439,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "2212844258451611520",
@@ -983,7 +1480,17 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "ruwe": 0.9059,
+      "ipd_frac_multi_peak": 1.0,
+      "phot_g_mean_mag": 9.3454,
+      "bp_rp": 0.5505,
+      "parallax": 1.1318,
+      "parallax_over_error": 84.3638,
+      "astrometric_excess_noise_sig": 8.2124,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "1755822492203795328",
@@ -1057,7 +1564,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0map_MHspec"
+      "m1_ref": "IsocLum_A0map_MHspec",
+      "ruwe": 1.2015,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.5581,
+      "bp_rp": 1.5621,
+      "parallax": 0.1424,
+      "parallax_over_error": 9.7263,
+      "rv_nb_transits": 19.0,
+      "radial_velocity": 103.0667,
+      "radial_velocity_error": 3.2649,
+      "astrometric_excess_noise_sig": 7.9609,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "442730692070919424",
@@ -1067,7 +1587,8 @@
       "flags": [
         "NEG_FLUX_POINT_EST",
         "DR3_DR4_ORBIT_UNSTABLE_GT20PCT",
-        "DR3_HIGH_GOF_GT5"
+        "DR3_HIGH_GOF_GT5",
+        "EXTREME_RUWE_GT_2P0"
       ],
       "ra_deg": 50.956986,
       "dec_deg": 51.461136,
@@ -1096,7 +1617,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_LIA_M1",
-      "m1_ref": "IsocLum_A0phot_MHspec"
+      "m1_ref": "IsocLum_A0phot_MHspec",
+      "ruwe": 2.0205,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.079,
+      "bp_rp": 1.9051,
+      "parallax": 0.5081,
+      "parallax_over_error": 20.6052,
+      "rv_nb_transits": 20.0,
+      "radial_velocity": -13.996,
+      "radial_velocity_error": 2.5983,
+      "astrometric_excess_noise_sig": 66.5328,
+      "non_single_star": 1.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "2029424656436066048",
@@ -1135,7 +1669,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.2941,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 13.6164,
+      "bp_rp": 3.2254,
+      "teff_gspphot": 7048.0107,
+      "logg_gspphot": 2.1489,
+      "mh_gspphot": -0.857,
+      "ag_gspphot": 4.99,
+      "parallax": 0.2858,
+      "parallax_over_error": 14.7562,
+      "rv_nb_transits": 30.0,
+      "radial_velocity": -16.2171,
+      "radial_velocity_error": 1.7432,
+      "astrometric_excess_noise_sig": 18.7081,
+      "non_single_star": 2.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "2016017654009520512",
@@ -1173,7 +1724,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.2581,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 11.8219,
+      "bp_rp": 2.7147,
+      "parallax": 0.3452,
+      "parallax_over_error": 18.2172,
+      "rv_nb_transits": 23.0,
+      "radial_velocity": -41.1257,
+      "radial_velocity_error": 2.1663,
+      "astrometric_excess_noise_sig": 58.1541,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "559877063238238080",
@@ -1210,7 +1774,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "ruwe": 1.3085,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 13.7272,
+      "bp_rp": 1.7765,
+      "teff_gspphot": 4558.436,
+      "logg_gspphot": 2.126,
+      "mh_gspphot": -0.2089,
+      "ag_gspphot": 0.9956,
+      "parallax": 0.1352,
+      "parallax_over_error": 8.2243,
+      "rv_nb_transits": 17.0,
+      "radial_velocity": -95.8098,
+      "radial_velocity_error": 2.7592,
+      "astrometric_excess_noise_sig": 5.8887,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "431516291942060672",
@@ -1247,7 +1828,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHspec"
+      "m1_ref": "IsocLum_A0phot_MHspec",
+      "ruwe": 1.3494,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 12.1195,
+      "bp_rp": 1.7421,
+      "teff_gspphot": 5278.5786,
+      "logg_gspphot": 2.2566,
+      "mh_gspphot": -0.0862,
+      "ag_gspphot": 1.4115,
+      "parallax": 0.3685,
+      "parallax_over_error": 26.1215,
+      "rv_nb_transits": 15.0,
+      "radial_velocity": -67.8757,
+      "radial_velocity_error": 2.6374,
+      "astrometric_excess_noise_sig": 20.2733,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "2026875266926509696",
@@ -1284,7 +1882,24 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_LIA_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "ruwe": 1.1406,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 10.0995,
+      "bp_rp": 0.4417,
+      "teff_gspphot": 8979.399,
+      "logg_gspphot": 3.4732,
+      "mh_gspphot": 0.0933,
+      "ag_gspphot": 0.7808,
+      "parallax": 1.2063,
+      "parallax_over_error": 47.4852,
+      "rv_nb_transits": 34.0,
+      "radial_velocity": 16.181,
+      "radial_velocity_error": 0.8798,
+      "astrometric_excess_noise_sig": 95.2062,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "5611947141054080512",
@@ -1292,7 +1907,8 @@
       "vetting_tier": "FLAGGED_LUMINOUS",
       "verdict": "Downgraded: significant luminous secondary light detected (fG_lower > 0.02); likely ordinary binary/triple.",
       "flags": [
-        "LUMINOUS_SECONDARY_GT_2PCT"
+        "LUMINOUS_SECONDARY_GT_2PCT",
+        "HIGH_RUWE_GT_1P4"
       ],
       "ra_deg": 112.77371251112321,
       "dec_deg": -28.173114507273777,
@@ -1321,7 +1937,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHspec"
+      "m1_ref": "IsocLum_A0phot_MHspec",
+      "ruwe": 1.5932,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 11.9415,
+      "bp_rp": 1.2931,
+      "parallax": 0.3525,
+      "parallax_over_error": 21.561,
+      "rv_nb_transits": 25.0,
+      "radial_velocity": 31.35,
+      "radial_velocity_error": 2.3519,
+      "astrometric_excess_noise_sig": 40.8098,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "6384666664454416768",
@@ -1358,7 +1987,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0map_MHphot"
+      "m1_ref": "IsocLum_A0map_MHphot",
+      "ruwe": 1.1661,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 11.2565,
+      "bp_rp": 1.4502,
+      "parallax": 0.3644,
+      "parallax_over_error": 23.419,
+      "rv_nb_transits": 26.0,
+      "radial_velocity": 101.4044,
+      "radial_velocity_error": 7.938,
+      "astrometric_excess_noise_sig": 36.061,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "1971547596983970048",
@@ -1368,7 +2010,8 @@
       "flags": [
         "LUMINOUS_SECONDARY_GT_2PCT",
         "DR3_DR4_ORBIT_UNSTABLE_GT20PCT",
-        "DR3_HIGH_GOF_GT5"
+        "DR3_HIGH_GOF_GT5",
+        "EXTREME_RUWE_GT_2P0"
       ],
       "ra_deg": 319.0714568106538,
       "dec_deg": 44.23827693234318,
@@ -1397,7 +2040,20 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ASTROSPECTROSB1_M1",
-      "m1_ref": "IsocLum_A0map_MHspec"
+      "m1_ref": "IsocLum_A0map_MHspec",
+      "ruwe": 6.0237,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 6.0974,
+      "bp_rp": 1.1689,
+      "parallax": 3.2137,
+      "parallax_over_error": 23.6996,
+      "rv_nb_transits": 17.0,
+      "radial_velocity": -17.9709,
+      "radial_velocity_error": 1.9601,
+      "astrometric_excess_noise_sig": 1516.3782,
+      "non_single_star": 1.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     },
     {
       "source_id": "3030994537177832064",
@@ -1405,7 +2061,8 @@
       "vetting_tier": "FLAGGED_NEG_FLUX_CI",
       "verdict": "Downgraded: entire fluxratio uncertainty interval is negative (fG_upper < 0); likely fit/blend/M1 bias.",
       "flags": [
-        "NEG_FLUX_CI_UNPHYSICAL"
+        "NEG_FLUX_CI_UNPHYSICAL",
+        "HIGH_RUWE_GT_1P4"
       ],
       "ra_deg": 109.292246,
       "dec_deg": -16.531757,
@@ -1434,7 +2091,33 @@
       "dr4_nss_multiple_orbits_match": false,
       "web_check_20261231": "PRIOR_ZERO_WEB_HITS",
       "combination_method": "ORBITAL_SB1_M1",
-      "m1_ref": "IsocLum_A0phot_MHphot"
+      "m1_ref": "IsocLum_A0phot_MHphot",
+      "ruwe": 1.5616,
+      "ipd_frac_multi_peak": 0.0,
+      "phot_g_mean_mag": 13.3878,
+      "bp_rp": 2.4274,
+      "teff_gspphot": 4934.32,
+      "logg_gspphot": 2.3157,
+      "mh_gspphot": -0.0107,
+      "ag_gspphot": 2.5208,
+      "parallax": 0.2329,
+      "parallax_over_error": 11.8599,
+      "rv_nb_transits": 21.0,
+      "radial_velocity": 108.0479,
+      "radial_velocity_error": 2.0685,
+      "astrometric_excess_noise_sig": 14.1331,
+      "non_single_star": 0.0,
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "gaia_source_release": "DR3_FALLBACK"
     }
-  ]
+  ],
+  "checkpoint_coverage": {
+    "shortlist_total": 38,
+    "gaia_source_enriched": 37,
+    "simbad_checked_ok": 0,
+    "twomass_checked_ok": 0,
+    "allwise_checked_ok": 0,
+    "checkpoint_total_targets": 38,
+    "registry_total_targets": 7596
+  }
 }

@@ -1,0 +1,22 @@
+{
+  "schema": "ouranos_vetting_summary_v1",
+  "updated_utc": "2026-12-31T16:10:52Z",
+  "pipeline_module": "engine/ouranos_archive_pipeline.py",
+  "checkpoint_path": "data/vetting_checkpoint_v1.json",
+  "registry_total_targets": 7596,
+  "checkpoint_total_targets": 38,
+  "checkpoint_pct_of_registry": 0.5,
+  "shortlist_total": 38,
+  "shortlist_gaia_source_enriched": 37,
+  "shortlist_simbad_ok": 0,
+  "shortlist_twomass_ok": 0,
+  "shortlist_allwise_ok": 0,
+  "tier_counts": {
+    "TIER_1_DARK_PRIORITY": 5,
+    "TIER_2_WATCHLIST": 22,
+    "FLAGGED_ORBIT_UNSTABLE": 3,
+    "FLAGGED_LUMINOUS": 6,
+    "FLAGGED_LUMINOUS_AND_UNSTABLE": 1,
+    "FLAGGED_NEG_FLUX_CI": 1
+  }
+}

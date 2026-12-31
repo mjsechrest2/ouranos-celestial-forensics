@@ -43,3 +43,15 @@ All 16 Gold-Gate BH-range candidates have massive primaries (`M1 = 3.89–10.75 
 ## Archive Limitations & Next Step
 - `gaiadr4.gaia_source` returned HTTP 503 during this audit window, and CDS SIMBAD TAP / VizieR TAP were unreachable (`404` / timeout). **Next concrete research step:** run a retry pass against `gaiadr4.gaia_source` (`ruwe`, `ipd_frac_multi_peak`, `bp_rp`, `phot_g_mean_mag`, `rv_nb_transits`, `teff_gspphot`, `logg_gspphot`) and CDS SIMBAD/VizieR/2MASS/AllWISE/TESS/ZTF cone searches specifically targeting the **5 Tier-1 survivors** and the highest-`|z|` halo survivor (`6450739165730115840`, `|z| = 3,432 pc`).
 - Machine-readable audit JSON: [`data/exotics_38_vetting_audit_20261231.json`](../data/exotics_38_vetting_audit_20261231.json) · [`docs/data/ouranos_exotics_38_vetted.json`](data/ouranos_exotics_38_vetted.json).
+
+## Live `gaiadr3.gaia_source` Enrichment Pass (2026-12-31 · `DR3_FALLBACK`)
+Using `engine/ouranos_archive_pipeline.py` (with explicit `DR3_FALLBACK` tagging while `gaiadr4.gaia_source` returned HTTP 503), **`37 / 38`** shortlist targets now carry live astrometry, photometry, and GSP-Phot parameters (`1755822492203795328` has no DR3 row). Across the 37 matched targets: `10` have `RUWE > 1.4` (`5` `> 2.0`), and **`0` have `ipd_frac_multi_peak >= 5`**.
+
+| Gaia DR4 `source_id` | Tier | `G` | `BP-RP` | `RUWE` | `IPD` | `Teff` (K) | `log g` | `A_G` | Key Note |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `5818874988883127552` | `TIER_1_DARK_PRIORITY` | 9.49 | 0.74 | 1.16 | 0 | — | — | — | Bright, isolated PSF; top 1-m RV target (`q=1.21`) |
+| `471785905309371520` | `TIER_1_DARK_PRIORITY` | 12.02 | 1.65 | **1.68** | 0 | — | — | — | Flagged `HIGH_RUWE_GT_1P4` (orbital reflex or inner pair) |
+| `5862730831259845504` | `TIER_1_DARK_PRIORITY` | 13.37 | 2.69 | 1.17 | 0 | — | — | — | Clean isolated PSF; tightest `fG_up=+0.0162` |
+| `2067310631656421248` | `TIER_1_DARK_PRIORITY` | 13.61 | **4.41** | 1.32 | 0 | 5,928 | **1.92** | **6.42** | Heavily reddened evolved giant; IR/UV SED needed |
+| `2222137468167120896` | `TIER_1_DARK_PRIORITY` | 10.26 | 1.49 | 1.07 | 1 | 6,093 | **2.37** | 1.52 | Bright yellow giant; `P=32.05 d` |
+| `6450739165730115840` | `TIER_2_WATCHLIST` | 11.93 | 1.35 | 1.33 | 0 | — | — | — | Halo leader (`|z|=3,432 pc`), clean PSF |

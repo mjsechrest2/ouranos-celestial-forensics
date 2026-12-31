@@ -2854,44 +2854,64 @@ html, body {
 
 
 <section id="exotics38-vetting" style="max-width:1360px;margin:28px auto 12px;padding:0 18px;">
-  <div style="border:1px solid rgba(148,163,184,0.22);border-radius:14px;background:rgba(15,23,42,0.58);padding:20px 22px;">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;">
+  <div style="border:1px solid rgba(148,163,184,0.22);border-radius:14px;background:rgba(15,23,42,0.62);padding:20px 22px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px;">
       <div>
-        <div style="font-family:var(--mono,monospace);font-size:0.70rem;letter-spacing:0.08em;color:#7dd3fc;text-transform:uppercase;">Live ESA Gaia DR4/DR3 TAP Audit · 2026-12-31</div>
+        <div style="font-family:var(--mono,monospace);font-size:0.70rem;letter-spacing:0.08em;color:#7dd3fc;text-transform:uppercase;">Scalable Multi-Archive Pipeline v1.0 · Live Gaia DR4/DR3 TAP · 2026-12-31</div>
         <h2 style="margin:4px 0 4px;font-size:1.30rem;color:#f8fafc;">38-Target Exotics Shortlist Vetting Dossier</h2>
-        <p style="margin:0;font-size:0.86rem;color:#94a3b8;max-width:780px;">
-          Re-audited against live <code style="font-size:0.80rem;">gaiadr4.nss_masses</code> (38/38), <code style="font-size:0.80rem;">bh_two_body_orbit</code> (0/38), <code style="font-size:0.80rem;">vari_eclipsing_binary</code> (0/38), <code style="font-size:0.80rem;">nss_multiple_orbits</code> (0/38), and <code style="font-size:0.80rem;">gaiadr3.nss_two_body_orbit</code> (22/38). All surviving entries remain <strong>unconfirmed archival candidates</strong>.
+        <p style="margin:0;font-size:0.85rem;color:#94a3b8;max-width:820px;">
+          Live cross-match: <code style="font-size:0.79rem;">gaiadr4.nss_masses</code> (38/38), <code style="font-size:0.79rem;">bh_two_body_orbit</code> (0/38), <code style="font-size:0.79rem;">vari_eclipsing_binary</code> (0/38), <code style="font-size:0.79rem;">nss_multiple_orbits</code> (0/38), <code style="font-size:0.79rem;">gaiadr3.nss_two_body_orbit</code> (22/38), &amp; <code style="font-size:0.79rem;">gaiadr3.gaia_source</code> fallback (37/38). All surviving entries remain <strong>unconfirmed archival candidates</strong>.
         </p>
       </div>
-      <div id="ex38-filters" style="display:flex;flex-wrap:wrap;gap:6px;">
-        <button type="button" data-tier="ALL" class="ex38-btn active" style="cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid #38bdf8;background:rgba(56,189,248,0.18);color:#f8fafc;font-family:var(--mono,monospace);font-size:0.72rem;">All (38)</button>
-        <button type="button" data-tier="TIER_1_DARK_PRIORITY" class="ex38-btn" style="cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.12);color:#a7f3d0;font-family:var(--mono,monospace);font-size:0.72rem;">Tier 1 Priority (5)</button>
-        <button type="button" data-tier="TIER_2_WATCHLIST" class="ex38-btn" style="cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid rgba(251,191,36,0.4);background:rgba(245,158,11,0.10);color:#fde68a;font-family:var(--mono,monospace);font-size:0.72rem;">Tier 2 Watchlist (22)</button>
-        <button type="button" data-tier="FLAGGED" class="ex38-btn" style="cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid rgba(248,113,113,0.45);background:rgba(239,68,68,0.12);color:#fecaca;font-family:var(--mono,monospace);font-size:0.72rem;">Flagged / Downgraded (11)</button>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <button type="button" id="ex38-export-csv" style="cursor:pointer;padding:6px 10px;border-radius:8px;border:1px solid rgba(125,211,252,0.45);background:rgba(56,189,248,0.12);color:#e0f2fe;font-family:var(--mono,monospace);font-size:0.71rem;">Export CSV</button>
+        <button type="button" id="ex38-export-json" style="cursor:pointer;padding:6px 10px;border-radius:8px;border:1px solid rgba(125,211,252,0.45);background:rgba(56,189,248,0.12);color:#e0f2fe;font-family:var(--mono,monospace);font-size:0.71rem;">Export JSON</button>
       </div>
     </div>
+
+    <div id="ex38-progress-wrap" style="margin-bottom:12px;padding:10px 12px;border-radius:10px;background:rgba(2,6,23,0.45);border:1px solid rgba(148,163,184,0.16);display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-family:var(--mono,monospace);font-size:0.72rem;color:#cbd5e1;">
+      <span id="ex38-cov-text">Shortlist DR3/DR4 Enrichment: <strong>37 / 38 (97.4%)</strong> · Registry Checkpoint: <strong>38 / 7,596</strong></span>
+      <div style="flex:1;min-width:180px;height:7px;background:rgba(148,163,184,0.18);border-radius:999px;overflow:hidden;">
+        <div id="ex38-cov-bar" style="height:100%;width:97.4%;background:linear-gradient(90deg,#38bdf8,#34d399);border-radius:999px;"></div>
+      </div>
+      <span id="ex38-shown-count" style="color:#94a3b8;">Showing 38 rows</span>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <div id="ex38-filters" style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" data-tier="ALL" class="ex38-btn active" style="cursor:pointer;padding:5px 10px;border-radius:999px;border:1px solid #38bdf8;background:rgba(56,189,248,0.18);color:#f8fafc;font-family:var(--mono,monospace);font-size:0.71rem;">All (38)</button>
+        <button type="button" data-tier="TIER_1_DARK_PRIORITY" class="ex38-btn" style="cursor:pointer;padding:5px 10px;border-radius:999px;border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.12);color:#a7f3d0;font-family:var(--mono,monospace);font-size:0.71rem;">Tier 1 Priority (5)</button>
+        <button type="button" data-tier="TIER_2_WATCHLIST" class="ex38-btn" style="cursor:pointer;padding:5px 10px;border-radius:999px;border:1px solid rgba(251,191,36,0.4);background:rgba(245,158,11,0.10);color:#fde68a;font-family:var(--mono,monospace);font-size:0.71rem;">Tier 2 Watchlist (22)</button>
+        <button type="button" data-tier="FLAGGED" class="ex38-btn" style="cursor:pointer;padding:5px 10px;border-radius:999px;border:1px solid rgba(248,113,113,0.45);background:rgba(239,68,68,0.12);color:#fecaca;font-family:var(--mono,monospace);font-size:0.71rem;">Flagged / Downgraded (11)</button>
+      </div>
+      <input id="ex38-search" type="search" placeholder="Search ID, tier, group, or flag…" aria-label="Search Exotics-38 shortlist" style="min-width:240px;flex:0 1 300px;padding:6px 11px;border-radius:8px;border:1px solid rgba(148,163,184,0.32);background:rgba(2,6,23,0.65);color:#f8fafc;font-family:var(--mono,monospace);font-size:0.74rem;" />
+    </div>
+
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-      <table style="width:100%;border-collapse:collapse;font-family:var(--mono,monospace);font-size:0.74rem;min-width:860px;">
+      <table id="ex38-table" style="width:100%;border-collapse:collapse;font-family:var(--mono,monospace);font-size:0.72rem;min-width:1060px;">
         <thead>
-          <tr style="text-align:left;color:#94a3b8;border-bottom:1px solid rgba(148,163,184,0.25);">
-            <th style="padding:8px 6px;">Gaia DR4 ID</th>
-            <th style="padding:8px 6px;">Group</th>
-            <th style="padding:8px 6px;">Vetting Tier</th>
-            <th style="padding:8px 6px;text-align:right;">M1 / M2 (M&#9737;)</th>
-            <th style="padding:8px 6px;text-align:right;">q</th>
-            <th style="padding:8px 6px;text-align:right;">fG [lo, hi]</th>
-            <th style="padding:8px 6px;text-align:right;">P (d) / e</th>
-            <th style="padding:8px 6px;text-align:right;">DR3&#8594;DR4 dP</th>
-            <th style="padding:8px 6px;">Flags &amp; Notes</th>
+          <tr style="text-align:left;color:#94a3b8;border-bottom:1px solid rgba(148,163,184,0.25);user-select:none;">
+            <th data-sort="source_id" style="padding:8px 6px;cursor:pointer;">Gaia DR4 ID &#8645;</th>
+            <th data-sort="shortlist_category" style="padding:8px 6px;cursor:pointer;">Group &#8645;</th>
+            <th data-sort="vetting_tier" style="padding:8px 6px;cursor:pointer;">Vetting Tier &#8645;</th>
+            <th data-sort="m2_msun" style="padding:8px 6px;text-align:right;cursor:pointer;">M1 / M2 (M&#9737;) &#8645;</th>
+            <th data-sort="mass_ratio_q" style="padding:8px 6px;text-align:right;cursor:pointer;">q &#8645;</th>
+            <th data-sort="fluxratio_g" style="padding:8px 6px;text-align:right;cursor:pointer;">fG [lo, hi] &#8645;</th>
+            <th data-sort="period_d_dr4" style="padding:8px 6px;text-align:right;cursor:pointer;">P (d) / e &#8645;</th>
+            <th data-sort="dr3_dr4_period_diff_pct" style="padding:8px 6px;text-align:right;cursor:pointer;">DR3&#8594;DR4 dP &#8645;</th>
+            <th data-sort="phot_g_mean_mag" style="padding:8px 6px;text-align:right;cursor:pointer;">G / BP-RP &#8645;</th>
+            <th data-sort="ruwe" style="padding:8px 6px;text-align:right;cursor:pointer;">RUWE / IPD &#8645;</th>
+            <th data-sort="logg_gspphot" style="padding:8px 6px;text-align:right;cursor:pointer;">Teff / log g &#8645;</th>
+            <th style="padding:8px 6px;">Flags</th>
           </tr>
         </thead>
         <tbody id="ex38-tbody">
-          <tr><td colspan="9" style="padding:14px 6px;color:#94a3b8;">Loading live-vetted Exotics-38 dossier…</td></tr>
+          <tr><td colspan="12" style="padding:14px 6px;color:#94a3b8;">Loading live-vetted Exotics-38 dossier…</td></tr>
         </tbody>
       </table>
     </div>
-    <div style="margin-top:10px;font-size:0.76rem;color:#94a3b8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
-      <span>Archive caveat: <code style="font-size:0.74rem;">gaiadr4.gaia_source</code> returned HTTP 503 during this pass; RUWE/IPD/BP-RP &amp; SIMBAD/VizieR cone checks are queued for the next cycle.</span>
+    <div style="margin-top:10px;font-size:0.75rem;color:#94a3b8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+      <span>Archive note: <code style="font-size:0.73rem;">gaiadr4.gaia_source</code> returned HTTP 503 during this pass, so 37/38 rows carry explicit <code style="font-size:0.73rem;">DR3_FALLBACK</code> astrometry &amp; GSP-Phot (<code style="font-size:0.73rem;">1755822492203795328</code> absent in DR3). SIMBAD/VizieR cone endpoints returned HTTP 404; queued for retry via <code style="font-size:0.73rem;">engine/run_vetting_batch.py</code>.</span>
       <a href="researcher_brief_exotics38_vetting_20261231.md" style="color:#7dd3fc;text-decoration:none;">Read full vetting brief &#8594;</a>
     </div>
   </div>
@@ -4062,51 +4082,133 @@ document.addEventListener("DOMContentLoaded", () => {
 (function(){
   const tbody = document.getElementById('ex38-tbody');
   const btns = document.querySelectorAll('#ex38-filters .ex38-btn');
+  const searchEl = document.getElementById('ex38-search');
+  const shownEl = document.getElementById('ex38-shown-count');
+  const csvBtn = document.getElementById('ex38-export-csv');
+  const jsonBtn = document.getElementById('ex38-export-json');
+  const covText = document.getElementById('ex38-cov-text');
+  const covBar = document.getElementById('ex38-cov-bar');
+  const headers = document.querySelectorAll('#ex38-table thead th[data-sort]');
   if (!tbody) return;
+
   let allRows = [];
+  let activeTier = 'ALL';
+  let sortKey = null;
+  let sortDir = 1;
+
   function badgeStyle(tier){
     if (tier === 'TIER_1_DARK_PRIORITY') return 'color:#6ee7b7;border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.14);';
     if (tier === 'TIER_2_WATCHLIST') return 'color:#fde68a;border:1px solid rgba(251,191,36,0.35);background:rgba(245,158,11,0.10);';
     return 'color:#fca5a5;border:1px solid rgba(248,113,113,0.45);background:rgba(239,68,68,0.14);';
   }
-  function fmt(v, d){ return (v === null || v === undefined || Number.isNaN(v)) ? '—' : Number(v).toFixed(d); }
-  function render(filterTier){
-    const rows = allRows.filter(r => {
-      if (filterTier === 'ALL') return true;
-      if (filterTier === 'FLAGGED') return String(r.vetting_tier || '').startsWith('FLAGGED_');
-      return r.vetting_tier === filterTier;
+  function fmt(v, d){ return (v === null || v === undefined || Number.isNaN(Number(v))) ? '—' : Number(v).toFixed(d); }
+  function getFiltered(){
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    let rows = allRows.filter(r => {
+      if (activeTier === 'FLAGGED' && !String(r.vetting_tier || '').startsWith('FLAGGED_') && r.vetting_tier !== 'EXCLUDED_KNOWN_OBJ') return false;
+      if (activeTier !== 'ALL' && activeTier !== 'FLAGGED' && r.vetting_tier !== activeTier) return false;
+      if (!q) return true;
+      const hay = [
+        r.source_id, r.shortlist_category, r.vetting_tier,
+        (r.flags || []).join(' '), r.gaia_source_release || '',
+        r.verdict || ''
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
     });
+    if (sortKey){
+      rows = rows.slice().sort((a, b) => {
+        const av = a[sortKey];
+        const bv = b[sortKey];
+        const aNull = (av === null || av === undefined || av === '');
+        const bNull = (bv === null || bv === undefined || bv === '');
+        if (aNull && bNull) return 0;
+        if (aNull) return 1;
+        if (bNull) return -1;
+        if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * sortDir;
+        return String(av).localeCompare(String(bv)) * sortDir;
+      });
+    }
+    return rows;
+  }
+  function render(){
+    const rows = getFiltered();
+    if (shownEl) shownEl.textContent = `Showing ${rows.length} of ${allRows.length} rows`;
     if (!rows.length){
-      tbody.innerHTML = '<tr><td colspan="9" style="padding:12px 6px;color:#94a3b8;">No matching candidates.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="12" style="padding:12px 6px;color:#94a3b8;">No matching candidates.</td></tr>';
       return;
     }
     tbody.innerHTML = rows.map(r => {
       const fg = `${fmt(r.fluxratio_g,4)} [${fmt(r.fluxratio_lower,3)}, ${fmt(r.fluxratio_upper,3)}]`;
-      const dp = r.dr3_dr4_period_diff_pct === null || r.dr3_dr4_period_diff_pct === undefined ? 'NO_DR3' : `${fmt(r.dr3_dr4_period_diff_pct,2)}%`;
+      const dp = (r.dr3_dr4_period_diff_pct === null || r.dr3_dr4_period_diff_pct === undefined) ? 'NO_DR3' : `${fmt(r.dr3_dr4_period_diff_pct,2)}%`;
       const flagTxt = (r.flags && r.flags.length) ? r.flags.join(', ') : 'none';
+      const gbp = (r.phot_g_mean_mag !== null && r.phot_g_mean_mag !== undefined) ? `${fmt(r.phot_g_mean_mag,2)} / ${fmt(r.bp_rp,2)}` : '—';
+      const ri = (r.ruwe !== null && r.ruwe !== undefined) ? `${fmt(r.ruwe,2)} / ${fmt(r.ipd_frac_multi_peak,0)}` : '—';
+      const tl = (r.teff_gspphot !== null && r.teff_gspphot !== undefined) ? `${fmt(r.teff_gspphot,0)}K / ${fmt(r.logg_gspphot,2)}` : '—';
       const simbadUrl = `https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=${encodeURIComponent(fmt(r.ra_deg,5)+' '+fmt(r.dec_deg,5))}&Radius=10&Radius.unit=arcsec`;
       return `<tr style="border-bottom:1px solid rgba(148,163,184,0.12);color:#e2e8f0;">
         <td style="padding:7px 6px;white-space:nowrap;"><a href="${simbadUrl}" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">${r.source_id}</a></td>
         <td style="padding:7px 6px;white-space:nowrap;color:#cbd5e1;">${r.shortlist_category}</td>
-        <td style="padding:7px 6px;white-space:nowrap;"><span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:0.68rem;${badgeStyle(r.vetting_tier)}">${r.vetting_tier}</span></td>
+        <td style="padding:7px 6px;white-space:nowrap;"><span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:0.66rem;${badgeStyle(r.vetting_tier)}">${r.vetting_tier}</span></td>
         <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${fmt(r.m1_msun,2)} / ${fmt(r.m2_msun,2)}</td>
         <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${fmt(r.mass_ratio_q,3)}</td>
         <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${fg}</td>
         <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${fmt(r.period_d_dr4,1)} / ${fmt(r.eccentricity_dr4,3)}</td>
         <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${dp}</td>
-        <td style="padding:7px 6px;color:#94a3b8;font-size:0.68rem;">${flagTxt}</td>
+        <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${gbp}</td>
+        <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${ri}</td>
+        <td style="padding:7px 6px;text-align:right;white-space:nowrap;">${tl}</td>
+        <td style="padding:7px 6px;color:#94a3b8;font-size:0.66rem;">${flagTxt}</td>
       </tr>`;
     }).join('');
   }
+  function downloadBlob(content, mime, filename){
+    const blob = new Blob([content], {type: mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+  if (csvBtn) csvBtn.addEventListener('click', () => {
+    const rows = getFiltered();
+    const cols = ['source_id','shortlist_category','vetting_tier','m1_msun','m2_msun','mass_ratio_q','fluxratio_g','fluxratio_lower','fluxratio_upper','period_d_dr4','eccentricity_dr4','dr3_dr4_period_diff_pct','phot_g_mean_mag','bp_rp','ruwe','ipd_frac_multi_peak','teff_gspphot','logg_gspphot','gaia_source_release'];
+    const lines = [cols.join(',')].concat(rows.map(r => cols.map(c => {
+      const v = r[c];
+      return (v === null || v === undefined) ? '' : String(v).replace(/,/g, ';');
+    }).join(',')));
+    downloadBlob(lines.join('\n'), 'text/csv;charset=utf-8;', 'ouranos_exotics_38_filtered.csv');
+  });
+  if (jsonBtn) jsonBtn.addEventListener('click', () => {
+    const rows = getFiltered();
+    downloadBlob(JSON.stringify(rows, null, 2), 'application/json', 'ouranos_exotics_38_filtered.json');
+  });
   btns.forEach(b => b.addEventListener('click', () => {
     btns.forEach(x => x.classList.remove('active'));
     b.classList.add('active');
-    render(b.getAttribute('data-tier'));
+    activeTier = b.getAttribute('data-tier');
+    render();
+  }));
+  if (searchEl) searchEl.addEventListener('input', render);
+  headers.forEach(th => th.addEventListener('click', () => {
+    const k = th.getAttribute('data-sort');
+    if (sortKey === k) { sortDir *= -1; } else { sortKey = k; sortDir = 1; }
+    render();
   }));
   fetch('data/ouranos_exotics_38_vetted.json')
     .then(r => r.json())
-    .then(d => { allRows = d.candidates || []; render('ALL'); })
-    .catch(() => { tbody.innerHTML = '<tr><td colspan="9" style="padding:12px 6px;color:#fca5a5;">Could not load data/ouranos_exotics_38_vetted.json</td></tr>'; });
+    .then(d => { allRows = d.candidates || []; render(); })
+    .catch(() => { tbody.innerHTML = '<tr><td colspan="12" style="padding:12px 6px;color:#fca5a5;">Could not load data/ouranos_exotics_38_vetted.json</td></tr>'; });
+  fetch('data/ouranos_vetting_summary.json')
+    .then(r => r.json())
+    .then(s => {
+      const pct = s.shortlist_total ? (s.shortlist_gaia_source_enriched / s.shortlist_total * 100).toFixed(1) : '0.0';
+      if (covText) covText.innerHTML = `Shortlist DR3/DR4 Enrichment: <strong>${s.shortlist_gaia_source_enriched} / ${s.shortlist_total} (${pct}%)</strong> · Registry Checkpoint: <strong>${s.checkpoint_total_targets} / ${Number(s.registry_total_targets).toLocaleString()}</strong>`;
+      if (covBar) covBar.style.width = `${pct}%`;
+    })
+    .catch(() => {});
 })();
 </script>
 

@@ -1,0 +1,1521 @@
+{
+  "schema": "ouranos_vetting_checkpoint_v1",
+  "created_utc": "2026-12-31T15:51:26Z",
+  "updated_utc": "2026-12-31T16:10:50Z",
+  "targets": {
+    "2067310631656421248": {
+      "source_id": "2067310631656421248",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 7,
+          "fetched_utc": "2026-12-31T16:10:43Z"
+        }
+      },
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:36Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:37Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:37Z"
+      },
+      "gaia_source": {
+        "source_id": 2067310631656421248,
+        "ra": 307.0767036968763,
+        "dec": 39.65891686350225,
+        "parallax": 0.5069364259484519,
+        "parallax_error": 0.041593544,
+        "parallax_over_error": 12.187862,
+        "pmra": -0.39708655150861605,
+        "pmdec": -2.931902020059683,
+        "ruwe": 1.3224435,
+        "astrometric_excess_noise_sig": 151.49065,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 13.612442,
+        "bp_rp": 4.4092293,
+        "phot_bp_rp_excess_factor": 1.6749372,
+        "radial_velocity": -18.46204,
+        "radial_velocity_error": 3.7422307,
+        "rv_nb_transits": 26,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 5928.078,
+        "logg_gspphot": 1.9249,
+        "mh_gspphot": -0.139,
+        "ag_gspphot": 6.4167
+      }
+    },
+    "5818874988883127552": {
+      "source_id": "5818874988883127552",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 7,
+          "fetched_utc": "2026-12-31T16:10:43Z"
+        }
+      },
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:38Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:39Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:39Z"
+      },
+      "gaia_source": {
+        "source_id": 5818874988883127552,
+        "ra": 240.3111984102444,
+        "dec": -70.82192325088681,
+        "parallax": 0.47476551769614395,
+        "parallax_error": 0.016235532,
+        "parallax_over_error": 29.242376,
+        "pmra": -4.738834971126112,
+        "pmdec": -4.458446658143665,
+        "ruwe": 1.1603152,
+        "astrometric_excess_noise_sig": 21.662985,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 9.492779,
+        "bp_rp": 0.7363863,
+        "phot_bp_rp_excess_factor": 1.1987596,
+        "radial_velocity": -6.989775,
+        "radial_velocity_error": 6.0871906,
+        "rv_nb_transits": 29,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "471785905309371520": {
+      "source_id": "471785905309371520",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 7,
+          "fetched_utc": "2026-12-31T16:10:43Z"
+        }
+      },
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:39Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:40Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:40Z"
+      },
+      "gaia_source": {
+        "source_id": 471785905309371520,
+        "ra": 64.74373423282404,
+        "dec": 59.589071903460884,
+        "parallax": 0.20224900351879987,
+        "parallax_error": 0.021483865,
+        "parallax_over_error": 9.413996,
+        "pmra": 0.12935607213382522,
+        "pmdec": -0.10641451982206022,
+        "ruwe": 1.6832078,
+        "astrometric_excess_noise_sig": 52.18524,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.024834,
+        "bp_rp": 1.6536989,
+        "phot_bp_rp_excess_factor": 1.2933258,
+        "radial_velocity": -22.19351,
+        "radial_velocity_error": 3.4799454,
+        "rv_nb_transits": 30,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "5862730831259845504": {
+      "source_id": "5862730831259845504",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 7,
+          "fetched_utc": "2026-12-31T16:10:43Z"
+        }
+      },
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:41Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:41Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:41Z"
+      },
+      "gaia_source": {
+        "source_id": 5862730831259845504,
+        "ra": 193.8009448935114,
+        "dec": -63.650901862883565,
+        "parallax": 0.20786619997761555,
+        "parallax_error": 0.013332833,
+        "parallax_over_error": 15.59055,
+        "pmra": -6.696302329108969,
+        "pmdec": -0.250431679467923,
+        "ruwe": 1.1733464,
+        "astrometric_excess_noise_sig": 2.880825,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 13.373601,
+        "bp_rp": 2.6850681,
+        "phot_bp_rp_excess_factor": 1.4311969,
+        "radial_velocity": -99.76764,
+        "radial_velocity_error": 5.6762943,
+        "rv_nb_transits": 22,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "2222137468167120896": {
+      "source_id": "2222137468167120896",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 7,
+          "fetched_utc": "2026-12-31T16:10:43Z"
+        }
+      },
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:41Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:42Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:42Z"
+      },
+      "gaia_source": {
+        "source_id": 2222137468167120896,
+        "ra": 322.39199823428015,
+        "dec": 67.78273670187164,
+        "parallax": 0.7006730788113783,
+        "parallax_error": 0.012314985,
+        "parallax_over_error": 56.895977,
+        "pmra": -0.3052160984233756,
+        "pmdec": 0.3363647145339802,
+        "ruwe": 1.0724118,
+        "astrometric_excess_noise_sig": 10.612237,
+        "ipd_frac_multi_peak": 1,
+        "phot_g_mean_mag": 10.26474,
+        "bp_rp": 1.4870176,
+        "phot_bp_rp_excess_factor": 1.27123,
+        "radial_velocity": -44.773266,
+        "radial_velocity_error": 9.380311,
+        "rv_nb_transits": 15,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 6093.0317,
+        "logg_gspphot": 2.367,
+        "mh_gspphot": -0.1594,
+        "ag_gspphot": 1.5247
+      }
+    },
+    "6450739165730115840": {
+      "source_id": "6450739165730115840",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "simbad": {
+        "status": "UNAVAILABLE",
+        "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-script",
+        "radius_arcsec": 10.0,
+        "error": "HTTP Error 404: Not Found",
+        "matches": [],
+        "fetched_utc": "2026-12-31T15:51:43Z"
+      },
+      "twomass": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/246/out",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:43Z"
+      },
+      "allwise": {
+        "status": "UNAVAILABLE",
+        "catalog": "II/328/allwise",
+        "error": "HTTP Error 404: Not Found",
+        "best": null,
+        "fetched_utc": "2026-12-31T15:51:43Z"
+      },
+      "gaia_source": {
+        "source_id": 6450739165730115840,
+        "ra": 313.07902499289736,
+        "dec": -62.98457652941449,
+        "parallax": 0.22284314910028385,
+        "parallax_error": 0.015254895,
+        "parallax_over_error": 14.607976,
+        "pmra": 3.5154517183818585,
+        "pmdec": -7.510162838767584,
+        "ruwe": 1.325235,
+        "astrometric_excess_noise_sig": 25.817535,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 11.931172,
+        "bp_rp": 1.3528843,
+        "phot_bp_rp_excess_factor": 1.2464533,
+        "radial_velocity": -10.297172,
+        "radial_velocity_error": 1.600903,
+        "rv_nb_transits": 37,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "4307308180152872960": {
+      "source_id": "4307308180152872960",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 7,
+          "fetched_utc": "2026-12-31T16:10:43Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 4307308180152872960,
+        "ra": 287.93151830681325,
+        "dec": 8.231303165625773,
+        "parallax": 0.29763047414933547,
+        "parallax_error": 0.05830049,
+        "parallax_over_error": 5.105111,
+        "pmra": -1.1246521213015228,
+        "pmdec": -3.788897883551536,
+        "ruwe": 1.2943399,
+        "astrometric_excess_noise_sig": 277.77957,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.158242,
+        "bp_rp": 4.080476,
+        "phot_bp_rp_excess_factor": 1.6182337,
+        "radial_velocity": 40.17101,
+        "radial_velocity_error": 4.703103,
+        "rv_nb_transits": 14,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 6458.5835,
+        "logg_gspphot": 1.1709,
+        "mh_gspphot": -0.4775,
+        "ag_gspphot": 6.1243
+      }
+    },
+    "5525164161434702464": {
+      "source_id": "5525164161434702464",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 7,
+          "fetched_utc": "2026-12-31T16:10:43Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5525164161434702464,
+        "ra": 129.6496148703913,
+        "dec": -41.79167500218211,
+        "parallax": 0.3714995883219937,
+        "parallax_error": 0.0338736,
+        "parallax_over_error": 10.967232,
+        "pmra": -3.7328795615184363,
+        "pmdec": 3.7582254521937046,
+        "ruwe": 1.1434522,
+        "astrometric_excess_noise_sig": 181.74747,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.644861,
+        "bp_rp": 3.8335438,
+        "phot_bp_rp_excess_factor": 1.5880908,
+        "radial_velocity": 31.850584,
+        "radial_velocity_error": 4.5188394,
+        "rv_nb_transits": 25,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 6675.8896,
+        "logg_gspphot": 1.2897,
+        "mh_gspphot": -0.0813,
+        "ag_gspphot": 5.8554
+      }
+    },
+    "5941240290791846400": {
+      "source_id": "5941240290791846400",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 6,
+          "fetched_utc": "2026-12-31T16:10:50Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5941240290791846400,
+        "ra": 249.00619372266107,
+        "dec": -47.87211434948119,
+        "parallax": 0.15609826522407258,
+        "parallax_error": 0.0434751,
+        "parallax_over_error": 3.5905213,
+        "pmra": -1.8836136953371407,
+        "pmdec": -4.0010424449593085,
+        "ruwe": 1.1819268,
+        "astrometric_excess_noise_sig": 107.979836,
+        "ipd_frac_multi_peak": 4,
+        "phot_g_mean_mag": 10.273383,
+        "bp_rp": 3.120185,
+        "phot_bp_rp_excess_factor": 1.4879009,
+        "radial_velocity": -35.89731,
+        "radial_velocity_error": 4.8169045,
+        "rv_nb_transits": 13,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "448511752412516352": {
+      "source_id": "448511752412516352",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 6,
+          "fetched_utc": "2026-12-31T16:10:50Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 448511752412516352,
+        "ra": 52.11595157813137,
+        "dec": 56.33058248668058,
+        "parallax": 0.5751043825068006,
+        "parallax_error": 0.04021413,
+        "parallax_over_error": 14.301053,
+        "pmra": -0.35850569576712055,
+        "pmdec": 0.026082179341425996,
+        "ruwe": 1.2554799,
+        "astrometric_excess_noise_sig": 116.10323,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.722162,
+        "bp_rp": 3.5443354,
+        "phot_bp_rp_excess_factor": 1.5584468,
+        "radial_velocity": -32.98973,
+        "radial_velocity_error": 3.6188984,
+        "rv_nb_transits": 18,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "2061181129214934272": {
+      "source_id": "2061181129214934272",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 6,
+          "fetched_utc": "2026-12-31T16:10:50Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 2061181129214934272,
+        "ra": 305.6108247804899,
+        "dec": 38.58036230536274,
+        "parallax": 0.44791800793127523,
+        "parallax_error": 0.02828116,
+        "parallax_over_error": 15.838036,
+        "pmra": -1.1223993475706393,
+        "pmdec": -2.8716221623775318,
+        "ruwe": 1.0788386,
+        "astrometric_excess_noise_sig": 181.57906,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 11.427898,
+        "bp_rp": 3.449339,
+        "phot_bp_rp_excess_factor": 1.5380448,
+        "radial_velocity": 1.7861686,
+        "radial_velocity_error": 3.862631,
+        "rv_nb_transits": 24,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 6606.5815,
+        "logg_gspphot": 1.0959,
+        "mh_gspphot": -1.4609,
+        "ag_gspphot": 5.1944
+      }
+    },
+    "2028234778735181312": {
+      "source_id": "2028234778735181312",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 6,
+          "fetched_utc": "2026-12-31T16:10:50Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 2028234778735181312,
+        "ra": 297.01834219974205,
+        "dec": 28.125391376275935,
+        "parallax": 0.1316641494767776,
+        "parallax_error": 0.018678451,
+        "parallax_over_error": 7.0489864,
+        "pmra": -1.9625409034217234,
+        "pmdec": -5.979135087104792,
+        "ruwe": 1.3663337,
+        "astrometric_excess_noise_sig": 33.193092,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 10.641674,
+        "bp_rp": 1.340579,
+        "phot_bp_rp_excess_factor": 1.2677878,
+        "radial_velocity": 22.902023,
+        "radial_velocity_error": 3.0693676,
+        "rv_nb_transits": 17,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "5943613998968096512": {
+      "source_id": "5943613998968096512",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 6,
+          "fetched_utc": "2026-12-31T16:10:50Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5943613998968096512,
+        "ra": 249.54066522317007,
+        "dec": -43.79047367674331,
+        "parallax": 0.4580944364985059,
+        "parallax_error": 0.03683479,
+        "parallax_over_error": 12.4364605,
+        "pmra": -5.31425810594948,
+        "pmdec": -5.172507188872616,
+        "ruwe": 1.1181579,
+        "astrometric_excess_noise_sig": 53.13074,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 13.587847,
+        "bp_rp": 3.8262148,
+        "phot_bp_rp_excess_factor": 1.5992044,
+        "radial_velocity": -11.13217,
+        "radial_velocity_error": 5.5731463,
+        "rv_nb_transits": 17,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "5540087076846238336": {
+      "source_id": "5540087076846238336",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 6,
+          "fetched_utc": "2026-12-31T16:10:50Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5540087076846238336,
+        "ra": 124.6048008830296,
+        "dec": -39.28713627448276,
+        "parallax": 0.19055798552428477,
+        "parallax_error": 0.022226626,
+        "parallax_over_error": 8.57341,
+        "pmra": -2.471514458522853,
+        "pmdec": 3.788743266229923,
+        "ruwe": 1.2603213,
+        "astrometric_excess_noise_sig": 58.130306,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.680047,
+        "bp_rp": 2.9908772,
+        "phot_bp_rp_excess_factor": 1.4724926,
+        "radial_velocity": 99.5957,
+        "radial_velocity_error": 3.5834482,
+        "rv_nb_transits": 21,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 4761.426,
+        "logg_gspphot": 1.3455,
+        "mh_gspphot": -0.0392,
+        "ag_gspphot": 3.2933
+      }
+    },
+    "5618770023018250752": {
+      "source_id": "5618770023018250752",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5618770023018250752,
+        "ra": 112.48585021920039,
+        "dec": -22.565930174448752,
+        "parallax": 0.5440077108525064,
+        "parallax_error": 0.041754577,
+        "parallax_over_error": 13.028696,
+        "pmra": -4.881623696879866,
+        "pmdec": 2.1807089743921164,
+        "ruwe": 2.8339407,
+        "astrometric_excess_noise_sig": 206.17151,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 8.738614,
+        "bp_rp": 1.249857,
+        "phot_bp_rp_excess_factor": 1.2516207,
+        "radial_velocity": 40.29207,
+        "radial_velocity_error": 2.1670852,
+        "rv_nb_transits": 15,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 6092.5366,
+        "logg_gspphot": 1.4775,
+        "mh_gspphot": -0.7621,
+        "ag_gspphot": 1.1069
+      }
+    },
+    "5395145541358213760": {
+      "source_id": "5395145541358213760",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5395145541358213760,
+        "ra": 162.58657440129727,
+        "dec": -36.933909903469704,
+        "parallax": 0.28737250262864616,
+        "parallax_error": 0.021578632,
+        "parallax_over_error": 13.317457,
+        "pmra": -8.216017070853267,
+        "pmdec": -5.282537612309292,
+        "ruwe": 1.3730325,
+        "astrometric_excess_noise_sig": 46.65637,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 9.745571,
+        "bp_rp": 0.5024309,
+        "phot_bp_rp_excess_factor": 1.1882402,
+        "radial_velocity": 138.22781,
+        "radial_velocity_error": 2.8747692,
+        "rv_nb_transits": 31,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "3045080792956665344": {
+      "source_id": "3045080792956665344",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 3045080792956665344,
+        "ra": 108.04052428416583,
+        "dec": -12.630424660844911,
+        "parallax": 0.2732428551021079,
+        "parallax_error": 0.024261843,
+        "parallax_over_error": 11.262246,
+        "pmra": -0.9090250805717608,
+        "pmdec": 1.3438138091194927,
+        "ruwe": 1.571551,
+        "astrometric_excess_noise_sig": 66.902916,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 9.092332,
+        "bp_rp": 2.079669,
+        "phot_bp_rp_excess_factor": 1.3420777,
+        "radial_velocity": 59.30089,
+        "radial_velocity_error": 2.8261049,
+        "rv_nb_transits": 18,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "250758916797893376": {
+      "source_id": "250758916797893376",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 250758916797893376,
+        "ra": 61.173220090787225,
+        "dec": 51.62519704380247,
+        "parallax": 0.6328670178013905,
+        "parallax_error": 0.03904862,
+        "parallax_over_error": 16.207155,
+        "pmra": -0.24429885047413258,
+        "pmdec": -1.105673585238553,
+        "ruwe": 1.145821,
+        "astrometric_excess_noise_sig": 131.92545,
+        "ipd_frac_multi_peak": 3,
+        "phot_g_mean_mag": 12.406985,
+        "bp_rp": 3.6680832,
+        "phot_bp_rp_excess_factor": 1.5656596,
+        "radial_velocity": -45.73322,
+        "radial_velocity_error": 3.3447077,
+        "rv_nb_transits": 25,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "5602235738966342656": {
+      "source_id": "5602235738966342656",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5602235738966342656,
+        "ra": 117.88016583476981,
+        "dec": -26.053867239359917,
+        "parallax": 0.16815367322377658,
+        "parallax_error": 0.012543394,
+        "parallax_over_error": 13.405755,
+        "pmra": -1.9691024170942066,
+        "pmdec": 2.8337194280525253,
+        "ruwe": 1.2307936,
+        "astrometric_excess_noise_sig": 4.417453,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 13.343181,
+        "bp_rp": 1.8896008,
+        "phot_bp_rp_excess_factor": 1.3190175,
+        "radial_velocity": 95.7291,
+        "radial_velocity_error": 3.018016,
+        "rv_nb_transits": 29,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "5309116040768282880": {
+      "source_id": "5309116040768282880",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5309116040768282880,
+        "ra": 143.713762567395,
+        "dec": -53.74122357934245,
+        "parallax": 0.6598049665727566,
+        "parallax_error": 0.017590346,
+        "parallax_over_error": 37.509495,
+        "pmra": -8.900628287932298,
+        "pmdec": 6.225447831000368,
+        "ruwe": 1.4614646,
+        "astrometric_excess_noise_sig": 37.14296,
+        "ipd_frac_multi_peak": 1,
+        "phot_g_mean_mag": 10.008783,
+        "bp_rp": 1.2982216,
+        "phot_bp_rp_excess_factor": 1.2457905,
+        "radial_velocity": 8.66311,
+        "radial_velocity_error": 4.13625,
+        "rv_nb_transits": 23,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "3327053161236043648": {
+      "source_id": "3327053161236043648",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 3327053161236043648,
+        "ra": 96.83228489272544,
+        "dec": 8.623734975082357,
+        "parallax": 0.22797926058886886,
+        "parallax_error": 0.017514732,
+        "parallax_over_error": 13.016428,
+        "pmra": -0.4968353301769933,
+        "pmdec": 0.07042664595452165,
+        "ruwe": 0.9241127,
+        "astrometric_excess_noise_sig": 8.906634,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 10.911785,
+        "bp_rp": 1.8734789,
+        "phot_bp_rp_excess_factor": 1.3153886,
+        "radial_velocity": 46.32081,
+        "radial_velocity_error": 2.725049,
+        "rv_nb_transits": 14,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "3126943002754564096": {
+      "source_id": "3126943002754564096",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 3126943002754564096,
+        "ra": 99.57911446028946,
+        "dec": 2.1913499682101882,
+        "parallax": 0.35307750918639474,
+        "parallax_error": 0.019034365,
+        "parallax_over_error": 18.549477,
+        "pmra": -0.4743781650438759,
+        "pmdec": -0.449036215711493,
+        "ruwe": 1.3891736,
+        "astrometric_excess_noise_sig": 34.634945,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 11.8310175,
+        "bp_rp": 2.2289371,
+        "phot_bp_rp_excess_factor": 1.3637156,
+        "radial_velocity": 40.731426,
+        "radial_velocity_error": 2.0037038,
+        "rv_nb_transits": 13,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 4600.311,
+        "logg_gspphot": 1.5573,
+        "mh_gspphot": -0.2415,
+        "ag_gspphot": 1.824
+      }
+    },
+    "4309373342172061440": {
+      "source_id": "4309373342172061440",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 4309373342172061440,
+        "ra": 288.29390298895106,
+        "dec": 10.551372635150187,
+        "parallax": 0.5360658364945142,
+        "parallax_error": 0.042491924,
+        "parallax_over_error": 12.615711,
+        "pmra": 0.3460195911973484,
+        "pmdec": -4.611240991473756,
+        "ruwe": 2.0385861,
+        "astrometric_excess_noise_sig": 145.641,
+        "ipd_frac_multi_peak": 2,
+        "phot_g_mean_mag": 11.9459,
+        "bp_rp": 2.7254457,
+        "phot_bp_rp_excess_factor": 1.4310544,
+        "radial_velocity": 12.112156,
+        "radial_velocity_error": 3.579133,
+        "rv_nb_transits": 14,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "1863493641520560128": {
+      "source_id": "1863493641520560128",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 1863493641520560128,
+        "ra": 307.70311486193424,
+        "dec": 32.48439347557098,
+        "parallax": 0.31730594587884053,
+        "parallax_error": 0.039106835,
+        "parallax_over_error": 8.113823,
+        "pmra": -3.89155622858717,
+        "pmdec": -7.6728816752911255,
+        "ruwe": 3.5710242,
+        "astrometric_excess_noise_sig": 230.67691,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.453563,
+        "bp_rp": 1.7023325,
+        "phot_bp_rp_excess_factor": 1.296865,
+        "radial_velocity": 2.339468,
+        "radial_velocity_error": 2.2644272,
+        "rv_nb_transits": 24,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "4520575781983051776": {
+      "source_id": "4520575781983051776",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 4520575781983051776,
+        "ra": 285.3239758602817,
+        "dec": 21.51383195972958,
+        "parallax": 1.6509706326805504,
+        "parallax_error": 0.030061536,
+        "parallax_over_error": 54.919704,
+        "pmra": 1.9091634271282927,
+        "pmdec": -5.231556824811501,
+        "ruwe": 1.0538197,
+        "astrometric_excess_noise_sig": 76.543884,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 6.9946184,
+        "bp_rp": 0.18840647,
+        "phot_bp_rp_excess_factor": 1.1754328,
+        "radial_velocity": null,
+        "radial_velocity_error": null,
+        "rv_nb_transits": null,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 7587.935,
+        "logg_gspphot": 2.6194,
+        "mh_gspphot": -1.8551,
+        "ag_gspphot": 0.0001
+      }
+    },
+    "2212844258451611520": {
+      "source_id": "2212844258451611520",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 13,
+          "fetched_utc": "2026-12-31T16:09:39Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 2212844258451611520,
+        "ra": 341.0652060798791,
+        "dec": 66.94013334588904,
+        "parallax": 1.1317915245203682,
+        "parallax_error": 0.013415603,
+        "parallax_over_error": 84.36382,
+        "pmra": -4.844681022298869,
+        "pmdec": -3.121503088222046,
+        "ruwe": 0.905925,
+        "astrometric_excess_noise_sig": 8.2123575,
+        "ipd_frac_multi_peak": 1,
+        "phot_g_mean_mag": 9.345367,
+        "bp_rp": 0.55048275,
+        "phot_bp_rp_excess_factor": 1.1903932,
+        "radial_velocity": null,
+        "radial_velocity_error": null,
+        "rv_nb_transits": null,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "1755822492203795328": {
+      "source_id": "1755822492203795328",
+      "provenance": {
+        "gaia_source": {
+          "status": "UNAVAILABLE",
+          "release": null,
+          "endpoint": "gaiadr4/gaiadr3.gaia_source",
+          "dr4_error": "HTTP Error 400: Bad Request",
+          "dr3_error": "HTTP Error 503: Service Unavailable",
+          "fetched_utc": "2026-12-31T16:08:37Z"
+        }
+      }
+    },
+    "2932698025854266752": {
+      "source_id": "2932698025854266752",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 2932698025854266752,
+        "ra": 104.86697133568674,
+        "dec": -19.872175845333803,
+        "parallax": 0.14237234578008004,
+        "parallax_error": 0.014637903,
+        "parallax_over_error": 9.72628,
+        "pmra": -0.3813181854132083,
+        "pmdec": 1.4228328044145373,
+        "ruwe": 1.2015013,
+        "astrometric_excess_noise_sig": 7.960949,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.558109,
+        "bp_rp": 1.5620756,
+        "phot_bp_rp_excess_factor": 1.2797868,
+        "radial_velocity": 103.06668,
+        "radial_velocity_error": 3.2649484,
+        "rv_nb_transits": 19,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "442730692070919424": {
+      "source_id": "442730692070919424",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 442730692070919424,
+        "ra": 50.95698495700553,
+        "dec": 51.46113610737525,
+        "parallax": 0.5081456049407589,
+        "parallax_error": 0.024661073,
+        "parallax_over_error": 20.605171,
+        "pmra": 0.8804058420798011,
+        "pmdec": -1.738187090566311,
+        "ruwe": 2.0205343,
+        "astrometric_excess_noise_sig": 66.53277,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.079037,
+        "bp_rp": 1.9050894,
+        "phot_bp_rp_excess_factor": 1.3221719,
+        "radial_velocity": -13.995954,
+        "radial_velocity_error": 2.5982692,
+        "rv_nb_transits": 20,
+        "non_single_star": 1,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "2029424656436066048": {
+      "source_id": "2029424656436066048",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 2029424656436066048,
+        "ra": 300.8033685852675,
+        "dec": 29.775000981470363,
+        "parallax": 0.2857563799808531,
+        "parallax_error": 0.019365214,
+        "parallax_over_error": 14.756169,
+        "pmra": -3.3416963499406798,
+        "pmdec": -5.608869966809903,
+        "ruwe": 1.2940876,
+        "astrometric_excess_noise_sig": 18.708103,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 13.616396,
+        "bp_rp": 3.225381,
+        "phot_bp_rp_excess_factor": 1.5095836,
+        "radial_velocity": -16.217146,
+        "radial_velocity_error": 1.743223,
+        "rv_nb_transits": 30,
+        "non_single_star": 2,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 7048.0107,
+        "logg_gspphot": 2.1489,
+        "mh_gspphot": -0.857,
+        "ag_gspphot": 4.99
+      }
+    },
+    "2016017654009520512": {
+      "source_id": "2016017654009520512",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 2016017654009520512,
+        "ra": 355.2259885562123,
+        "dec": 62.71314737893751,
+        "parallax": 0.34520679989025427,
+        "parallax_error": 0.018949473,
+        "parallax_over_error": 18.217224,
+        "pmra": -2.460892906000313,
+        "pmdec": -1.2779231309723145,
+        "ruwe": 1.2580563,
+        "astrometric_excess_noise_sig": 58.15409,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 11.821935,
+        "bp_rp": 2.7146873,
+        "phot_bp_rp_excess_factor": 1.4381187,
+        "radial_velocity": -41.12572,
+        "radial_velocity_error": 2.1663203,
+        "rv_nb_transits": 23,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "559877063238238080": {
+      "source_id": "559877063238238080",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 559877063238238080,
+        "ra": 19.963318599503207,
+        "dec": 74.97344188964327,
+        "parallax": 0.13517485182953665,
+        "parallax_error": 0.016436046,
+        "parallax_over_error": 8.224292,
+        "pmra": -0.2616754561707057,
+        "pmdec": 0.24547102385803793,
+        "ruwe": 1.3085439,
+        "astrometric_excess_noise_sig": 5.8887463,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 13.727153,
+        "bp_rp": 1.7765474,
+        "phot_bp_rp_excess_factor": 1.3003414,
+        "radial_velocity": -95.80978,
+        "radial_velocity_error": 2.7592127,
+        "rv_nb_transits": 17,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 4558.436,
+        "logg_gspphot": 2.126,
+        "mh_gspphot": -0.2089,
+        "ag_gspphot": 0.9956
+      }
+    },
+    "431516291942060672": {
+      "source_id": "431516291942060672",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 431516291942060672,
+        "ra": 1.927753305867564,
+        "dec": 63.115686875762,
+        "parallax": 0.3685407856975597,
+        "parallax_error": 0.014108724,
+        "parallax_over_error": 26.121483,
+        "pmra": -2.1693278592858274,
+        "pmdec": -0.880939489062909,
+        "ruwe": 1.3494115,
+        "astrometric_excess_noise_sig": 20.273262,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 12.119547,
+        "bp_rp": 1.7421322,
+        "phot_bp_rp_excess_factor": 1.2995598,
+        "radial_velocity": -67.8757,
+        "radial_velocity_error": 2.637431,
+        "rv_nb_transits": 15,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 5278.5786,
+        "logg_gspphot": 2.2566,
+        "mh_gspphot": -0.0862,
+        "ag_gspphot": 1.4115
+      }
+    },
+    "2026875266926509696": {
+      "source_id": "2026875266926509696",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 2026875266926509696,
+        "ra": 298.9730196815057,
+        "dec": 26.14959252950154,
+        "parallax": 1.2063380022093284,
+        "parallax_error": 0.025404528,
+        "parallax_over_error": 47.485157,
+        "pmra": 0.40945460354559793,
+        "pmdec": -4.19738326713751,
+        "ruwe": 1.1405554,
+        "astrometric_excess_noise_sig": 95.20625,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 10.09948,
+        "bp_rp": 0.44169617,
+        "phot_bp_rp_excess_factor": 1.1781468,
+        "radial_velocity": 16.180979,
+        "radial_velocity_error": 0.8798064,
+        "rv_nb_transits": 34,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 8979.399,
+        "logg_gspphot": 3.4732,
+        "mh_gspphot": 0.0933,
+        "ag_gspphot": 0.7808
+      }
+    },
+    "5611947141054080512": {
+      "source_id": "5611947141054080512",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 5611947141054080512,
+        "ra": 112.77371321874713,
+        "dec": -28.17311497281902,
+        "parallax": 0.3525223032808111,
+        "parallax_error": 0.016349988,
+        "parallax_over_error": 21.561012,
+        "pmra": -1.0978740404260112,
+        "pmdec": 1.1295240122506467,
+        "ruwe": 1.5932164,
+        "astrometric_excess_noise_sig": 40.80978,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 11.941467,
+        "bp_rp": 1.2931461,
+        "phot_bp_rp_excess_factor": 1.245312,
+        "radial_velocity": 31.350025,
+        "radial_velocity_error": 2.3518796,
+        "rv_nb_transits": 25,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "6384666664454416768": {
+      "source_id": "6384666664454416768",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 6384666664454416768,
+        "ra": 345.23593047490175,
+        "dec": -69.27829178551671,
+        "parallax": 0.3644487284973085,
+        "parallax_error": 0.015562108,
+        "parallax_over_error": 23.418983,
+        "pmra": 21.128763388914628,
+        "pmdec": -5.622570118346355,
+        "ruwe": 1.1660669,
+        "astrometric_excess_noise_sig": 36.060986,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 11.256539,
+        "bp_rp": 1.4501944,
+        "phot_bp_rp_excess_factor": 1.2747817,
+        "radial_velocity": 101.404396,
+        "radial_velocity_error": 7.938011,
+        "rv_nb_transits": 26,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "1971547596983970048": {
+      "source_id": "1971547596983970048",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 1971547596983970048,
+        "ra": 319.07144827998667,
+        "dec": 44.23827157470542,
+        "parallax": 3.2136760423883235,
+        "parallax_error": 0.1356003,
+        "parallax_over_error": 23.699625,
+        "pmra": 12.444411494970902,
+        "pmdec": 9.141574029575558,
+        "ruwe": 6.0236883,
+        "astrometric_excess_noise_sig": 1516.3782,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 6.097374,
+        "bp_rp": 1.1688957,
+        "phot_bp_rp_excess_factor": 1.2385178,
+        "radial_velocity": -17.970919,
+        "radial_velocity_error": 1.9600877,
+        "rv_nb_transits": 17,
+        "non_single_star": 1,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null,
+        "ag_gspphot": null
+      }
+    },
+    "3030994537177832064": {
+      "source_id": "3030994537177832064",
+      "provenance": {
+        "gaia_source": {
+          "status": "OK_FALLBACK",
+          "release": "DR3_FALLBACK",
+          "endpoint": "gaiadr3.gaia_source",
+          "rows": 11,
+          "fetched_utc": "2026-12-31T16:10:22Z"
+        }
+      },
+      "gaia_source": {
+        "source_id": 3030994537177832064,
+        "ra": 109.29224706278558,
+        "dec": -16.53175850292806,
+        "parallax": 0.23293743793218216,
+        "parallax_error": 0.019640716,
+        "parallax_over_error": 11.859926,
+        "pmra": -1.3158338363996587,
+        "pmdec": 3.1439442184789073,
+        "ruwe": 1.5616431,
+        "astrometric_excess_noise_sig": 14.133068,
+        "ipd_frac_multi_peak": 0,
+        "phot_g_mean_mag": 13.387841,
+        "bp_rp": 2.4274063,
+        "phot_bp_rp_excess_factor": 1.3925647,
+        "radial_velocity": 108.04787,
+        "radial_velocity_error": 2.0684674,
+        "rv_nb_transits": 21,
+        "non_single_star": 0,
+        "phot_variable_flag": "NOT_AVAILABLE",
+        "teff_gspphot": 4934.32,
+        "logg_gspphot": 2.3157,
+        "mh_gspphot": -0.0107,
+        "ag_gspphot": 2.5208
+      }
+    }
+  }
+}
