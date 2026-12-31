@@ -39,7 +39,7 @@ Research by **Pelagos Research**. Original code and documentation are licensed u
   python3 engine/run_vetting_batch.py --source exotics38 --chunk-size 12 --retry-missing
   python3 engine/run_vetting_batch.py --source registry --offset 0 --limit 100 --chunk-size 25 --skip-cones
   ```
-- **Latest Live Checkpoint (2026-12-31):** **`238 / 7,596`** targets checkpointed (`38` Exotics shortlist + `200` top BH-range cohort `m2_lower = 9.29–3.12 M☉`; **`212 / 238`** enriched with live ESA `gaiadr3.gaia_source` `DR3_FALLBACK`, **`70`** live DR3 NSS matches). See [BH-200 Batch Brief](docs/researcher_brief_bh200_batch_20261231.md) · [`docs/data/ouranos_vetting_summary.json`](docs/data/ouranos_vetting_summary.json).
+- **Latest Live Checkpoint (2026-12-31):** **`538 / 7,596` (`7.08%`)** targets checkpointed (`38` Exotics shortlist + **`500` BH-range & upper Mass-Gap cohort** `m2_lower = 9.29–2.50 M☉`; **`485 / 538`** enriched with live ESA `gaiadr3.gaia_source` `DR3_FALLBACK`, **`147`** live DR3 NSS matches, **`225 / 500`** live DR4 `nss_masses` posteriors revealing a **`28.9%`** `FLAGGED_LUMINOUS` rate). See [BH/MG-500 Sprint Brief](docs/researcher_brief_bh_mg500_sprint_20261231.md) · [`docs/data/ouranos_vetting_summary.json`](docs/data/ouranos_vetting_summary.json).
 
 ## Core Survey Baseline (`v8.0` · Batches 1–51)
 - **301 Active Candidates** (`283` orbit-solved — **94.0%** — + `18` unsolved; Gaia DR4 Batch 31–51 IDs cross-checked against `gaiadr4.bh_two_body_orbit`, `gaiadr4.vari_eclipsing_binary`, `gaiadr4.nss_multiple_orbits`, and `gaiadr4.nss_multiple_orbits_supp`):
