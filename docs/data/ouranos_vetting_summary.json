@@ -4,9 +4,9 @@
   "pipeline_module": "engine/ouranos_archive_pipeline.py",
   "checkpoint_path": "data/vetting_checkpoint_v1.json",
   "registry_total_targets": 7596,
-  "checkpoint_total_targets": 2538,
+  "checkpoint_total_targets": 3038,
   "checkpoint_pct_of_registry": 26.83,
-  "checkpoint_gaia_source_enriched": 2518,
+  "checkpoint_gaia_source_enriched": 3015,
   "checkpoint_dr3_nss_matches": 310,
   "checkpoint_dr4_nss_masses_enriched": 1175,
   "checkpoint_dr4_gaia_source_enriched": 182,
@@ -39,11 +39,11 @@
     "FLAGGED_LUMINOUS_AND_UNSTABLE": 1,
     "FLAGGED_NEG_FLUX_CI": 1
   },
-  "generated_utc": "2026-12-31T20:05:39Z",
-  "checkpoint_coverage_pct": 33.41,
+  "generated_utc": "2026-12-31T20:09:34Z",
+  "checkpoint_coverage_pct": 39.99,
   "checkpoint_twomass_priority_enriched": 16,
   "cohort_latest_file": "docs/data/ouranos_vetting_cohort_latest.json",
-  "cohort_latest_size": 2500,
+  "cohort_latest_size": 3000,
   "cohort_2500_tier_counts": {
     "TIER_2_WATCHLIST": 2101,
     "TIER_1_DARK_PRIORITY": 9,
@@ -53,5 +53,14 @@
     "FLAGGED_LUMINOUS_AND_UNSTABLE": 8
   },
   "esa_tap_status_sprint6": "HTTP_503_STOPPED_CLEANLY",
-  "latest_brief": "docs/researcher_brief_2500_sprint6_20261231.md"
+  "latest_brief": "docs/researcher_brief_3000_sprint7_20261231.md",
+  "cohort_3000_tier_counts": {
+    "TIER_2_WATCHLIST": 2601,
+    "TIER_1_DARK_PRIORITY": 9,
+    "FLAGGED_LUMINOUS": 343,
+    "FLAGGED_NEG_FLUX_CI": 9,
+    "FLAGGED_ORBIT_UNSTABLE": 30,
+    "FLAGGED_LUMINOUS_AND_UNSTABLE": 8
+  },
+  "esa_tap_status_sprint7": "UP"
 }
